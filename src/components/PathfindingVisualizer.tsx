@@ -8,7 +8,7 @@ import React, {
   useMemo,
 } from "react";
 import { Play, RotateCcw, Trash2, Shuffle, ChevronRight } from "lucide-react";
-import { useI18n } from "@/lib/I18nProvider";
+import { useTranslation } from "react-i18next";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Constants
@@ -192,7 +192,7 @@ function getCellStyle(
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function PathfindingVisualizer() {
-  const { lang } = useI18n();
+  const { t } = useTranslation("dsa");
 
   // ── Core state ─────────────────────────────────────────────────────────────
   const [walls, setWalls] = useState<Set<string>>(() => new Set());
@@ -343,31 +343,19 @@ export default function PathfindingVisualizer() {
     setWalls(buildRandomMaze());
   }, [status, cancelAll]);
 
-  // ── Bilingual explanation banner ───────────────────────────────────────────
-  const explanation = useMemo(() => {
+  // ── Localized explanation banner ──────────────────────────────────────────
+  const explanationText = useMemo(() => {
     switch (status) {
       case "idle":
-        return {
-          en: "Click or click-and-drag on the grid to draw wall barriers. Then click 'Visualize Dijkstra' to find the shortest path.",
-          uz: "Devorlar chizish uchun gridga bosing yoki suring. Keyin 'Dijkstra Vizualizatsiyasi' tugmasini bosing.",
-        };
+        return t("pathfinding.statusIdle");
       case "running":
-        return {
-          en: "Dijkstra's algorithm is searching for the shortest path… (cyan = visited nodes)",
-          uz: "Dijkstra algoritmi eng qisqa yo'lni qidirmoqda… (moviy = ko'rilgan tugunlar)",
-        };
+        return t("pathfinding.statusRunning");
       case "done":
-        return {
-          en: `Shortest path found! Distance: ${pathLen} step${pathLen !== 1 ? "s" : ""}. Yellow cells trace the optimal route from start to target.`,
-          uz: `Eng qisqa yo'l topildi! Masofa: ${pathLen} qadam. Sariq kataklar boshdan maqsadga optimal yo'lni ko'rsatadi.`,
-        };
+        return t("pathfinding.statusDone", { count: pathLen ?? 0 });
       case "no-path":
-        return {
-          en: "No path exists! Walls completely block the route to the target. Remove some walls and try again.",
-          uz: "Yo'l topilmadi! Devorlar maqsad tuguniga yo'l qoldirmadi. Ba'zi devorlarni olib, qayta urining.",
-        };
+        return t("pathfinding.statusNoPath");
     }
-  }, [status, pathLen]);
+  }, [status, pathLen, t]);
 
   // ─────────────────────────────────────────────────────────────────────────
   // Render
@@ -397,7 +385,7 @@ export default function PathfindingVisualizer() {
           className="flex items-center gap-2 px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-indigo-900/30 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
         >
           <Play className="w-4 h-4" />
-          {lang === "uz" ? "Dijkstra Vizualizatsiyasi" : "Visualize Dijkstra"}
+          {t("pathfinding.visualizeDijkstra")}
         </button>
 
         {/* Random maze */}
@@ -407,7 +395,7 @@ export default function PathfindingVisualizer() {
           className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 text-sm hover:text-white hover:border-slate-600 transition-colors disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
         >
           <Shuffle className="w-4 h-4" />
-          {lang === "uz" ? "Tasodifiy Labirint" : "Random Maze"}
+          {t("pathfinding.randomMaze")}
         </button>
 
         {/* Clear path */}
@@ -416,7 +404,7 @@ export default function PathfindingVisualizer() {
           className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 text-sm hover:text-white hover:border-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
         >
           <Trash2 className="w-4 h-4" />
-          {lang === "uz" ? "Yo'lni Tozalash" : "Clear Path"}
+          {t("pathfinding.clearPath")}
         </button>
 
         {/* Reset grid */}
@@ -425,18 +413,18 @@ export default function PathfindingVisualizer() {
           className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 text-sm hover:text-white hover:border-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
         >
           <RotateCcw className="w-4 h-4" />
-          {lang === "uz" ? "Gridni Tozalash" : "Reset Grid"}
+          {t("pathfinding.resetGrid")}
         </button>
       </div>
 
       {/* ── Legend ───────────────────────────────────────────────────────── */}
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-slate-500">
         {[
-          { bg: "bg-emerald-500",  label: lang === "uz" ? "Boshlang'ich" : "Start" },
-          { bg: "bg-red-500",      label: lang === "uz" ? "Maqsad"       : "Target" },
-          { bg: "bg-slate-950 border border-slate-700", label: lang === "uz" ? "Devor" : "Wall" },
-          { bg: "bg-cyan-600",     label: lang === "uz" ? "Ko'rilgan"    : "Visited" },
-          { bg: "bg-yellow-400",   label: lang === "uz" ? "Eng qisqa yo'l" : "Shortest Path" },
+          { bg: "bg-emerald-500",  label: t("pathfinding.legendStart") },
+          { bg: "bg-red-500",      label: t("pathfinding.legendTarget") },
+          { bg: "bg-slate-950 border border-slate-700", label: t("pathfinding.legendWall") },
+          { bg: "bg-cyan-600",     label: t("pathfinding.legendVisited") },
+          { bg: "bg-yellow-400",   label: t("pathfinding.legendShortestPath") },
         ].map(({ bg, label }) => (
           <span key={label} className="flex items-center gap-1.5">
             <span className={`inline-block w-3 h-3 rounded-sm ${bg}`} />
@@ -444,9 +432,7 @@ export default function PathfindingVisualizer() {
           </span>
         ))}
         <span className="ml-auto text-slate-600 italic">
-          {lang === "uz"
-            ? "Sichqonchani bosib suring = devor"
-            : "Click & drag = draw wall"}
+          {t("pathfinding.drawHint")}
         </span>
       </div>
 
@@ -487,7 +473,7 @@ export default function PathfindingVisualizer() {
       >
         <ChevronRight className={`w-4 h-4 mt-0.5 shrink-0 ${bannerIcon}`} />
         <p className="text-sm text-slate-200 leading-relaxed">
-          {lang === "uz" ? explanation.uz : explanation.en}
+          {explanationText}
         </p>
       </div>
     </div>

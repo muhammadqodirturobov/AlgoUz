@@ -1,0 +1,101 @@
+{
+  "dsa": {
+    "title": "Ma'lumotlar tuzilmalari va algoritmlar",
+    "description": "Saralash, graf va mashina o'rganishi algoritmlarini interaktiv vizualiziya qiling."
+  },
+  "codeViz": {
+    "title": "Kod bajarilishi vizualizatori",
+    "description": "Stek, o'zgaruvchilar va xotira holatini qadam-baqadam kuzating."
+  },
+  "practice": {
+    "title": "Amaliyot va Onlayn Hakam",
+    "description": "Algoritmik masalalarni yeching va avtomatik testlardan o'ting."
+  },
+  "systemDesign": {
+    "title": "Interaktiv Tizim Dizayni",
+    "description": "Kengaytiriladigan arxitekturalarni loyihalang va tahlil qiling."
+  },
+  "interview": {
+    "title": "Texnik Suhbatga Tayyorgarlik",
+    "description": "Vaqtli mashqlar va suhbat ssenariylari bilan tayyorlaning."
+  },
+  "dashboard": {
+    "title": "Boshqaruv Paneli va Reyting",
+    "description": "Natijalaringiz, faollik zanjiri va yetakchilar jadvalini kuzating."
+  },
+  "pricing": {
+    "title": "Tariflar",
+    "description": "Bepul va Pro imkoniyatlarini solishtiring."
+  },
+  "aiSolver": {
+    "headerTitle": "AI Masala Tahlilchisi",
+    "headerSubtitle": "Olimpiada masalalari yoki kodlaringizni qadam-baqam tahlil qiling va C++/Python yechimlarini oling",
+    "loadSampleBtn": "Namunaviy Masala Yuklash (Two Sum / Maximum Subarray)",
+    "historyBtn": "Tarix",
+    "historyDrawerTitle": "Saqlangan Masalalar Tarixi",
+    "close": "Yopish",
+    "deleteTitle": "O'chirish",
+    "modeProblem": "Masala Matni",
+    "modeCode": "Mening Kodim",
+    "labelTitle": "Masala Sarlavhasi",
+    "placeholderTitle": "masalan: Maximum Subarray Sum",
+    "labelDescProblem": "Masala Sharti va Cheklovlari",
+    "labelDescCode": "C++ yoki Python Kodingiz",
+    "formatCode": "C++ / Python",
+    "formatText": "Matn / Markdown",
+    "placeholderDescProblem": "Kirish, chiqish formati va cheklovlarni yozing...",
+    "placeholderDescCode": "Algoritmik kodingizni shu yerga qo'ying...",
+    "labelTestcase": "Namunaviy Test (Ixtiyoriy)",
+    "placeholderTestcase": "masalan: nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+    "errEmptyInput": "Iltimos, masala sarlavhasi yoki kodini kiriting.",
+    "errAnalyzeFailed": "Masalani tahlil qilishda xatolik yuz berdi.",
+    "submitting": "Gemini AI & Algoritm Tahlil Qilinmoqda...",
+    "submit": "Tahlil Qilish & Bosqichma-bosqich Vizualizatsiya",
+    "guideTitle": "Gemini API & Algoritmik Tahlil",
+    "liveReady": "Tayyor",
+    "guideDesc": "Tizim Google Gemini 2.5 Flash intellekti va AlgoUZ CS Laboratory dvigateliga ulangan. Kiritilgan masalalar avtomatik ravishda diskret ijro qadamlariga (State Snapshots) ajratiladi, asimptotik Big-O vaqti hisoblanadi va sinxronlashtirilgan C++/Python kodlari taqdim etiladi.",
+    "featureScrubberTitle": "Qadam Slayderi",
+    "featureScrubberDesc": "Qadamlar va o'zgaruvchilar holati",
+    "featureDualTitle": "Ikki Tilli Yechim",
+    "featureDualDesc": "Sinxron C++ va Python yechimlari",
+    "tip": "Maslahat: Yuqoridagi 'Namunaviy Masala Yuklash' tugmasini bosing va bitta klikda Kadane yoki Two Sum masalasini to'liq tekshiring.",
+    "identifiedAlgo": "Aniqlangan Algoritm:",
+    "defaultAlgo": "Algoritmik Yechim",
+    "geminiBadge": "Gemini 2.5 Flash Live",
+    "offlineBadge": "CS Lab Engine",
+    "saved": "Saqlandi!",
+    "saveBtn": "Saqlash",
+    "timelineTitle": "Ijro Vaqt Shkalasi (Interactive Execution Slider)",
+    "startStep": "Boshlash (1-qadam)",
+    "progressLabel": "Jarayon: {{pct}}%",
+    "endStep": "Yakun ({{total}}-qadam)",
+    "stepLabel": "{{num}}-qadam",
+    "stepOf": "{{num}} / {{total}} qadam",
+    "lineLabel": "{{line}}-qator",
+    "stateSnapshot": "Holat (State):",
+    "complexityTitle": "Asimptotik Baho (Big-O)",
+    "timeComplexity": "Vaqt Murakkabligi",
+    "spaceComplexity": "Xotira Murakkabligi",
+    "edgeCases": "Chekka Holatlar (Edge Cases):",
+    "referenceTitle": "Optimal Referens Yechim",
+    "copied": "Nusxalandi",
+    "copy": "Nusxa olish",
+    "presets": {
+      "kadane": {
+        "title": "Maximum Subarray (Kadane's Algorithm)",
+        "content": "Butun sonlar massivi nums berilgan. Eng katta yig'indiga ega uzluksiz qism massivni toping va uning yig'indisini qaytaring. Kadane's Algorithm orqali optimal O(N) vaqtda yeching.",
+        "testCase": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]"
+      },
+      "twoSum": {
+        "title": "Two Sum: Maqsadli juftlikni topish",
+        "content": "Butun sonlar massivi nums va target soni berilgan. Yig'indisi target ga teng bo'ladigan ikkita element indeksini qaytaring. O(N) vaqtda bitta aniq yechim mavjud.",
+        "testCase": "nums = [2, 7, 11, 15], target = 9"
+      },
+      "binarySearch": {
+        "title": "Binary Search: Saralangan massivda qidirish",
+        "content": "O'sish tartibida saralangan nums massivi va target soni berilgan. target ni O(log N) vaqtda topib indeksini qaytaring, aks holda -1 qaytaring.",
+        "testCase": "nums = [-1, 0, 3, 5, 9, 12], target = 9"
+      }
+    }
+  }
+}

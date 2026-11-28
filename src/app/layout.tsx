@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="uz" className="dark">
       <body
         className={`${inter.variable} font-sans antialiased bg-slate-950 text-white`}
       >

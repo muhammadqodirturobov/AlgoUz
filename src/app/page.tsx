@@ -22,19 +22,14 @@ type CategoryKey =
   | "ml"
   | "dataStructures";
 
-const TAB_DEFS: { id: Tab; en: string; uz: string; badge?: string }[] = [
-  { id: "sorting",      en: "Sorting",           uz: "Saralash"           },
-  { id: "pathfinding",  en: "Pathfinding",       uz: "Yo'l topish"        },
-  { id: "ml",           en: "Machine Learning",  uz: "Mashina o'rganishi" },
-  { id: "aiSolver",     en: "AI Problem Solver", uz: "AI Masala Yechuvchi" },
-];
+const TAB_IDS: Tab[] = ["sorting", "pathfinding", "ml", "aiSolver"];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Inner page (consumes i18n context)
 // ─────────────────────────────────────────────────────────────────────────────
 
 function PageContent() {
-  const { lang, t } = useI18n();
+  const { t } = useI18n();
 
   const [activeTab, setActiveTab] = useState<Tab>("sorting");
 
@@ -64,10 +59,10 @@ function PageContent() {
         <div className="w-full mb-7">
           <nav
             role="tablist"
-            aria-label={lang === "uz" ? "Vizualizator bo'limlari" : "Visualizer tabs"}
+            aria-label={t.tabs.ariaLabel}
             className="inline-flex gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800 flex-wrap"
           >
-            {TAB_DEFS.map(({ id, en, uz }) => {
+            {TAB_IDS.map((id) => {
               const isActive = activeTab === id;
               return (
                 <button
@@ -83,7 +78,7 @@ function PageContent() {
                       : "text-slate-400 hover:text-white hover:bg-zinc-800"}
                   `}
                 >
-                  {lang === "uz" ? uz : en}
+                  {t.tabs[id]}
                 </button>
               );
             })}
@@ -106,7 +101,7 @@ function PageContent() {
           /* Future tabs */
           <div className="w-full mx-auto flex items-center justify-center min-h-[360px] rounded-2xl border border-zinc-800 bg-zinc-900/50">
             <p className="text-slate-500 text-sm font-mono">
-              {lang === "uz" ? "Tez orada…" : "Coming soon…"}
+              {t.tabs.comingSoon}
             </p>
           </div>
         )}

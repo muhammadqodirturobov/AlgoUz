@@ -1,0 +1,101 @@
+{
+  "dsa": {
+    "title": "Структуры данных и алгоритмы",
+    "description": "Интерактивно визуализируйте сортировку, графы и машинное обучение."
+  },
+  "codeViz": {
+    "title": "Визуализатор выполнения кода",
+    "description": "Отслеживайте стек вызовов, переменные и состояние памяти шаг за шагом."
+  },
+  "practice": {
+    "title": "Практика и онлайн-судья",
+    "description": "Решайте алгоритмические задачи и проходите автоматические тесты."
+  },
+  "systemDesign": {
+    "title": "Интерактивный System Design",
+    "description": "Проектируйте и анализируйте масштабируемые архитектуры."
+  },
+  "interview": {
+    "title": "Подготовка к техническому интервью",
+    "description": "Тренируйтесь с таймером и сценариями собеседований."
+  },
+  "dashboard": {
+    "title": "Панель прогресса и рейтинг",
+    "description": "Отслеживайте прогресс, серии дней и таблицу лидеров."
+  },
+  "pricing": {
+    "title": "Тарифы",
+    "description": "Сравните возможности Free и Pro."
+  },
+  "aiSolver": {
+    "headerTitle": "AI Решатель задач",
+    "headerSubtitle": "Разбирайте олимпиадные задачи или свой код шаг за шагом и получайте решения на C++ и Python",
+    "loadSampleBtn": "Загрузить пример олимпиадной задачи (Two Sum / Maximum Subarray)",
+    "historyBtn": "История",
+    "historyDrawerTitle": "Сохранённые задачи",
+    "close": "Закрыть",
+    "deleteTitle": "Удалить",
+    "modeProblem": "Условие задачи",
+    "modeCode": "Мой фрагмент кода",
+    "labelTitle": "Название задачи",
+    "placeholderTitle": "напр. Maximum Subarray Sum",
+    "labelDescProblem": "Описание задачи и ограничения",
+    "labelDescCode": "Исходный код на C++ или Python",
+    "formatCode": "C++ / Python",
+    "formatText": "Текст / Markdown",
+    "placeholderDescProblem": "Опишите формат ввода, вывода и ограничения...",
+    "placeholderDescCode": "Вставьте ваш алгоритмический код сюда...",
+    "labelTestcase": "Тестовый пример (необязательно)",
+    "placeholderTestcase": "напр. nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+    "errEmptyInput": "Пожалуйста, введите название задачи или фрагмент кода.",
+    "errAnalyzeFailed": "Не удалось проанализировать задачу.",
+    "submitting": "Запрос к Gemini API и симуляция шагов...",
+    "submit": "Анализировать и построить пошаговую визуализацию",
+    "guideTitle": "Gemini AI и алгоритмический движок",
+    "liveReady": "Готово",
+    "guideDesc": "Система использует структурированный вывод Google Gemini 2.5 Flash и движок AlgoUZ CS Laboratory. Задачи разбиваются на дискретные шаги выполнения с оценкой Big-O и эталонным кодом на C++ и Python.",
+    "featureScrubberTitle": "Слайдер шагов",
+    "featureScrubberDesc": "Интерактивный прогресс и состояние переменных",
+    "featureDualTitle": "Два языка",
+    "featureDualDesc": "Синхронизированные решения на C++ и Python",
+    "tip": "Совет: нажмите «Загрузить пример олимпиадной задачи» выше, чтобы протестировать алгоритм Кадане или Two Sum в один клик.",
+    "identifiedAlgo": "Определённый алгоритм:",
+    "defaultAlgo": "Алгоритмическое решение",
+    "geminiBadge": "Gemini 2.5 Flash Live",
+    "offlineBadge": "CS Lab Engine",
+    "saved": "Сохранено!",
+    "saveBtn": "Сохранить разбор",
+    "timelineTitle": "Интерактивная шкала выполнения",
+    "startStep": "Начало (Шаг 1)",
+    "progressLabel": "Прогресс: {{pct}}%",
+    "endStep": "Конец (Шаг {{total}})",
+    "stepLabel": "Шаг {{num}}",
+    "stepOf": "Шаг {{num}} из {{total}}",
+    "lineLabel": "Строка {{line}}",
+    "stateSnapshot": "Состояние:",
+    "complexityTitle": "Анализ сложности (Big-O)",
+    "timeComplexity": "Временная сложность",
+    "spaceComplexity": "Пространственная сложность",
+    "edgeCases": "Граничные случаи (Edge Cases):",
+    "referenceTitle": "Оптимальное эталонное решение",
+    "copied": "Скопировано",
+    "copy": "Копировать",
+    "presets": {
+      "kadane": {
+        "title": "Maximum Subarray (Kadane's Algorithm)",
+        "content": "Дан целочисленный массив nums. Найдите непрерывный подмассив с наибольшей суммой и верните эту сумму за оптимальное линейное время O(N) с помощью Kadane's Algorithm.",
+        "testCase": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]"
+      },
+      "twoSum": {
+        "title": "Two Sum: Поиск пары с заданной суммой",
+        "content": "Дан массив целых чисел nums и число target. Верните индексы двух чисел, сумма которых равна target. Гарантируется ровно одно решение за O(N).",
+        "testCase": "nums = [2, 7, 11, 15], target = 9"
+      },
+      "binarySearch": {
+        "title": "Binary Search в отсортированном массиве",
+        "content": "Дан отсортированный по возрастанию массив nums и число target. Найдите target за O(log N) и верните его индекс, либо -1, если элемент не найден.",
+        "testCase": "nums = [-1, 0, 3, 5, 9, 12], target = 9"
+      }
+    }
+  }
+}

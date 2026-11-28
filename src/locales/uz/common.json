@@ -1,0 +1,64 @@
+{
+  "appName": "AlgoUZ",
+  "tagline": "Algoritm va ML Vizualizatori",
+  "categories": "Kategoriyalar",
+  "selectCategory": "Kategoriya tanlang",
+  "cats": {
+    "sorting": "Saralash algoritmlari",
+    "searching": "Qidirish algoritmlari",
+    "graph": "Graf algoritmlari",
+    "dp": "Dinamik dasturlash",
+    "ml": "Mashina o'rganishi",
+    "dataStructures": "Ma'lumotlar tuzilmalari"
+  },
+  "workspace": {
+    "title": "Algoritm tanlang",
+    "subtitle": "Interaktiv vizualizatsiyalarni ko'rish uchun yuqoridagi menyudan kategoriya tanlang."
+  },
+  "tabs": {
+    "sorting": "Saralash",
+    "pathfinding": "Yo'l topish",
+    "ml": "Mashina o'rganishi",
+    "aiSolver": "AI Masala Yechuvchi",
+    "ariaLabel": "Vizualizator bo'limlari",
+    "comingSoon": "Tez orada…"
+  },
+  "auth": {
+    "signIn": "Kirish",
+    "signOut": "Chiqish (Sign Out)",
+    "student": "Talaba"
+  },
+  "authModal": {
+    "profileTitle": "Talaba Kabineti",
+    "signInTitle": "Tizimga Kirish",
+    "signUpTitle": "Ro'yxatdan O'tish",
+    "subtitle": "Supabase Auth · AlgoUZ CS Lab",
+    "activeAccount": "Faol Talaba Akkaunti",
+    "instantAccessActive": "Tezkor Talaba Rejimi (Email tasdiqisiz faol)",
+    "cloudSyncActive": "Bulutli saqlash faol",
+    "instantAccessDesc": "Siz email tasdiqlanishini kutmasdan barcha laboratoriya vositalari va AI Masala Yechuvchidan to'liq foydalanishingiz mumkin.",
+    "cloudSyncDesc": "Siz tizimga muvaffaqiyatli ulangansiz. 'AI Masala Yechuvchi' bo'limida tahlil qilingan masalalar avtomatik ravishda profilingizga saqlanadi.",
+    "signInTab": "Kirish",
+    "signUpTab": "Ro'yxatdan O'tish",
+    "continueGoogle": "Google orqali kirish",
+    "orWithEmail": "Yoki Email bilan",
+    "emailPlaceholder": "talaba@universitet.uz",
+    "signUpSubmit": "Hisob Ochish",
+    "instantBypassBtn": "Email tasdiqisiz tezkor kirish (Instant Access)",
+    "errMissingFields": "Email va parolni kiriting.",
+    "msgAccountCreatedSigningIn": "Hisob yaratildi! Tizimga kiritilmoqda...",
+    "msgSignUpSuccess": "Ro'yxatdan muvaffaqiyatli o'tdingiz!",
+    "msgEmailBypass": "Email tasdiqlanmagan, ammo test rejimi faollashtirildi! Tizimga kiritilmoqda...",
+    "msgSignedIn": "Tizimga xush kelibsiz!",
+    "msgInstantActivated": "Tezkor talaba hisobi yoqildi!",
+    "errAuthGeneric": "Autentifikatsiya xatosi",
+    "errOAuthGeneric": "OAuth xatosi"
+  },
+  "langSwitch": "O'zbek",
+  "languages": {
+    "uz": "O'zbek",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "switchLanguageTitle": "Tilni tanlash"
+}

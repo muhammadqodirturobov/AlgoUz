@@ -1,0 +1,64 @@
+{
+  "appName": "AlgoUZ",
+  "tagline": "Algorithm & ML Visualizer",
+  "categories": "Categories",
+  "selectCategory": "Select a category",
+  "cats": {
+    "sorting": "Sorting Algorithms",
+    "searching": "Searching Algorithms",
+    "graph": "Graph Algorithms",
+    "dp": "Dynamic Programming",
+    "ml": "Machine Learning",
+    "dataStructures": "Data Structures"
+  },
+  "workspace": {
+    "title": "Choose an Algorithm",
+    "subtitle": "Select a category from the dropdown above to explore interactive visualizations."
+  },
+  "tabs": {
+    "sorting": "Sorting",
+    "pathfinding": "Pathfinding",
+    "ml": "Machine Learning",
+    "aiSolver": "AI Problem Solver",
+    "ariaLabel": "Visualizer tabs",
+    "comingSoon": "Coming soon…"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "student": "Student"
+  },
+  "authModal": {
+    "profileTitle": "Student Profile",
+    "signInTitle": "Student Sign In",
+    "signUpTitle": "Create Account",
+    "subtitle": "Supabase Auth · AlgoUZ CS Lab",
+    "activeAccount": "Active Student Account",
+    "instantAccessActive": "Instant Student Access (Active)",
+    "cloudSyncActive": "Cloud Sync Active",
+    "instantAccessDesc": "You have instant student access enabled without email verification delays. All labs and AI Problem Solver runs are fully functional.",
+    "cloudSyncDesc": "You are signed in with Supabase. Analyses generated in the AI Problem Solver will sync to your personal account history.",
+    "signInTab": "Sign In",
+    "signUpTab": "Sign Up",
+    "continueGoogle": "Continue with Google",
+    "orWithEmail": "Or with Email",
+    "emailPlaceholder": "student@university.edu",
+    "signUpSubmit": "Sign Up",
+    "instantBypassBtn": "Instant Student Access (No email wait)",
+    "errMissingFields": "Please enter your email and password.",
+    "msgAccountCreatedSigningIn": "Account created! Signing you in...",
+    "msgSignUpSuccess": "Account created! Signed in successfully!",
+    "msgEmailBypass": "Email not confirmed. Activating instant student test access...",
+    "msgSignedIn": "Signed in successfully!",
+    "msgInstantActivated": "Instant student access activated!",
+    "errAuthGeneric": "Authentication error",
+    "errOAuthGeneric": "OAuth error"
+  },
+  "langSwitch": "English",
+  "languages": {
+    "uz": "O'zbek",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "switchLanguageTitle": "Select language"
+}

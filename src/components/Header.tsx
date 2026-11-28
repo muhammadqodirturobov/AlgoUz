@@ -16,7 +16,9 @@ import {
   Zap,
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
+import { useTranslation } from "react-i18next";
 import { useI18n } from "@/lib/I18nProvider";
+import { SUPPORTED_LANGS, type Lang } from "@/lib/i18n/config";
 import {
   supabase,
   setStoredLocalUser,
@@ -44,11 +46,14 @@ export default function Header({
   selectedCategory,
   onSelectCategory,
 }: HeaderProps) {
-  const { lang, t, toggleLang } = useI18n();
+  const { lang, t, setLang } = useI18n();
+  const { t: tc } = useTranslation("common");
 
-  // Category dropdown state
+  // Category & language dropdown state
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const langDropdownRef = useRef<HTMLDivElement>(null);
 
   // Auth state & modal
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -70,7 +75,7 @@ export default function Header({
     return () => unsubscribe();
   }, []);
 
-  // Close dropdown on outside click
+  // Close dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (
@@ -78,6 +83,12 @@ export default function Header({
         !dropdownRef.current.contains(e.target as Node)
       ) {
         setDropdownOpen(false);
+      }
+      if (
+        langDropdownRef.current &&
+        !langDropdownRef.current.contains(e.target as Node)
+      ) {
+        setLangDropdownOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -95,10 +106,7 @@ export default function Header({
     if (!email.trim() || !password.trim()) {
       setAuthMsg({
         type: "error",
-        text:
-          lang === "uz"
-            ? "Email va parolni kiriting."
-            : "Please enter your email and password.",
+        text: tc("authModal.errMissingFields"),
       });
       return;
     }
@@ -119,10 +127,7 @@ export default function Header({
         if (!data.session) {
           setAuthMsg({
             type: "success",
-            text:
-              lang === "uz"
-                ? "Hisob yaratildi! Tizimga kiritilmoqda..."
-                : "Account created! Signing you in...",
+            text: tc("authModal.msgAccountCreatedSigningIn"),
           });
 
           const localUser = setStoredLocalUser(email, data.user?.id);
@@ -135,10 +140,7 @@ export default function Header({
           setUser(data.session.user);
           setAuthMsg({
             type: "success",
-            text:
-              lang === "uz"
-                ? "Ro'yxatdan muvaffaqiyatli o'tdingiz!"
-                : "Account created! Signed in successfully!",
+            text: tc("authModal.msgSignUpSuccess"),
           });
           setTimeout(() => setAuthModalOpen(false), 1200);
         }
@@ -157,10 +159,7 @@ export default function Header({
             // Automatic bypass for unconfirmed emails so students can test immediately
             setAuthMsg({
               type: "success",
-              text:
-                lang === "uz"
-                  ? "Email tasdiqlanmagan, ammo test rejimi faollashtirildi! Tizimga kiritilmoqda..."
-                  : "Email not confirmed. Activating instant student test access...",
+              text: tc("authModal.msgEmailBypass"),
             });
 
             const localUser = setStoredLocalUser(email);
@@ -179,16 +178,13 @@ export default function Header({
           setUser(data.session.user);
           setAuthMsg({
             type: "success",
-            text:
-              lang === "uz"
-                ? "Tizimga xush kelibsiz!"
-                : "Signed in successfully!",
+            text: tc("authModal.msgSignedIn"),
           });
           setTimeout(() => setAuthModalOpen(false), 1200);
         }
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Authentication error";
+      const msg = err instanceof Error ? err.message : tc("authModal.errAuthGeneric");
       setAuthMsg({ type: "error", text: msg });
     } finally {
       setAuthLoading(false);
@@ -199,10 +195,7 @@ export default function Header({
     const targetEmail = email.trim() || "student@algouz.edu";
     setAuthMsg({
       type: "success",
-      text:
-        lang === "uz"
-          ? "Tezkor talaba hisobi yoqildi!"
-          : "Instant student access activated!",
+      text: tc("authModal.msgInstantActivated"),
     });
     const localUser = setStoredLocalUser(targetEmail);
     setUser(localUser);
@@ -220,7 +213,7 @@ export default function Header({
       });
       if (error) throw error;
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "OAuth error";
+      const msg = err instanceof Error ? err.message : tc("authModal.errOAuthGeneric");
       setAuthMsg({ type: "error", text: msg });
     }
   };
@@ -306,15 +299,53 @@ export default function Header({
             )}
           </div>
 
-          {/* Language Toggle */}
-          <button
-            onClick={toggleLang}
-            title="Switch language / Tilni almashtirish"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs sm:text-sm text-slate-300 hover:border-indigo-500 hover:text-white transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
-          >
-            <Globe className="w-3.5 h-3.5 text-slate-400" />
-            <span className="font-medium">{t.langSwitch}</span>
-          </button>
+          {/* Language Selector (UZ / RU / EN) */}
+          <div className="relative" ref={langDropdownRef}>
+            <button
+              onClick={() => setLangDropdownOpen((o) => !o)}
+              aria-haspopup="listbox"
+              aria-expanded={langDropdownOpen}
+              title={t.switchLanguageTitle}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs sm:text-sm text-slate-300 hover:border-indigo-500 hover:text-white transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            >
+              <Globe className="w-3.5 h-3.5 text-slate-400" />
+              <span className="font-medium">{t.languages[lang]}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+                  langDropdownOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {langDropdownOpen && (
+              <div
+                role="listbox"
+                className="absolute right-0 mt-1.5 w-36 rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/60 py-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+              >
+                {SUPPORTED_LANGS.map((code: Lang) => (
+                  <button
+                    key={code}
+                    role="option"
+                    aria-selected={lang === code}
+                    onClick={() => {
+                      setLang(code);
+                      setLangDropdownOpen(false);
+                    }}
+                    className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm flex items-center justify-between transition-colors duration-100 ${
+                      lang === code
+                        ? "bg-indigo-600/20 text-indigo-300 font-medium"
+                        : "text-slate-300 hover:bg-zinc-800 hover:text-white"
+                    }`}
+                  >
+                    <span>{t.languages[code]}</span>
+                    <span className="text-[10px] font-mono uppercase text-slate-500">
+                      {code}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Student Auth / Profile Badge */}
           {user ? (
@@ -324,7 +355,7 @@ export default function Header({
             >
               <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="max-w-[120px] truncate">
-                {user.email?.split("@")[0] || "Student"}
+                {user.email?.split("@")[0] || t.auth.student}
               </span>
             </button>
           ) : (
@@ -336,9 +367,7 @@ export default function Header({
               className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/50 text-xs sm:text-sm font-medium text-indigo-200 hover:text-white transition-all duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
             >
               <UserIcon className="w-3.5 h-3.5 text-indigo-400" />
-              <span className="font-mono text-xs">
-                {lang === "uz" ? "Kirish" : "Sign In"}
-              </span>
+              <span className="font-mono text-xs">{t.auth.signIn}</span>
             </button>
           )}
         </div>
@@ -357,19 +386,13 @@ export default function Header({
                 <div>
                   <h3 className="text-sm font-bold text-white">
                     {user
-                      ? lang === "uz"
-                        ? "Talaba Kabineti"
-                        : "Student Profile"
+                      ? tc("authModal.profileTitle")
                       : authMode === "signin"
-                      ? lang === "uz"
-                        ? "Tizimga Kirish"
-                        : "Student Sign In"
-                      : lang === "uz"
-                        ? "Ro'yxatdan O'tish"
-                        : "Create Account"}
+                      ? tc("authModal.signInTitle")
+                      : tc("authModal.signUpTitle")}
                   </h3>
                   <p className="text-[11px] font-mono text-indigo-300">
-                    Supabase Auth · AlgoUZ CS Lab
+                    {tc("authModal.subtitle")}
                   </p>
                 </div>
               </div>
@@ -387,9 +410,7 @@ export default function Header({
               <div className="flex flex-col gap-4">
                 <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 flex flex-col gap-1.5">
                   <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
-                    {lang === "uz"
-                      ? "Faol Talaba Akkaunti"
-                      : "Active Student Account"}
+                    {tc("authModal.activeAccount")}
                   </span>
                   <span className="text-sm font-mono font-bold text-white break-all">
                     {user.email}
@@ -397,23 +418,15 @@ export default function Header({
                   <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5 mt-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     {user.user_metadata?.is_local_bypass
-                      ? lang === "uz"
-                        ? "Tezkor Talaba Rejimi (Email tasdiqisiz faol)"
-                        : "Instant Student Access (Active)"
-                      : lang === "uz"
-                      ? "Bulutli saqlash faol"
-                      : "Cloud Sync Active"}
+                      ? tc("authModal.instantAccessActive")
+                      : tc("authModal.cloudSyncActive")}
                   </span>
                 </div>
 
                 <p className="text-xs text-slate-300 font-sans leading-relaxed">
                   {user.user_metadata?.is_local_bypass
-                    ? lang === "uz"
-                      ? "Siz email tasdiqlanishini kutmasdan barcha laboratoriya vositalari va AI Masala Yechuvchidan to'liq foydalanishingiz mumkin."
-                      : "You have instant student access without email verification delays. All labs and AI Problem Solver runs are fully functional."
-                    : lang === "uz"
-                    ? "Siz tizimga muvaffaqiyatli ulangansiz. 'AI Masala Yechuvchi' bo'limida tahlil qilingan masalalar avtomatik ravishda profilingizga saqlanadi."
-                    : "You are signed in with Supabase. Analyses generated in the AI Problem Solver will sync to your personal account history."}
+                    ? tc("authModal.instantAccessDesc")
+                    : tc("authModal.cloudSyncDesc")}
                 </p>
 
                 <button
@@ -421,9 +434,7 @@ export default function Header({
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 font-mono text-xs font-semibold transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
-                  <span>
-                    {lang === "uz" ? "Chiqish (Sign Out)" : "Sign Out"}
-                  </span>
+                  <span>{tc("auth.signOut")}</span>
                 </button>
               </div>
             ) : (
@@ -443,7 +454,7 @@ export default function Header({
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    {lang === "uz" ? "Kirish" : "Sign In"}
+                    {tc("authModal.signInTab")}
                   </button>
                   <button
                     type="button"
@@ -457,7 +468,7 @@ export default function Header({
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    {lang === "uz" ? "Ro'yxatdan O'tish" : "Sign Up"}
+                    {tc("authModal.signUpTab")}
                   </button>
                 </div>
 
@@ -485,18 +496,14 @@ export default function Header({
                       d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
                     />
                   </svg>
-                  <span>
-                    {lang === "uz"
-                      ? "Google orqali kirish"
-                      : "Continue with Google"}
-                  </span>
+                  <span>{tc("authModal.continueGoogle")}</span>
                 </button>
 
                 {/* Divider */}
                 <div className="relative flex items-center justify-center">
                   <div className="border-t border-zinc-800 w-full" />
                   <span className="bg-zinc-950 px-2 text-[10px] font-mono uppercase text-slate-500 absolute">
-                    {lang === "uz" ? "Yoki Email bilan" : "Or with Email"}
+                    {tc("authModal.orWithEmail")}
                   </span>
                 </div>
 
@@ -512,7 +519,7 @@ export default function Header({
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="student@university.edu"
+                      placeholder={tc("authModal.emailPlaceholder")}
                       className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                     />
                   </div>
@@ -537,9 +544,9 @@ export default function Header({
                     {authLoading ? (
                       <span>...</span>
                     ) : authMode === "signin" ? (
-                      lang === "uz" ? "Kirish" : "Sign In"
+                      tc("authModal.signInTab")
                     ) : (
-                      lang === "uz" ? "Hisob Ochish" : "Sign Up"
+                      tc("authModal.signUpSubmit")
                     )}
                   </button>
 
@@ -550,11 +557,7 @@ export default function Header({
                     className="flex items-center justify-center gap-1.5 w-full py-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800/80 text-[11px] font-mono text-slate-400 hover:text-emerald-300 transition-colors"
                   >
                     <Zap className="w-3.5 h-3.5 text-amber-400" />
-                    <span>
-                      {lang === "uz"
-                        ? "Email tasdiqisiz tezkor kirish (Instant Access)"
-                        : "Instant Student Access (No email wait)"}
-                    </span>
+                    <span>{tc("authModal.instantBypassBtn")}</span>
                   </button>
                 </form>
 

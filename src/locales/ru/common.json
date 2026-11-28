@@ -1,0 +1,64 @@
+{
+  "appName": "AlgoUZ",
+  "tagline": "Визуализатор алгоритмов и ML",
+  "categories": "Категории",
+  "selectCategory": "Выберите категорию",
+  "cats": {
+    "sorting": "Алгоритмы сортировки",
+    "searching": "Алгоритмы поиска",
+    "graph": "Графовые алгоритмы",
+    "dp": "Динамическое программирование",
+    "ml": "Машинное обучение",
+    "dataStructures": "Структуры данных"
+  },
+  "workspace": {
+    "title": "Выберите алгоритм",
+    "subtitle": "Выберите категорию в меню выше, чтобы открыть интерактивную визуализацию."
+  },
+  "tabs": {
+    "sorting": "Сортировка",
+    "pathfinding": "Поиск пути",
+    "ml": "Машинное обучение",
+    "aiSolver": "AI Решатель задач",
+    "ariaLabel": "Вкладки визуализатора",
+    "comingSoon": "Скоро…"
+  },
+  "auth": {
+    "signIn": "Войти",
+    "signOut": "Выйти",
+    "student": "Студент"
+  },
+  "authModal": {
+    "profileTitle": "Кабинет студента",
+    "signInTitle": "Вход в систему",
+    "signUpTitle": "Регистрация",
+    "subtitle": "Supabase Auth · AlgoUZ CS Lab",
+    "activeAccount": "Активный аккаунт студента",
+    "instantAccessActive": "Быстрый студенческий доступ (активен)",
+    "cloudSyncActive": "Облачная синхронизация активна",
+    "instantAccessDesc": "Вы можете сразу пользоваться всеми лабораториями и AI-решателем без ожидания подтверждения по email.",
+    "cloudSyncDesc": "Вы вошли через Supabase. Разборы задач из AI-решателя будут сохраняться в историю вашего аккаунта.",
+    "signInTab": "Войти",
+    "signUpTab": "Регистрация",
+    "continueGoogle": "Войти через Google",
+    "orWithEmail": "Или через Email",
+    "emailPlaceholder": "student@university.edu",
+    "signUpSubmit": "Создать аккаунт",
+    "instantBypassBtn": "Быстрый вход без подтверждения email",
+    "errMissingFields": "Введите email и пароль.",
+    "msgAccountCreatedSigningIn": "Аккаунт создан! Выполняется вход...",
+    "msgSignUpSuccess": "Регистрация успешна! Добро пожаловать!",
+    "msgEmailBypass": "Email не подтверждён. Активируем тестовый доступ студента...",
+    "msgSignedIn": "Добро пожаловать!",
+    "msgInstantActivated": "Быстрый студенческий доступ активирован!",
+    "errAuthGeneric": "Ошибка аутентификации",
+    "errOAuthGeneric": "Ошибка OAuth"
+  },
+  "langSwitch": "Русский",
+  "languages": {
+    "uz": "O'zbek",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "switchLanguageTitle": "Выбрать язык"
+}

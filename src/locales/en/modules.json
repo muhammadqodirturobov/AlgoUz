@@ -1,0 +1,101 @@
+{
+  "dsa": {
+    "title": "Data Structures & Algorithms",
+    "description": "Explore interactive sorting, graph, and machine learning visualizers."
+  },
+  "codeViz": {
+    "title": "Code Execution Visualizer",
+    "description": "Trace call stacks, variables, and memory state step by step."
+  },
+  "practice": {
+    "title": "Coding Practice & Online Judge",
+    "description": "Solve algorithmic problems with automated test execution."
+  },
+  "systemDesign": {
+    "title": "Interactive System Design",
+    "description": "Architect scalable distributed systems and evaluate trade-offs."
+  },
+  "interview": {
+    "title": "Technical Interview Preparation",
+    "description": "Practice timed mock interviews and structured rubrics."
+  },
+  "dashboard": {
+    "title": "Dashboard, Progress & Leaderboards",
+    "description": "Track solved problems, streaks, and community rankings."
+  },
+  "pricing": {
+    "title": "Pricing",
+    "description": "Compare Free and Pro plans."
+  },
+  "aiSolver": {
+    "headerTitle": "AI Problem Solver & Explainer",
+    "headerSubtitle": "Submit CP/Olympiad tasks or code snippets to decompose execution into an interactive timeline",
+    "loadSampleBtn": "Load Sample Olympiad Task (Two Sum / Maximum Subarray)",
+    "historyBtn": "History",
+    "historyDrawerTitle": "Saved Problem History",
+    "close": "Close",
+    "deleteTitle": "Delete",
+    "modeProblem": "Problem Statement",
+    "modeCode": "My Code Snippet",
+    "labelTitle": "Problem Title / Name",
+    "placeholderTitle": "e.g. Maximum Subarray Sum",
+    "labelDescProblem": "Problem Description & Constraints",
+    "labelDescCode": "C++ or Python Source Code",
+    "formatCode": "C++ / Python",
+    "formatText": "Plain Text / Markdown",
+    "placeholderDescProblem": "Describe the input format, output, and constraints...",
+    "placeholderDescCode": "Paste your algorithmic code here...",
+    "labelTestcase": "Sample Testcase Input (Optional)",
+    "placeholderTestcase": "e.g. nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+    "errEmptyInput": "Please provide a problem title or code snippet.",
+    "errAnalyzeFailed": "Failed to analyze problem.",
+    "submitting": "Querying Gemini API & Simulating Execution...",
+    "submit": "Analyze & Generate Step Visualizer",
+    "guideTitle": "Gemini Intelligence & Algorithmic Engine",
+    "liveReady": "Live Ready",
+    "guideDesc": "Powered by Google Gemini 2.5 Flash structured output and AlgoUZ CS Laboratory simulation. Submissions are decomposed into discrete execution snapshots with Big-O complexity bounds and synchronized dual-language reference solutions.",
+    "featureScrubberTitle": "Step Scrubber",
+    "featureScrubberDesc": "Interactive progress slider with live state",
+    "featureDualTitle": "Dual Solutions",
+    "featureDualDesc": "Synchronized C++ & Python reference tabs",
+    "tip": "Tip: Click the 'Load Sample Olympiad Task' button above to test the entire pipeline with Kadane's Algorithm or Two Sum in one click.",
+    "identifiedAlgo": "Identified Algorithm:",
+    "defaultAlgo": "Algorithmic Solution",
+    "geminiBadge": "Gemini 2.5 Flash Live",
+    "offlineBadge": "CS Lab Engine",
+    "saved": "Saved!",
+    "saveBtn": "Save Explanation",
+    "timelineTitle": "Interactive Step-by-Step Progress Simulation",
+    "startStep": "Start (Step 1)",
+    "progressLabel": "Progress: {{pct}}%",
+    "endStep": "End (Step {{total}})",
+    "stepLabel": "Step {{num}}",
+    "stepOf": "Step {{num}} of {{total}}",
+    "lineLabel": "Line {{line}}",
+    "stateSnapshot": "State Snapshot:",
+    "complexityTitle": "Complexity Analysis",
+    "timeComplexity": "Time Complexity",
+    "spaceComplexity": "Space Complexity",
+    "edgeCases": "Critical Edge Cases:",
+    "referenceTitle": "Optimal Reference Implementation",
+    "copied": "Copied",
+    "copy": "Copy",
+    "presets": {
+      "kadane": {
+        "title": "Maximum Subarray (Kadane's Algorithm)",
+        "content": "Given an integer array nums, find the subarray with the largest sum, and return its sum. Solve in optimal O(N) linear time using Kadane's Algorithm.",
+        "testCase": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]"
+      },
+      "twoSum": {
+        "title": "Two Sum: Target Pair Finder",
+        "content": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. Each input has exactly one solution in O(N) time.",
+        "testCase": "nums = [2, 7, 11, 15], target = 9"
+      },
+      "binarySearch": {
+        "title": "Binary Search on Sorted Range",
+        "content": "Given an array of integers nums sorted in ascending order, and an integer target, write a function to search target in nums. Return its index or -1 in O(log n) runtime.",
+        "testCase": "nums = [-1, 0, 3, 5, 9, 12], target = 9"
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ import {
   ChevronUp,
   Cpu,
 } from "lucide-react";
-import { useI18n } from "@/lib/I18nProvider";
+import { useTranslation } from "react-i18next";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -37,8 +37,8 @@ export type Step = {
   comparisonsCount: number;
   swapsCount: number;
   codeLine: number; // 1-indexed line number in source template
-  explanationUz: string;
-  explanationEn: string;
+  messageKey: string;
+  messageParams?: Record<string, string | number>;
 };
 
 export type AlgoId = "bubble" | "merge";
@@ -54,8 +54,7 @@ interface AlgorithmComplexity {
   bestTime: string;
   space: string;
   stable: boolean;
-  descEn: string;
-  descUz: string;
+  descKey: string;
 }
 
 const COMPLEXITY_DATA: Record<AlgoId, AlgorithmComplexity> = {
@@ -65,10 +64,7 @@ const COMPLEXITY_DATA: Record<AlgoId, AlgorithmComplexity> = {
     bestTime: "Ω(n)",
     space: "O(1)",
     stable: true,
-    descEn:
-      "Repeatedly steps through the list, compares adjacent elements, and swaps them if out of order.",
-    descUz:
-      "Massiv bo'ylab ketma-ket yurib, qo'shni elementlarni taqqoslaydi va noto'g'ri tartibda bo'lsa almashtiradi.",
+    descKey: "sorting.descBubble",
   },
   merge: {
     worstTime: "O(n log n)",
@@ -76,10 +72,7 @@ const COMPLEXITY_DATA: Record<AlgoId, AlgorithmComplexity> = {
     bestTime: "Ω(n log n)",
     space: "O(n)",
     stable: true,
-    descEn:
-      "Divide-and-conquer paradigm that splits the list in halves, sorts recursively, and merges sorted sublists.",
-    descUz:
-      "Bo'lib tashla va hukmronlik qil: massivni ikkiga bo'ladi, rekursiv tartiblaydi va natijalarni birlashtiradi.",
+    descKey: "sorting.descMerge",
   },
 };
 
@@ -254,8 +247,7 @@ function precomputeBubble(input: number[]): Step[] {
     comparisonsCount: 0,
     swapsCount: 0,
     codeLine: 1,
-    explanationUz: "Boshlang'ich holat. Bubble Sort tahlili boshlandi.",
-    explanationEn: "Initial state. Bubble Sort execution initialized.",
+    messageKey: "stepBubbleInit",
   });
 
   for (let i = 0; i < n - 1; i++) {
@@ -269,8 +261,8 @@ function precomputeBubble(input: number[]): Step[] {
         comparisonsCount: comparisons,
         swapsCount: swaps,
         codeLine: 5,
-        explanationUz: `Taqqoslash: [${j}] (${a[j]}) va [${j + 1}] (${a[j + 1]}). Agar a[j] > a[j+1] bo'lsa, o'rin almashadi.`,
-        explanationEn: `Comparing indices [${j}] (${a[j]}) and [${j + 1}] (${a[j + 1]}). If a[j] > a[j+1], a swap occurs.`,
+        messageKey: "stepBubbleCompare",
+        messageParams: { j, j1: j + 1, vj: a[j], vj1: a[j + 1] },
       });
 
       if (a[j] > a[j + 1]) {
@@ -284,8 +276,8 @@ function precomputeBubble(input: number[]): Step[] {
           comparisonsCount: comparisons,
           swapsCount: swaps,
           codeLine: 6,
-          explanationUz: `Almashtirish bajarildi: [${j}] va [${j + 1}] o'rinlari almashdi. Yangi tartib: ${a[j]}, ${a[j + 1]}.`,
-          explanationEn: `Swap executed: [${j}] and [${j + 1}] exchanged. Elements now: ${a[j]}, ${a[j + 1]}.`,
+          messageKey: "stepBubbleSwap",
+          messageParams: { j, j1: j + 1, vj: a[j], vj1: a[j + 1] },
         });
       } else {
         steps.push({
@@ -296,8 +288,8 @@ function precomputeBubble(input: number[]): Step[] {
           comparisonsCount: comparisons,
           swapsCount: swaps,
           codeLine: 4,
-          explanationUz: `Tartib to'g'ri (a[${j}] <= a[${j + 1}]). Keyingi qo'shni juftlikka o'tilmoqda.`,
-          explanationEn: `Order correct (a[${j}] <= a[${j + 1}]). Advancing to next adjacent pair.`,
+          messageKey: "stepBubbleNoSwap",
+          messageParams: { j, j1: j + 1 },
         });
       }
     }
@@ -311,8 +303,8 @@ function precomputeBubble(input: number[]): Step[] {
       comparisonsCount: comparisons,
       swapsCount: swaps,
       codeLine: 3,
-      explanationUz: `O'tish ${i + 1} yakunlandi. Maksimal qiymat [${n - 1 - i}] indeksiga o'rnatildi (${a[n - 1 - i]}).`,
-      explanationEn: `Pass ${i + 1} completed. Maximum element bubbled to final index [${n - 1 - i}] (${a[n - 1 - i]}).`,
+      messageKey: "stepBubblePassDone",
+      messageParams: { pass: i + 1, idx: n - 1 - i, val: a[n - 1 - i] },
     });
   }
 
@@ -325,8 +317,8 @@ function precomputeBubble(input: number[]): Step[] {
     comparisonsCount: comparisons,
     swapsCount: swaps,
     codeLine: 7,
-    explanationUz: `Saralash muvaffaqiyatli yakunlandi! Jami taqqoslashlar: ${comparisons}, almashtirishlar: ${swaps}.`,
-    explanationEn: `Sorting completed successfully! Total comparisons: ${comparisons}, swaps: ${swaps}.`,
+    messageKey: "stepBubbleDone",
+    messageParams: { comparisons, swaps },
   });
 
   return steps;
@@ -350,8 +342,7 @@ function precomputeMerge(input: number[]): Step[] {
     comparisonsCount: 0,
     swapsCount: 0,
     codeLine: 1,
-    explanationUz: "Boshlang'ich holat. Merge Sort (bo'lib tashla va hukmronlik qil) boshlandi.",
-    explanationEn: "Initial state. Merge Sort (divide-and-conquer) initialized.",
+    messageKey: "stepMergeInit",
   });
 
   function merge(left: number, mid: number, right: number) {
@@ -369,8 +360,8 @@ function precomputeMerge(input: number[]): Step[] {
       comparisonsCount: comparisons,
       swapsCount: accesses,
       codeLine: 6,
-      explanationUz: `Qismlar birlashtirilmoqda: [${left}..${mid}] va [${mid + 1}..${right}].`,
-      explanationEn: `Merging subarrays: [${left}..${mid}] and [${mid + 1}..${right}].`,
+      messageKey: "stepMergeStart",
+      messageParams: { left, mid, mid1: mid + 1, right },
     });
 
     while (i < L.length && j < R.length) {
@@ -383,8 +374,8 @@ function precomputeMerge(input: number[]): Step[] {
         comparisonsCount: comparisons,
         swapsCount: accesses,
         codeLine: 9,
-        explanationUz: `Taqqoslash: chap [${left + i}]=${L[i]} va o'ng [${mid + 1 + j}]=${R[j]}.`,
-        explanationEn: `Comparing: left [${left + i}]=${L[i]} and right [${mid + 1 + j}]=${R[j]}.`,
+        messageKey: "stepMergeCompare",
+        messageParams: { li: left + i, lv: L[i], ri: mid + 1 + j, rv: R[j] },
       });
 
       if (L[i] <= R[j]) {
@@ -402,8 +393,8 @@ function precomputeMerge(input: number[]): Step[] {
         comparisonsCount: comparisons,
         swapsCount: accesses,
         codeLine: 10,
-        explanationUz: `Kichikroq qiymat (${a[k]}) asosiy massivning [${k}] indeksiga yozildi.`,
-        explanationEn: `Smaller value (${a[k]}) placed into master array index [${k}].`,
+        messageKey: "stepMergeWrite",
+        messageParams: { val: a[k], k },
       });
       k++;
     }
@@ -419,8 +410,8 @@ function precomputeMerge(input: number[]): Step[] {
         comparisonsCount: comparisons,
         swapsCount: accesses,
         codeLine: 10,
-        explanationUz: `Chap qismdan qolgan element (${a[k]}) [${k}] ga ko'chirildi.`,
-        explanationEn: `Remaining element from left partition (${a[k]}) copied to [${k}].`,
+        messageKey: "stepMergeRestLeft",
+        messageParams: { val: a[k], k },
       });
       k++;
     }
@@ -436,8 +427,8 @@ function precomputeMerge(input: number[]): Step[] {
         comparisonsCount: comparisons,
         swapsCount: accesses,
         codeLine: 12,
-        explanationUz: `O'ng qismdan qolgan element (${a[k]}) [${k}] ga ko'chirildi.`,
-        explanationEn: `Remaining element from right partition (${a[k]}) copied to [${k}].`,
+        messageKey: "stepMergeRestRight",
+        messageParams: { val: a[k], k },
       });
       k++;
     }
@@ -454,8 +445,8 @@ function precomputeMerge(input: number[]): Step[] {
       comparisonsCount: comparisons,
       swapsCount: accesses,
       codeLine: 6,
-      explanationUz: `[${left}..${right}] oraliq muvaffaqiyatli saralangan holatda birlashtirildi.`,
-      explanationEn: `Subarray [${left}..${right}] successfully merged in sorted order.`,
+      messageKey: "stepMergeMerged",
+      messageParams: { left, right },
     });
   }
 
@@ -470,8 +461,8 @@ function precomputeMerge(input: number[]): Step[] {
       comparisonsCount: comparisons,
       swapsCount: accesses,
       codeLine: 3,
-      explanationUz: `Bo'lish: oraliq [${left}..${right}] o'rtasi m=${mid} orqali ikkiga ajratildi.`,
-      explanationEn: `Divide: subarray [${left}..${right}] split at mid m=${mid}.`,
+      messageKey: "stepMergeDivide",
+      messageParams: { left, right, mid },
     });
     sort(left, mid);
     sort(mid + 1, right);
@@ -489,8 +480,8 @@ function precomputeMerge(input: number[]): Step[] {
     comparisonsCount: comparisons,
     swapsCount: accesses,
     codeLine: 1,
-    explanationUz: `Merge Sort yakunlandi! Jami taqqoslashlar: ${comparisons}, yozishlar: ${accesses}.`,
-    explanationEn: `Merge Sort complete! Total comparisons: ${comparisons}, array writes: ${accesses}.`,
+    messageKey: "stepMergeDone",
+    messageParams: { comparisons, writes: accesses },
   });
 
   return steps;
@@ -524,7 +515,7 @@ function barColour(idx: number, step: Step, isDone: boolean): string {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function SortingVisualizer() {
-  const { lang } = useI18n();
+  const { t } = useTranslation("dsa");
 
   // ── State ─────────────────────────────────────────────────────────────────
   const [sourceArray, setSourceArray] = useState<number[]>(DEFAULT_ARRAY);
@@ -641,19 +632,11 @@ export default function SortingVisualizer() {
     const nums = parts.map((p) => parseInt(p, 10)).filter((p) => !isNaN(p));
 
     if (nums.length < 4) {
-      setInputError(
-        lang === "uz"
-          ? "Kamida 4 ta son kiriting (masalan: 45, 12, 85, 32, 8)"
-          : "Please enter at least 4 numbers (e.g. 45, 12, 85, 32, 8)"
-      );
+      setInputError(t("sorting.errMinNumbers"));
       return;
     }
     if (nums.length > 36) {
-      setInputError(
-        lang === "uz"
-          ? "Maksimal 36 ta son kiritish mumkin"
-          : "Maximum 36 numbers allowed for clean canvas rendering"
-      );
+      setInputError(t("sorting.errMaxNumbers"));
       return;
     }
 
@@ -695,7 +678,7 @@ export default function SortingVisualizer() {
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800">
             <Cpu className="w-4 h-4 text-indigo-400" />
             <span className="text-xs font-mono font-semibold uppercase text-slate-300">
-              AlgoUZ CS Lab
+              {t("sorting.labTitle")}
             </span>
           </div>
 
@@ -710,7 +693,7 @@ export default function SortingVisualizer() {
                     : "text-slate-400 hover:text-white hover:bg-zinc-800"
                 }`}
               >
-                {id === "bubble" ? "Bubble Sort" : "Merge Sort"}
+                {id === "bubble" ? t("sorting.bubbleSort") : t("sorting.mergeSort")}
               </button>
             ))}
           </div>
@@ -728,8 +711,8 @@ export default function SortingVisualizer() {
           <Code2 className="w-3.5 h-3.5 text-indigo-400" />
           <span>
             {isCodePanelOpen
-              ? lang === "uz" ? "Kodni yashirish" : "Hide Code Panel"
-              : lang === "uz" ? "Kodni ko'rsatish" : "Show Code Panel"}
+              ? t("sorting.hideCodePanel")
+              : t("sorting.showCodePanel")}
           </span>
           {isCodePanelOpen ? (
             <ChevronUp className="w-3.5 h-3.5 text-slate-400" />
@@ -753,7 +736,7 @@ export default function SortingVisualizer() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
-                {lang === "uz" ? "Taqqoslar" : "Comparisons"}
+                {t("sorting.comparisons")}
               </span>
               <span className="text-lg font-bold font-mono text-amber-400 tabular-nums">
                 {currentStep.comparisonsCount}
@@ -763,8 +746,8 @@ export default function SortingVisualizer() {
             <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
                 {algo === "bubble"
-                  ? lang === "uz" ? "Almashtirishlar" : "Swaps"
-                  : lang === "uz" ? "Yozishlar" : "Array Writes"}
+                  ? t("sorting.swaps")
+                  : t("sorting.arrayWrites")}
               </span>
               <span className="text-lg font-bold font-mono text-rose-400 tabular-nums">
                 {currentStep.swapsCount}
@@ -773,7 +756,7 @@ export default function SortingVisualizer() {
 
             <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
-                {lang === "uz" ? "Elementlar Soni" : "Array Size"}
+                {t("sorting.arraySize")}
               </span>
               <span className="text-lg font-bold font-mono text-cyan-400 tabular-nums">
                 N = {currentStep.array.length}
@@ -782,7 +765,7 @@ export default function SortingVisualizer() {
 
             <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
-                {lang === "uz" ? "Ijro Qadami" : "Active Step"}
+                {t("sorting.activeStep")}
               </span>
               <span className="text-lg font-bold font-mono text-indigo-300 tabular-nums">
                 {stepIdx + 1} / {steps.length}
@@ -796,7 +779,7 @@ export default function SortingVisualizer() {
             className="relative w-full rounded-2xl border border-zinc-800 bg-slate-900/70 p-4 shadow-xl overflow-hidden"
             style={{ height: "340px" }}
             role="img"
-            aria-label="Algorithm visualization canvas"
+            aria-label={t("sorting.canvasAria")}
           >
             {/* Engineering Grid Pattern */}
             <div
@@ -847,10 +830,13 @@ export default function SortingVisualizer() {
                   <span className="text-emerald-400 font-bold text-xl">✓</span>
                   <div>
                     <p className="text-sm font-bold text-emerald-300">
-                      {lang === "uz" ? "Saralash yakunlandi!" : "Sorted Successfully!"}
+                      {t("sorting.sortedSuccessfully")}
                     </p>
                     <p className="text-xs font-mono text-emerald-400/80">
-                      {currentStep.comparisonsCount} comparisons · {currentStep.swapsCount} ops
+                      {t("sorting.summaryStats", {
+                        comparisons: currentStep.comparisonsCount,
+                        ops: currentStep.swapsCount,
+                      })}
                     </p>
                   </div>
                 </div>
@@ -863,24 +849,24 @@ export default function SortingVisualizer() {
             <div className="flex flex-wrap gap-4">
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-indigo-600" />
-                <span>{lang === "uz" ? "Boshlang'ich" : "Unsorted"}</span>
+                <span>{t("sorting.unsorted")}</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-amber-400" />
-                <span>{lang === "uz" ? "Taqqoslanmoqda" : "Comparing"}</span>
+                <span>{t("sorting.comparing")}</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" />
-                <span>{lang === "uz" ? "Almashuv / Yozish" : "Swap / Write"}</span>
+                <span>{t("sorting.swapOrWrite")}</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
-                <span>{lang === "uz" ? "Saralangan" : "Sorted"}</span>
+                <span>{t("sorting.sorted")}</span>
               </span>
             </div>
           </div>
 
-          {/* 4. Real-time Bilingual Explanation Banner */}
+          {/* 4. Real-time Localized Explanation Banner */}
           <div
             suppressHydrationWarning
             className="flex items-start gap-3 px-4 py-3 rounded-xl border border-zinc-800 bg-zinc-900/80"
@@ -890,9 +876,7 @@ export default function SortingVisualizer() {
               suppressHydrationWarning
               className="text-xs sm:text-sm text-slate-200 leading-snug font-mono"
             >
-              {lang === "uz"
-                ? currentStep.explanationUz
-                : currentStep.explanationEn}
+              {t(`sorting.${currentStep.messageKey}`, currentStep.messageParams ?? {})}
             </p>
           </div>
 
@@ -902,7 +886,7 @@ export default function SortingVisualizer() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => handlePresetSelect("random")}
-                title={lang === "uz" ? "Yangi tasodifiy massiv" : "New random array"}
+                title={t("sorting.newRandomArray")}
                 className="p-2.5 rounded-xl border border-zinc-700 bg-zinc-800/80 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors"
               >
                 <Shuffle className="w-4 h-4" />
@@ -911,7 +895,7 @@ export default function SortingVisualizer() {
               <button
                 onClick={handleReset}
                 disabled={isFirst && !isPlaying}
-                title={lang === "uz" ? "Qayta boshlash" : "Reset"}
+                title={t("sorting.reset")}
                 className="p-2.5 rounded-xl border border-zinc-700 bg-zinc-800/80 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -920,7 +904,7 @@ export default function SortingVisualizer() {
               <button
                 onClick={handlePrev}
                 disabled={isFirst || isPlaying}
-                title={lang === "uz" ? "Oldingi qadam" : "Previous step"}
+                title={t("sorting.prevStep")}
                 className="p-2.5 rounded-xl border border-zinc-700 bg-zinc-800/80 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
               >
                 <SkipBack className="w-4 h-4" />
@@ -933,17 +917,17 @@ export default function SortingVisualizer() {
                 {isPlaying ? (
                   <>
                     <Pause className="w-4 h-4" />
-                    <span>{lang === "uz" ? "To'xtat" : "Pause"}</span>
+                    <span>{t("sorting.pause")}</span>
                   </>
                 ) : isDone ? (
                   <>
                     <RotateCcw className="w-4 h-4" />
-                    <span>{lang === "uz" ? "Qayta" : "Replay"}</span>
+                    <span>{t("sorting.replay")}</span>
                   </>
                 ) : (
                   <>
                     <Play className="w-4 h-4" />
-                    <span>{lang === "uz" ? "Ijro" : "Play"}</span>
+                    <span>{t("sorting.play")}</span>
                   </>
                 )}
               </button>
@@ -951,7 +935,7 @@ export default function SortingVisualizer() {
               <button
                 onClick={handleNext}
                 disabled={isDone || isPlaying}
-                title={lang === "uz" ? "Keyingi qadam" : "Next step"}
+                title={t("sorting.nextStep")}
                 className="p-2.5 rounded-xl border border-zinc-700 bg-zinc-800/80 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
               >
                 <SkipForward className="w-4 h-4" />
@@ -961,7 +945,7 @@ export default function SortingVisualizer() {
             {/* Speed Slider */}
             <div className="flex items-center gap-3">
               <span className="text-xs font-mono text-slate-400">
-                {lang === "uz" ? "Tezlik:" : "Speed:"}
+                {t("sorting.speed")}
               </span>
               <input
                 type="range"
@@ -983,13 +967,13 @@ export default function SortingVisualizer() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-mono font-semibold uppercase text-slate-400 flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-indigo-400" />
-                {lang === "uz" ? "Ma'lumotlar In'yeksiyasi (Data Injection)" : "Data Injection Toolbar"}
+                {t("sorting.dataInjectionTitle")}
               </span>
 
               {/* Presets dropdown */}
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-mono text-slate-400">
-                  {lang === "uz" ? "Shablonlar:" : "Presets:"}
+                  {t("sorting.presetsLabel")}
                 </span>
                 <select
                   value={selectedPreset}
@@ -1000,12 +984,12 @@ export default function SortingVisualizer() {
                   }
                   className="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-950 border border-zinc-700 text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 cursor-pointer"
                 >
-                  <option value="random">Randomized</option>
-                  <option value="reversed">Worst Case (Reversed)</option>
-                  <option value="nearly">Nearly Sorted</option>
-                  <option value="few">Few Unique</option>
+                  <option value="random">{t("sorting.presetRandom")}</option>
+                  <option value="reversed">{t("sorting.presetReversed")}</option>
+                  <option value="nearly">{t("sorting.presetNearly")}</option>
+                  <option value="few">{t("sorting.presetFew")}</option>
                   {selectedPreset === "custom" && (
-                    <option value="custom">Custom Array</option>
+                    <option value="custom">{t("sorting.presetCustom")}</option>
                   )}
                 </select>
               </div>
@@ -1017,18 +1001,14 @@ export default function SortingVisualizer() {
                 type="text"
                 value={customInput}
                 onChange={(e) => setCustomInput(e.target.value)}
-                placeholder={
-                  lang === "uz"
-                    ? "Maxsus massiv (masalan: 45, 12, 85, 32, 8)"
-                    : "Custom array (e.g. 45, 12, 85, 32, 8)"
-                }
+                placeholder={t("sorting.customPlaceholder")}
                 className="flex-1 px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
               />
               <button
                 type="submit"
                 className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-mono font-medium text-slate-200 hover:text-white transition-colors"
               >
-                {lang === "uz" ? "Qo'llash" : "Apply"}
+                {t("sorting.apply")}
               </button>
             </form>
 
@@ -1113,9 +1093,7 @@ export default function SortingVisualizer() {
                 <div className="flex items-center gap-2">
                   <Activity className="w-4 h-4 text-cyan-400" />
                   <span className="text-xs font-mono font-semibold uppercase text-slate-200">
-                    {lang === "uz"
-                      ? "Asimptotik Murakkablik (Big-O)"
-                      : "Asymptotic Complexity (Big-O)"}
+                    {t("sorting.complexityTitle")}
                   </span>
                 </div>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-indigo-300 border border-zinc-700">
@@ -1127,7 +1105,7 @@ export default function SortingVisualizer() {
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col">
                   <span className="text-[10px] font-mono text-slate-500 uppercase">
-                    {lang === "uz" ? "Eng Yomon Holat" : "Worst Case"}
+                    {t("sorting.worstCase")}
                   </span>
                   <span className="text-sm font-bold font-mono text-rose-400">
                     {complexity.worstTime}
@@ -1136,7 +1114,7 @@ export default function SortingVisualizer() {
 
                 <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col">
                   <span className="text-[10px] font-mono text-slate-500 uppercase">
-                    {lang === "uz" ? "O'rtacha Holat" : "Average Case"}
+                    {t("sorting.averageCase")}
                   </span>
                   <span className="text-sm font-bold font-mono text-amber-400">
                     {complexity.avgTime}
@@ -1145,7 +1123,7 @@ export default function SortingVisualizer() {
 
                 <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col">
                   <span className="text-[10px] font-mono text-slate-500 uppercase">
-                    {lang === "uz" ? "Eng Yaxshi Holat" : "Best Case"}
+                    {t("sorting.bestCase")}
                   </span>
                   <span className="text-sm font-bold font-mono text-emerald-400">
                     {complexity.bestTime}
@@ -1154,7 +1132,7 @@ export default function SortingVisualizer() {
 
                 <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col">
                   <span className="text-[10px] font-mono text-slate-500 uppercase">
-                    {lang === "uz" ? "Qo'shimcha Xotira" : "Aux Space"}
+                    {t("sorting.auxSpace")}
                   </span>
                   <span className="text-sm font-bold font-mono text-cyan-400">
                     {complexity.space}
@@ -1164,16 +1142,16 @@ export default function SortingVisualizer() {
 
               {/* Stability & Theoretical summary */}
               <div className="flex items-center justify-between text-xs font-mono pt-1 text-slate-400 border-t border-zinc-800">
-                <span>{lang === "uz" ? "Barqarorlik (Stability):" : "Stability:"}</span>
+                <span>{t("sorting.stabilityLabel")}</span>
                 <span className="font-semibold text-emerald-400">
                   {complexity.stable
-                    ? lang === "uz" ? "Barqaror (Stable) ✓" : "Stable ✓"
-                    : lang === "uz" ? "No-barqaror (Unstable)" : "Unstable"}
+                    ? t("sorting.stableBadge")
+                    : t("sorting.unstableBadge")}
                 </span>
               </div>
 
               <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                {lang === "uz" ? complexity.descUz : complexity.descEn}
+                {t(complexity.descKey)}
               </p>
             </div>
           </div>

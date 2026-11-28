@@ -25,18 +25,22 @@ import {
   Zap,
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
+import { useTranslation } from "react-i18next";
 import { useI18n } from "@/lib/I18nProvider";
 import { supabase, subscribeToAuth } from "@/lib/supabaseClient";
 
 export interface StepExplanation {
   stepNumber: number;
   descriptionUz?: string;
+  descriptionRu?: string;
   descriptionEn?: string;
   stateSnapshot: string;
   highlightedLine?: number;
   titleUz?: string;
+  titleRu?: string;
   titleEn?: string;
   explanationUz?: string;
+  explanationRu?: string;
   explanationEn?: string;
   activeLine?: number;
 }
@@ -47,30 +51,47 @@ export interface ProblemAnalysisResponse {
   timeComplexity?: string;
   spaceComplexity?: string;
   complexityExplanationUz?: string;
+  complexityExplanationRu?: string;
   complexityExplanationEn?: string;
   steps: StepExplanation[];
   referenceSolutionCpp?: string;
   referenceSolutionPython?: string;
   provider?: "gemini-live" | "algo-engine-offline";
   note?: string;
+  noteUz?: string;
+  noteRu?: string;
+  noteEn?: string;
   // Aliases for compatibility
   algorithmName?: string;
   algorithmCategory?: string;
   approachSummaryUz?: string;
+  approachSummaryRu?: string;
   approachSummaryEn?: string;
   complexity?: {
     timeWorst: string;
     timeAverage: string;
     space: string;
     edgeCasesUz: string[];
+    edgeCasesRu?: string[];
     edgeCasesEn: string[];
     breakdownUz: string;
+    breakdownRu?: string;
     breakdownEn: string;
   };
   referenceCode?: {
     python: string;
     cpp: string;
   };
+}
+
+type PresetId = "kadane" | "twoSum" | "binarySearch";
+
+function pickLocalized<T>(
+  lang: "uz" | "ru" | "en",
+  values: { uz?: T; ru?: T; en?: T },
+  fallback: T
+): T {
+  return values[lang] ?? values.en ?? values.uz ?? fallback;
 }
 
 interface SavedProblemItem {
@@ -107,19 +128,31 @@ const PRESET_EXAMPLES = [
 
 export default function ProblemExplainer() {
   const { lang } = useI18n();
+  const { t } = useTranslation("modules");
 
   // Current user state
   const [user, setUser] = useState<User | null>(null);
 
-  // Mode and form states
+  // Mode and form states (default to localized Kadane preset)
+  const [activePreset, setActivePreset] = useState<PresetId | null>("kadane");
   const [mode, setMode] = useState<"problem" | "code">("problem");
-  const [title, setTitle] = useState<string>("Maximum Subarray (Kadane's Algorithm)");
-  const [content, setContent] = useState<string>(
-    "Given an integer array nums, find the subarray with the largest sum, and return its sum. Solve in optimal O(N) linear time using Kadane's Algorithm."
+  const [title, setTitle] = useState<string>(() =>
+    t("aiSolver.presets.kadane.title")
   );
-  const [testCase, setTestCase] = useState<string>(
-    "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]"
+  const [content, setContent] = useState<string>(() =>
+    t("aiSolver.presets.kadane.content")
   );
+  const [testCase, setTestCase] = useState<string>(() =>
+    t("aiSolver.presets.kadane.testCase")
+  );
+
+  // Keep unmodified preset fields synchronized when language changes
+  useEffect(() => {
+    if (!activePreset) return;
+    setTitle(t(`aiSolver.presets.${activePreset}.title`));
+    setContent(t(`aiSolver.presets.${activePreset}.content`));
+    setTestCase(t(`aiSolver.presets.${activePreset}.testCase`));
+  }, [lang, activePreset, t]);
 
   // Analysis Result and UI states
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -194,32 +227,29 @@ export default function ProblemExplainer() {
     loadSavedHistory();
   }, [loadSavedHistory]);
 
-  const handleApplyPreset = (ex: (typeof PRESET_EXAMPLES)[0]) => {
-    setMode(ex.mode);
-    setTitle(ex.title);
-    setContent(ex.content);
-    setTestCase(ex.testCase);
+  const handleApplyPreset = (presetId: PresetId) => {
+    setMode("problem");
+    setActivePreset(presetId);
+    setTitle(t(`aiSolver.presets.${presetId}.title`));
+    setContent(t(`aiSolver.presets.${presetId}.content`));
+    setTestCase(t(`aiSolver.presets.${presetId}.testCase`));
     setErrorMsg(null);
     setIsSaved(false);
   };
 
   // 1-Click Olympiad Task Loader (Two Sum / Maximum Subarray toggle)
   const handleLoadSampleOlympiad = () => {
-    if (title.includes("Maximum Subarray")) {
-      handleApplyPreset(PRESET_EXAMPLES[1]); // Two Sum
+    if (activePreset === "kadane" || title.includes("Maximum Subarray")) {
+      handleApplyPreset("twoSum");
     } else {
-      handleApplyPreset(PRESET_EXAMPLES[0]); // Maximum Subarray
+      handleApplyPreset("kadane");
     }
   };
 
   const handleAnalyze = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!title.trim() && !content.trim()) {
-      setErrorMsg(
-        lang === "uz"
-          ? "Iltimos, masala sarlavhasi yoki kodini kiriting."
-          : "Please provide a problem title or code snippet."
-      );
+      setErrorMsg(t("aiSolver.errEmptyInput"));
       return;
     }
 
@@ -343,20 +373,14 @@ export default function ProblemExplainer() {
           </div>
           <div>
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span>
-                {lang === "uz"
-                  ? "AI Masala Tahlilchisi"
-                  : "AI Problem Solver & Explainer"}
-              </span>
+              <span>{t("aiSolver.headerTitle")}</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1">
                 <Bot className="w-3 h-3 text-cyan-400" />
                 GEMINI 2.5 FLASH
               </span>
             </h2>
             <p className="text-xs text-slate-400 font-sans">
-              {lang === "uz"
-                ? "Olimpiada masalalari yoki kodlaringizni qadam-baqam tahlil qiling va C++/Python yechimlarini oling"
-                : "Submit CP/Olympiad tasks or code snippets to decompose execution into an interactive timeline"}
+              {t("aiSolver.headerSubtitle")}
             </p>
           </div>
         </div>
@@ -369,11 +393,7 @@ export default function ProblemExplainer() {
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-xs font-mono font-medium text-amber-300 transition-all shadow-sm"
           >
             <Zap className="w-3.5 h-3.5 text-amber-400" />
-            <span>
-              {lang === "uz"
-                ? "Namunaviy Masala Yuklash (Two Sum / Maximum Subarray)"
-                : "Load Sample Olympiad Task (Two Sum / Maximum Subarray)"}
-            </span>
+            <span>{t("aiSolver.loadSampleBtn")}</span>
           </button>
 
           {savedHistory.length > 0 && (
@@ -382,7 +402,7 @@ export default function ProblemExplainer() {
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-800 text-xs font-mono text-slate-300 hover:text-white transition-colors"
             >
               <History className="w-3.5 h-3.5 text-indigo-400" />
-              <span>{lang === "uz" ? "Tarix" : "History"}</span>
+              <span>{t("aiSolver.historyBtn")}</span>
               <span className="w-4 h-4 rounded-full bg-indigo-600 text-[10px] text-white flex items-center justify-center font-bold">
                 {savedHistory.length}
               </span>
@@ -397,15 +417,13 @@ export default function ProblemExplainer() {
           <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
             <span className="text-xs font-mono font-semibold uppercase text-slate-300 flex items-center gap-2">
               <History className="w-4 h-4 text-indigo-400" />
-              {lang === "uz"
-                ? "Saqlangan Masalalar Tarixi"
-                : "Saved Problem History"}
+              {t("aiSolver.historyDrawerTitle")}
             </span>
             <button
               onClick={() => setShowHistory(false)}
               className="text-xs font-mono text-slate-400 hover:text-white"
             >
-              {lang === "uz" ? "Yopish" : "Close"}
+              {t("aiSolver.close")}
             </button>
           </div>
 
@@ -459,9 +477,7 @@ export default function ProblemExplainer() {
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>
-                  {lang === "uz" ? "Masala Matni" : "Problem Statement"}
-                </span>
+                <span>{t("aiSolver.modeProblem")}</span>
               </button>
 
               <button
@@ -474,9 +490,7 @@ export default function ProblemExplainer() {
                 }`}
               >
                 <Code2 className="w-3.5 h-3.5" />
-                <span>
-                  {lang === "uz" ? "Mening Kodim" : "My Code Snippet"}
-                </span>
+                <span>{t("aiSolver.modeCode")}</span>
               </button>
             </div>
 
@@ -484,14 +498,14 @@ export default function ProblemExplainer() {
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => handleApplyPreset(PRESET_EXAMPLES[0])}
+                onClick={() => handleApplyPreset("kadane")}
                 className="px-2 py-0.5 rounded text-[10px] font-mono border border-zinc-700 bg-zinc-800 text-slate-300 hover:text-white hover:border-zinc-500 transition-colors"
               >
                 Kadane
               </button>
               <button
                 type="button"
-                onClick={() => handleApplyPreset(PRESET_EXAMPLES[1])}
+                onClick={() => handleApplyPreset("twoSum")}
                 className="px-2 py-0.5 rounded text-[10px] font-mono border border-zinc-700 bg-zinc-800 text-slate-300 hover:text-white hover:border-zinc-500 transition-colors"
               >
                 Two Sum
@@ -502,13 +516,16 @@ export default function ProblemExplainer() {
           {/* Problem Title Input */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-mono font-semibold text-slate-300">
-              {lang === "uz" ? "Masala Sarlavhasi" : "Problem Title / Name"}
+              {t("aiSolver.labelTitle")}
             </label>
             <input
               type="text"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Maximum Subarray Sum"
+              onChange={(e) => {
+                setActivePreset(null);
+                setTitle(e.target.value);
+              }}
+              placeholder={t("aiSolver.placeholderTitle")}
               className="px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
             />
           </div>
@@ -518,25 +535,24 @@ export default function ProblemExplainer() {
             <div className="flex items-center justify-between">
               <label className="text-xs font-mono font-semibold text-slate-300">
                 {mode === "problem"
-                  ? lang === "uz"
-                    ? "Masala Sharti va Cheklovlari"
-                    : "Problem Description & Constraints"
-                  : lang === "uz"
-                  ? "C++ yoki Python Kodingiz"
-                  : "C++ or Python Source Code"}
+                  ? t("aiSolver.labelDescProblem")
+                  : t("aiSolver.labelDescCode")}
               </label>
               <span className="text-[10px] font-mono text-slate-500">
-                {mode === "code" ? "C++ / Python" : "Plain Text / Markdown"}
+                {mode === "code" ? t("aiSolver.formatCode") : t("aiSolver.formatText")}
               </span>
             </div>
             <textarea
               rows={mode === "code" ? 7 : 5}
               value={content}
-              onChange={(e) => setContent(e.target.value)}
+              onChange={(e) => {
+                setActivePreset(null);
+                setContent(e.target.value);
+              }}
               placeholder={
                 mode === "problem"
-                  ? "Describe the input format, output, and constraints..."
-                  : "Paste your algorithmic code here..."
+                  ? t("aiSolver.placeholderDescProblem")
+                  : t("aiSolver.placeholderDescCode")
               }
               className="px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-y leading-relaxed"
             />
@@ -545,15 +561,16 @@ export default function ProblemExplainer() {
           {/* Optional Testcase Input */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-mono font-semibold text-slate-300">
-              {lang === "uz"
-                ? "Namunaviy Test (Ixtiyoriy)"
-                : "Sample Testcase Input (Optional)"}
+              {t("aiSolver.labelTestcase")}
             </label>
             <input
               type="text"
               value={testCase}
-              onChange={(e) => setTestCase(e.target.value)}
-              placeholder="e.g. nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]"
+              onChange={(e) => {
+                setActivePreset(null);
+                setTestCase(e.target.value);
+              }}
+              placeholder={t("aiSolver.placeholderTestcase")}
               className="px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
             />
           </div>
@@ -574,20 +591,12 @@ export default function ProblemExplainer() {
             {isLoading ? (
               <>
                 <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                <span>
-                  {lang === "uz"
-                    ? "Gemini AI & Algoritm Tahlil Qilinmoqda..."
-                    : "Querying Gemini API & Simulating Execution..."}
-                </span>
+                <span>{t("aiSolver.submitting")}</span>
               </>
             ) : (
               <>
                 <Sparkles className="w-4 h-4 text-cyan-300" />
-                <span>
-                  {lang === "uz"
-                    ? "Tahlil Qilish & Bosqichma-bosqich Vizualizatsiya"
-                    : "Analyze & Generate Step Visualizer"}
-                </span>
+                <span>{t("aiSolver.submit")}</span>
               </>
             )}
           </button>
@@ -600,41 +609,33 @@ export default function ProblemExplainer() {
               <div className="flex items-center gap-2 text-indigo-400">
                 <Cpu className="w-4 h-4" />
                 <h3 className="text-xs font-mono font-semibold uppercase text-slate-200">
-                  {lang === "uz"
-                    ? "Gemini API & Algoritmik Tahlil"
-                    : "Gemini Intelligence & Algorithmic Engine"}
+                  {t("aiSolver.guideTitle")}
                 </h3>
               </div>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                Live Ready
+                {t("aiSolver.liveReady")}
               </span>
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed font-sans">
-              {lang === "uz"
-                ? "Tizim Google Gemini 2.5 Flash intellekti va AlgoUZ CS Laboratory dvigateliga ulangan. Kiritilgan masalalar avtomatik ravishda diskret ijro qadamlariga (State Snapshots) ajratiladi, asimptotik Big-O vaqti hisoblanadi va sinxronlashtirilgan C++/Python kodlari taqdim etiladi."
-                : "Powered by Google Gemini 2.5 Flash structured output and AlgoUZ CS Laboratory simulation. Submissions are decomposed into discrete execution snapshots with Big-O complexity bounds and synchronized dual-language reference solutions."}
+              {t("aiSolver.guideDesc")}
             </p>
 
             <div className="grid grid-cols-2 gap-2.5 pt-2">
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col gap-1">
                 <span className="text-[10px] font-mono text-cyan-400 uppercase font-semibold">
-                  Step Scrubber
+                  {t("aiSolver.featureScrubberTitle")}
                 </span>
                 <span className="text-xs text-slate-400">
-                  {lang === "uz"
-                    ? "Qadamlar va o'zgaruvchilar holati"
-                    : "Interactive progress slider with live state"}
+                  {t("aiSolver.featureScrubberDesc")}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col gap-1">
                 <span className="text-[10px] font-mono text-amber-400 uppercase font-semibold">
-                  Dual Solutions
+                  {t("aiSolver.featureDualTitle")}
                 </span>
                 <span className="text-xs text-slate-400">
-                  {lang === "uz"
-                    ? "Sinxron C++ va Python yechimlari"
-                    : "Synchronized C++ & Python reference tabs"}
+                  {t("aiSolver.featureDualDesc")}
                 </span>
               </div>
             </div>
@@ -644,9 +645,7 @@ export default function ProblemExplainer() {
           <div className="p-4 rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 flex items-start gap-3">
             <HelpCircle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
             <p className="text-xs text-slate-400 font-mono leading-relaxed">
-              {lang === "uz"
-                ? "Maslahat: Yuqoridagi 'Namunaviy Masala Yuklash' tugmasini bosing va bitta klikda Kadane yoki Two Sum masalasini to'liq tekshiring."
-                : "Tip: Click the 'Load Sample Olympiad Task' button above to test the entire pipeline with Kadane's Algorithm or Two Sum in one click."}
+              {t("aiSolver.tip")}
             </p>
           </div>
         </div>
@@ -661,14 +660,12 @@ export default function ProblemExplainer() {
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-cyan-400" />
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                  {lang === "uz"
-                    ? "Aniqlangan Algoritm:"
-                    : "Identified Algorithm:"}
+                  {t("aiSolver.identifiedAlgo")}
                 </span>
                 <span className="text-sm font-bold font-mono text-cyan-300">
                   {result.detectedAlgorithm ||
                     result.algorithmName ||
-                    "Algorithmic Solution"}
+                    t("aiSolver.defaultAlgo")}
                 </span>
               </div>
 
@@ -676,11 +673,11 @@ export default function ProblemExplainer() {
                 {result.provider === "gemini-live" ? (
                   <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    Gemini 2.5 Flash Live
+                    {t("aiSolver.geminiBadge")}
                   </span>
                 ) : (
                   <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-indigo-600/30 text-indigo-300 border border-indigo-500/40">
-                    CS Lab Engine
+                    {t("aiSolver.offlineBadge")}
                   </span>
                 )}
 
@@ -693,15 +690,13 @@ export default function ProblemExplainer() {
                     <>
                       <BookmarkCheck className="w-3.5 h-3.5 text-emerald-400" />
                       <span className="text-emerald-400 font-semibold">
-                        {lang === "uz" ? "Saqlandi!" : "Saved!"}
+                        {t("aiSolver.saved")}
                       </span>
                     </>
                   ) : (
                     <>
                       <Bookmark className="w-3.5 h-3.5 text-amber-400" />
-                      <span>
-                        {lang === "uz" ? "Saqlash" : "Save Explanation"}
-                      </span>
+                      <span>{t("aiSolver.saveBtn")}</span>
                     </>
                   )}
                 </button>
@@ -709,14 +704,28 @@ export default function ProblemExplainer() {
             </div>
 
             <p className="text-sm text-slate-200 leading-relaxed font-sans">
-              {lang === "uz"
-                ? result.complexityExplanationUz || result.approachSummaryUz
-                : result.complexityExplanationEn || result.approachSummaryEn}
+              {pickLocalized(
+                lang,
+                {
+                  uz: result.complexityExplanationUz || result.approachSummaryUz,
+                  ru: result.complexityExplanationRu || result.approachSummaryRu,
+                  en: result.complexityExplanationEn || result.approachSummaryEn,
+                },
+                ""
+              )}
             </p>
 
-            {result.note && (
+            {(result.note || result.noteUz || result.noteRu || result.noteEn) && (
               <p className="text-[11px] font-mono text-slate-500 italic">
-                {result.note}
+                {pickLocalized(
+                  lang,
+                  {
+                    uz: result.noteUz,
+                    ru: result.noteRu,
+                    en: result.noteEn,
+                  },
+                  result.note || ""
+                )}
               </p>
             )}
           </div>
@@ -727,9 +736,7 @@ export default function ProblemExplainer() {
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-amber-400" />
                 <span className="text-xs font-mono font-semibold uppercase text-slate-200">
-                  {lang === "uz"
-                    ? "Ijro Vaqt Shkalasi (Interactive Execution Slider)"
-                    : "Interactive Step-by-Step Progress Simulation"}
+                  {t("aiSolver.timelineTitle")}
                 </span>
               </div>
 
@@ -760,11 +767,13 @@ export default function ProblemExplainer() {
             {totalSteps > 1 && (
               <div className="flex flex-col gap-1.5 px-1 py-1">
                 <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <span>Start (Step 1)</span>
+                  <span>{t("aiSolver.startStep")}</span>
                   <span className="text-amber-400 font-semibold">
-                    Progress: {Math.round(((activeStepIdx + 1) / totalSteps) * 100)}%
+                    {t("aiSolver.progressLabel", {
+                      pct: Math.round(((activeStepIdx + 1) / totalSteps) * 100),
+                    })}
                   </span>
-                  <span>End (Step {totalSteps})</span>
+                  <span>{t("aiSolver.endStep", { total: totalSteps })}</span>
                 </div>
                 <input
                   type="range"
@@ -795,7 +804,7 @@ export default function ProblemExplainer() {
                         : "bg-zinc-950 text-slate-500 hover:text-slate-300 border border-zinc-900"
                     }`}
                   >
-                    <span>Step {st.stepNumber}</span>
+                    <span>{t("aiSolver.stepLabel", { num: st.stepNumber })}</span>
                   </button>
                 );
               })}
@@ -808,38 +817,49 @@ export default function ProblemExplainer() {
                   <h4 className="text-sm font-mono font-bold text-white flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-400" />
                     <span>
-                      {lang === "uz"
-                        ? currentStep.titleUz ||
-                          currentStep.descriptionUz ||
-                          `Qadam ${currentStep.stepNumber}`
-                        : currentStep.titleEn ||
-                          currentStep.descriptionEn ||
-                          `Step ${currentStep.stepNumber}`}
+                      {pickLocalized(
+                        lang,
+                        {
+                          uz: currentStep.titleUz || currentStep.descriptionUz,
+                          ru: currentStep.titleRu || currentStep.descriptionRu,
+                          en: currentStep.titleEn || currentStep.descriptionEn,
+                        },
+                        t("aiSolver.stepLabel", { num: currentStep.stepNumber })
+                      )}
                     </span>
                   </h4>
                   <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400">
                     {currentHighlightLine !== undefined && (
                       <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                        Line {currentHighlightLine}
+                        {t("aiSolver.lineLabel", { line: currentHighlightLine })}
                       </span>
                     )}
                     <span>
-                      Step {currentStep.stepNumber} of {totalSteps}
+                      {t("aiSolver.stepOf", {
+                        num: currentStep.stepNumber,
+                        total: totalSteps,
+                      })}
                     </span>
                   </div>
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
-                  {lang === "uz"
-                    ? currentStep.descriptionUz || currentStep.explanationUz
-                    : currentStep.descriptionEn || currentStep.explanationEn}
+                  {pickLocalized(
+                    lang,
+                    {
+                      uz: currentStep.descriptionUz || currentStep.explanationUz,
+                      ru: currentStep.descriptionRu || currentStep.explanationRu,
+                      en: currentStep.descriptionEn || currentStep.explanationEn,
+                    },
+                    ""
+                  )}
                 </p>
 
                 {/* State Snapshot Card */}
                 {currentStep.stateSnapshot && (
                   <div className="p-3 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-cyan-300 flex items-center gap-2">
                     <span className="text-[10px] uppercase text-slate-500 font-semibold shrink-0">
-                      State Snapshot:
+                      {t("aiSolver.stateSnapshot")}
                     </span>
                     <span className="truncate">{currentStep.stateSnapshot}</span>
                   </div>
@@ -855,9 +875,7 @@ export default function ProblemExplainer() {
               <div className="flex items-center gap-2 border-b border-zinc-800 pb-3">
                 <Activity className="w-4 h-4 text-cyan-400" />
                 <h3 className="text-xs font-mono font-semibold uppercase text-slate-200">
-                  {lang === "uz"
-                    ? "Asimptotik Baho (Big-O)"
-                    : "Complexity Analysis"}
+                  {t("aiSolver.complexityTitle")}
                 </h3>
               </div>
 
@@ -865,7 +883,7 @@ export default function ProblemExplainer() {
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col gap-0.5">
                   <span className="text-[10px] font-mono text-slate-500 uppercase">
-                    Time Complexity
+                    {t("aiSolver.timeComplexity")}
                   </span>
                   <span className="text-sm font-bold font-mono text-rose-400">
                     {result.timeComplexity ||
@@ -875,7 +893,7 @@ export default function ProblemExplainer() {
                 </div>
                 <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col gap-0.5">
                   <span className="text-[10px] font-mono text-slate-500 uppercase">
-                    Space Complexity
+                    {t("aiSolver.spaceComplexity")}
                   </span>
                   <span className="text-sm font-bold font-mono text-cyan-400">
                     {result.spaceComplexity ||
@@ -886,26 +904,40 @@ export default function ProblemExplainer() {
               </div>
 
               <p className="text-xs text-slate-300 leading-relaxed font-sans">
-                {lang === "uz"
-                  ? result.complexityExplanationUz ||
-                    result.complexity?.breakdownUz
-                  : result.complexityExplanationEn ||
-                    result.complexity?.breakdownEn}
+                {pickLocalized(
+                  lang,
+                  {
+                    uz:
+                      result.complexityExplanationUz ||
+                      result.complexity?.breakdownUz,
+                    ru:
+                      result.complexityExplanationRu ||
+                      result.complexity?.breakdownRu,
+                    en:
+                      result.complexityExplanationEn ||
+                      result.complexity?.breakdownEn,
+                  },
+                  ""
+                )}
               </p>
 
               {/* Edge Cases if available */}
               {(result.complexity?.edgeCasesUz ||
+                result.complexity?.edgeCasesRu ||
                 result.complexity?.edgeCasesEn) && (
                 <div className="flex flex-col gap-1.5 pt-2 border-t border-zinc-800">
                   <span className="text-[11px] font-mono font-semibold text-slate-400 uppercase">
-                    {lang === "uz"
-                      ? "Chekka Holatlar (Edge Cases):"
-                      : "Critical Edge Cases:"}
+                    {t("aiSolver.edgeCases")}
                   </span>
                   <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 font-sans">
-                    {(lang === "uz"
-                      ? result.complexity?.edgeCasesUz || []
-                      : result.complexity?.edgeCasesEn || []
+                    {pickLocalized(
+                      lang,
+                      {
+                        uz: result.complexity?.edgeCasesUz,
+                        ru: result.complexity?.edgeCasesRu,
+                        en: result.complexity?.edgeCasesEn,
+                      },
+                      []
                     ).map((ec, idx) => (
                       <li key={idx} className="leading-snug">
                         {ec}
@@ -923,9 +955,7 @@ export default function ProblemExplainer() {
                 <div className="flex items-center gap-2">
                   <Code2 className="w-4 h-4 text-indigo-400" />
                   <span className="text-xs font-mono text-slate-300 font-semibold">
-                    {lang === "uz"
-                      ? "Optimal Referens Yechim"
-                      : "Optimal Reference Implementation"}
+                    {t("aiSolver.referenceTitle")}
                   </span>
                 </div>
 
@@ -965,12 +995,12 @@ export default function ProblemExplainer() {
                     {isCopied ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-400">Copied</span>
+                        <span className="text-emerald-400">{t("aiSolver.copied")}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
+                        <span>{t("aiSolver.copy")}</span>
                       </>
                     )}
                   </button>

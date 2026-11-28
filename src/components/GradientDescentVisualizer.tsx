@@ -19,7 +19,7 @@ import {
   AlertTriangle,
   CheckCircle2,
 } from "lucide-react";
-import { useI18n } from "@/lib/I18nProvider";
+import { useTranslation } from "react-i18next";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Loss Function Definitions
@@ -81,7 +81,7 @@ interface TrajectoryPoint {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function GradientDescentVisualizer() {
-  const { lang } = useI18n();
+  const { t } = useTranslation("dsa");
 
   // ── Hyperparameters & State ───────────────────────────────────────────────
   const [funcId, setFuncId] = useState<FunctionType>("convex");
@@ -425,12 +425,11 @@ export default function GradientDescentVisualizer() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            {lang === "uz" ? "Funksiya:" : "Function:"}
+            {t("ml.functionLabel")}
           </span>
           <div className="inline-flex rounded-xl bg-slate-900 border border-slate-800 p-1">
             {(["convex", "non-convex"] as FunctionType[]).map((id) => {
               const active = funcId === id;
-              const meta = FUNCTIONS[id];
               return (
                 <button
                   key={id}
@@ -441,7 +440,7 @@ export default function GradientDescentVisualizer() {
                       : "text-slate-400 hover:text-white hover:bg-slate-800"
                   }`}
                 >
-                  {lang === "uz" ? meta.nameUz : meta.nameEn}
+                  {id === "convex" ? t("ml.convexName") : t("ml.nonConvexName")}
                 </button>
               );
             })}
@@ -459,7 +458,7 @@ export default function GradientDescentVisualizer() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-            {lang === "uz" ? "Qadam #" : "Step #"}
+            {t("ml.stepNum")}
           </span>
           <span className="text-lg font-bold font-mono text-white tabular-nums">
             {Math.max(0, history.length - 1)}
@@ -468,7 +467,7 @@ export default function GradientDescentVisualizer() {
 
         <div className="px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-            {lang === "uz" ? "Vazn (w)" : "Weight (w)"}
+            {t("ml.weight")}
           </span>
           <span className="text-lg font-bold font-mono text-cyan-400 tabular-nums">
             {currentX.toFixed(3)}
@@ -477,7 +476,7 @@ export default function GradientDescentVisualizer() {
 
         <div className="px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-            {lang === "uz" ? "Yo'qotish (Loss)" : "Loss / Cost"}
+            {t("ml.lossCost")}
           </span>
           <span className="text-lg font-bold font-mono text-indigo-300 tabular-nums">
             {isNaN(currentLoss) ? "∞" : currentLoss.toFixed(3)}
@@ -486,7 +485,7 @@ export default function GradientDescentVisualizer() {
 
         <div className="px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col">
           <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-            {lang === "uz" ? "Gradient (dL/dw)" : "Gradient (dL/dw)"}
+            {t("ml.gradient")}
           </span>
           <div className="flex items-center gap-1.5">
             <TrendingDown
@@ -519,12 +518,10 @@ export default function GradientDescentVisualizer() {
               <AlertTriangle className="w-6 h-6 text-red-400" />
               <div>
                 <p className="text-sm font-bold text-red-200">
-                  {lang === "uz" ? "Divergensiya yuz berdi!" : "Divergence Detected!"}
+                  {t("ml.divergedTitle")}
                 </p>
                 <p className="text-xs text-red-300">
-                  {lang === "uz"
-                    ? "O'rganish tezligi (alpha) juda katta. Uni kamaytirib, qayta urining."
-                    : "Learning rate is too high, causing the weights to explode. Decrease alpha and reset."}
+                  {t("ml.divergedDesc")}
                 </p>
               </div>
             </div>
@@ -535,7 +532,7 @@ export default function GradientDescentVisualizer() {
           <div className="absolute top-6 right-6 flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 backdrop-blur-md animate-in fade-in">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             <span className="text-xs font-semibold text-emerald-300">
-              {lang === "uz" ? "Konvergensiya (Minimum)" : "Converged to Minimum"}
+              {t("ml.convergedBadge")}
             </span>
           </div>
         )}
@@ -547,9 +544,7 @@ export default function GradientDescentVisualizer() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-slate-300">
-              {lang === "uz"
-                ? "O'rganish tezligi (α)"
-                : "Learning Rate (α)"}
+              {t("ml.learningRate")}
             </span>
             <span
               className={`font-mono font-bold ${
@@ -573,8 +568,8 @@ export default function GradientDescentVisualizer() {
             className="accent-indigo-500 cursor-pointer"
           />
           <div className="flex justify-between text-[10px] text-slate-500 font-mono">
-            <span>0.01 (Slow)</span>
-            <span>1.10 (Overshoot)</span>
+            <span>{t("ml.lrSlow")}</span>
+            <span>{t("ml.lrOvershoot")}</span>
           </div>
         </div>
 
@@ -582,7 +577,7 @@ export default function GradientDescentVisualizer() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-slate-300">
-              {lang === "uz" ? "Momentum (β)" : "Momentum (β)"}
+              {t("ml.momentum")}
             </span>
             <span className="font-mono font-bold text-cyan-400">
               {momentum.toFixed(2)}
@@ -598,8 +593,8 @@ export default function GradientDescentVisualizer() {
             className="accent-cyan-500 cursor-pointer"
           />
           <div className="flex justify-between text-[10px] text-slate-500 font-mono">
-            <span>0.0 (None)</span>
-            <span>0.9 (High Inertia)</span>
+            <span>{t("ml.momNone")}</span>
+            <span>{t("ml.momHigh")}</span>
           </div>
         </div>
 
@@ -607,9 +602,7 @@ export default function GradientDescentVisualizer() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-slate-300">
-              {lang === "uz"
-                ? "Boshlang'ich nuqta (x₀)"
-                : "Initial Position (x₀)"}
+              {t("ml.initialPos")}
             </span>
             <span className="font-mono font-bold text-amber-400">
               {startX.toFixed(2)}
@@ -652,12 +645,12 @@ export default function GradientDescentVisualizer() {
             {isRunning ? (
               <>
                 <Pause className="w-4 h-4" />
-                {lang === "uz" ? "To'xtatish" : "Pause"}
+                {t("ml.pause")}
               </>
             ) : (
               <>
                 <Play className="w-4 h-4" />
-                {lang === "uz" ? "Optimizatsiyani boshlash" : "Run Optimization"}
+                {t("ml.runOptimization")}
               </>
             )}
           </button>
@@ -669,7 +662,7 @@ export default function GradientDescentVisualizer() {
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
           >
             <SkipForward className="w-4 h-4" />
-            {lang === "uz" ? "1 Qadam" : "Step"}
+            {t("ml.step")}
           </button>
 
           {/* Reset Ball Button */}
@@ -678,7 +671,7 @@ export default function GradientDescentVisualizer() {
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
           >
             <RotateCcw className="w-4 h-4" />
-            {lang === "uz" ? "To'pni qaytarish" : "Reset Ball"}
+            {t("ml.resetBall")}
           </button>
         </div>
 
@@ -686,16 +679,16 @@ export default function GradientDescentVisualizer() {
         <div className="flex items-center gap-4 text-xs text-slate-400">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
-            <span>{lang === "uz" ? "Hozirgi Vazn (w)" : "Current Weight (w)"}</span>
+            <span>{t("ml.currentWeight")}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-0.5 border-t border-dashed border-amber-400" />
-            <span>{lang === "uz" ? "Traektoriya" : "Trace Path"}</span>
+            <span>{t("ml.tracePath")}</span>
           </div>
         </div>
       </div>
 
-      {/* ── Bilingual Educational Explanation Banner ─────────────────────── */}
+      {/* ── Educational Explanation Banner ──────────────────────────────── */}
       <div
         suppressHydrationWarning
         className="flex items-start gap-3.5 px-5 py-4 rounded-2xl border border-slate-700 bg-slate-900/80 shadow-lg"
@@ -703,14 +696,10 @@ export default function GradientDescentVisualizer() {
         <Sparkles className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="text-sm text-slate-200 leading-relaxed font-medium">
-            {lang === "uz"
-              ? "Gradient funksiyaning o'sish yo'nalishini ko'rsatadi; optimizator o'rganish tezligi (learning rate) bo'yicha teskari qadam tashlaydi."
-              : "Gradient points uphill; the optimizer takes steps in the negative gradient direction scaled by the learning rate."}
+            {t("ml.bannerMain")}
           </p>
           <p className="text-xs text-slate-400 leading-normal">
-            {lang === "uz"
-              ? "Kichik alfa (α) asta-sekin yaqinlashadi, katta alfa sakrash yoki divergensiyaga olib keladi. Momentum (β) esa lokal minimumlardan sakrab o'tishga yordam beradi."
-              : "Small learning rate converges steadily, while high values cause oscillations or divergence. Momentum helps escape shallow local minima."}
+            {t("ml.bannerSub")}
           </p>
         </div>
       </div>
