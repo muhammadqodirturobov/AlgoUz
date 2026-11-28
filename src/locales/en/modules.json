@@ -171,5 +171,108 @@
         "Plan pricing and payment methods will be announced prior to commercial launch"
       ]
     }
+  },
+  "codeVizLab": {
+    "title": "Code Execution Visualizer",
+    "subtitle": "Trace Python call stacks, local variables, and heap memory state step by step.",
+    "badge": "Python 3 · WASM",
+    "examplesLabel": "Examples:",
+    "runAndTrace": "Run & Trace",
+    "running": "Tracing...",
+    "warmingUp": "Loading Python...",
+    "editorTitle": "main.py",
+    "activeLineBadge": "Line {{line}}",
+    "runtime": {
+      "uninitialized": "Idle",
+      "initializing": "Loading Python...",
+      "ready": "Ready",
+      "tracing": "Executing...",
+      "terminated": "Terminated (Timeout)",
+      "error": "Error"
+    },
+    "controls": {
+      "play": "Play",
+      "pause": "Pause",
+      "prev": "Prev",
+      "next": "Next",
+      "reset": "Reset",
+      "speed": "Speed:",
+      "stepCounter": "Step {{current}} / {{total}}",
+      "sliderAria": "Execution step timeline slider"
+    },
+    "console": {
+      "title": "Output Console (stdout)",
+      "emptyOutput": "No output produced yet.",
+      "syntaxErrorTitle": "Syntax Error",
+      "runtimeErrorTitle": "Runtime Exception",
+      "timeoutTitle": "Execution Timed Out (5s Limit)",
+      "timeoutDesc": "Execution exceeded the 5-second limit and was terminated. Partial trace steps captured before timeout remain inspectable.",
+      "truncatedTitle": "Step Limit Reached ({{maxSteps}} steps)",
+      "truncatedDesc": "Captured the first {{maxSteps}} execution steps. Showing partial trace.",
+      "lineRef": "Line {{line}}"
+    },
+    "callStack": {
+      "title": "Call Stack & Variables",
+      "empty": "Click 'Run & Trace' to inspect active stack frames and variables.",
+      "topFrame": "Active Frame",
+      "moduleFrame": "Main Module (<module>)",
+      "localsTitle": "Local Variables",
+      "noLocals": "No local variables",
+      "returnBadge": "Return Value",
+      "unwindingBadge": "Unwinding",
+      "refBadge": "Ref #{{id}}"
+    },
+    "heap": {
+      "title": "Memory Heap Inspector",
+      "empty": "No heap containers (list, dict, set, tuple) referenced in this step.",
+      "truncatedNote": "(truncated for display)",
+      "refLabel": "ID #{{id}}"
+    },
+    "stepExpl": {
+      "title": "Current Step Explanation",
+      "idlePrompt": "Write Python code in the editor or choose a beginner example, then click 'Run & Trace'.",
+      "eventCall": "Function Call",
+      "eventLine": "Line Execution",
+      "eventReturn": "Function Return",
+      "eventException": "Exception Raised",
+      "descCall": "Calling '{{func}}' at line {{line}}; pushing a new frame onto the call stack.",
+      "descLine": "Executing line {{line}} inside '{{func}}'.",
+      "descReturn": "Returning '{{val}}' from '{{func}}' at line {{line}} (frame pops on the next step).",
+      "descException": "Raised {{type}} at line {{line}}: {{msg}}"
+    },
+    "examples": {
+      "variables": {
+        "title": "Variables & Data Types",
+        "description": "Integers, strings, booleans, and expressions"
+      },
+      "conditions": {
+        "title": "Conditions (if / elif / else)",
+        "description": "Branching logic for grade evaluation"
+      },
+      "loops": {
+        "title": "Loops (for / while)",
+        "description": "Accumulating a sum across iterations"
+      },
+      "functions": {
+        "title": "Functions & Return Values",
+        "description": "Stack frame creation and removal"
+      },
+      "recursion": {
+        "title": "Recursion (Factorial)",
+        "description": "Nested recursive call stack and return propagation"
+      },
+      "lists": {
+        "title": "Lists",
+        "description": "Appending and filtering elements in a loop"
+      },
+      "aliasing": {
+        "title": "List Aliasing vs Copying",
+        "description": "Shared heap ID with b = a versus distinct object with c = a.copy()"
+      },
+      "binarySearch": {
+        "title": "Binary Search",
+        "description": "Step-by-step O(log N) search in a sorted list"
+      }
+    }
   }
 }

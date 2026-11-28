@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import ModuleIntroPage from "@/components/ModuleIntroPage";
+import CodeExecutionVisualizer from "@/components/CodeExecutionVisualizer";
 
 export const metadata: Metadata = {
   title: "Code Execution Visualizer",
   description:
-    "Step-by-step call stack, variable, and memory execution visualizer for Python and C++.",
+    "Step-by-step Python call stack, local variable, and memory heap execution visualizer.",
 };
 
 export default function CodeVizPage() {
-  return <ModuleIntroPage moduleKey="codeViz" statusType="planned" />;
+  return <CodeExecutionVisualizer />;
 }

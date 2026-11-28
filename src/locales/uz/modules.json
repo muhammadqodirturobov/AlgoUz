@@ -171,5 +171,108 @@
         "Narxlar va to'lov usullari ishga tushirishdan oldin e'lon qilinadi"
       ]
     }
+  },
+  "codeVizLab": {
+    "title": "Kod Bajarilishi Vizualizatori",
+    "subtitle": "Python dasturingizning chaqiruvlar steki, o'zgaruvchilar va xotira holatini qadam-baqadam kuzating.",
+    "badge": "Python 3 · WASM",
+    "examplesLabel": "Namunalar:",
+    "runAndTrace": "Ishga tushirish va kuzatish",
+    "running": "Kuzatilmoqda...",
+    "warmingUp": "Python yuklanmoqda...",
+    "editorTitle": "main.py",
+    "activeLineBadge": "{{line}}-qator",
+    "runtime": {
+      "uninitialized": "Kutilmoqda",
+      "initializing": "Python yuklanmoqda...",
+      "ready": "Tayyor",
+      "tracing": "Bajarilmoqda...",
+      "terminated": "To'xtatildi (Taym-aut)",
+      "error": "Xatolik"
+    },
+    "controls": {
+      "play": "Ijro",
+      "pause": "To'xtatish",
+      "prev": "Oldingi",
+      "next": "Keyingi",
+      "reset": "Qayta",
+      "speed": "Tezlik:",
+      "stepCounter": "{{current}} / {{total}} qadam",
+      "sliderAria": "Ijro qadamlari slayderi"
+    },
+    "console": {
+      "title": "Chiqish Konsoli (stdout)",
+      "emptyOutput": "Hozircha chiqish mavjud emas.",
+      "syntaxErrorTitle": "Sintaksis xatosi (SyntaxError)",
+      "runtimeErrorTitle": "Bajarish xatosi",
+      "timeoutTitle": "Vaqt chegarasi oshdi (5 soniya)",
+      "timeoutDesc": "Dastur 5 soniyadan ko'p ishlagani uchun to'xtatildi. Taym-autgacha yig'ilgan qisman izni ko'rishingiz mumkin.",
+      "truncatedTitle": "Qadamlar limiti ({{maxSteps}} qadam)",
+      "truncatedDesc": "Maksimal {{maxSteps}} qadam chegarasiga yetildi. Qisman ijro izi ko'rsatilmoqda.",
+      "lineRef": "{{line}}-qator"
+    },
+    "callStack": {
+      "title": "Chaqiruvlar Steki va O'zgaruvchilar",
+      "empty": "Qadamlarni ko'rish uchun 'Ishga tushirish va kuzatish' tugmasini bosing.",
+      "topFrame": "Faol freym",
+      "moduleFrame": "Asosiy modul (<module>)",
+      "localsTitle": "Mahalliy o'zgaruvchilar",
+      "noLocals": "O'zgaruvchilar yo'q",
+      "returnBadge": "Qaytarilgan qiymat",
+      "unwindingBadge": "Xatolik ochilmoqda",
+      "refBadge": "Havola #{{id}}"
+    },
+    "heap": {
+      "title": "Xotira (Heap) Inspektori",
+      "empty": "Faol qadamda murakkab obyektlar (list, dict, set, tuple) mavjud emas.",
+      "truncatedNote": "(ko'rsatish uchun qisqartirildi)",
+      "refLabel": "ID #{{id}}"
+    },
+    "stepExpl": {
+      "title": "Joriy Qadam Izohi",
+      "idlePrompt": "Chapdagi muharrirda Python kodini yozing yoki namuna tanlang, so'ng 'Ishga tushirish va kuzatish' tugmasini bosing.",
+      "eventCall": "Funksiya chaqiruvi",
+      "eventLine": "Qator bajarilishi",
+      "eventReturn": "Funksiyadan qaytish",
+      "eventException": "Istisno (Xatolik)",
+      "descCall": "{{line}}-qatorda '{{func}}' funksiyasi chaqirildi va stekka yangi freym qo'shildi.",
+      "descLine": "'{{func}}' freymida {{line}}-qator bajarilmoqda.",
+      "descReturn": "'{{func}}' funksiyasi {{line}}-qatorda '{{val}}' qiymatini qaytarib tugamoqda (keyingi qadamda freym o'chiriladi).",
+      "descException": "{{line}}-qatorda {{type}} xatosi yuz berdi: {{msg}}"
+    },
+    "examples": {
+      "variables": {
+        "title": "O'zgaruvchilar va ma'lumot turlari",
+        "description": "Son, matn, mantiqiy qiymat va tur o'zgarishlari"
+      },
+      "conditions": {
+        "title": "Shart operatorlari (if / elif / else)",
+        "description": "Ball bo'yicha baho aniqlash tarmoqlanishi"
+      },
+      "loops": {
+        "title": "Tsikllar (for / while)",
+        "description": "Yig'indi hisoblash va iteratsiya bosqichlari"
+      },
+      "functions": {
+        "title": "Funksiyalar va qiymat qaytarish",
+        "description": "Stek freymlari yaratilishi va tozalanishi"
+      },
+      "recursion": {
+        "title": "Rekursiya (Faktorial)",
+        "description": "Rekursiv chaqiruvlar zanjiri va qaytish qiymatlari"
+      },
+      "lists": {
+        "title": "Ro'yxatlar (Lists)",
+        "description": "Ro'yxat elementlarini qo'shish va filtrlash"
+      },
+      "aliasing": {
+        "title": "Ro'yxat havolasi va nusxalash",
+        "description": "b = a (bitta xotira ID) va c = a.copy() (yangi obyekt) farqi"
+      },
+      "binarySearch": {
+        "title": "Ikkilik qidiruv (Binary Search)",
+        "description": "Saralangan ro'yxatda O(log N) qidiruv qadamlari"
+      }
+    }
   }
 }
