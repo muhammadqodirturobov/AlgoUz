@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   ChevronDown,
   Cpu,
@@ -8,12 +10,12 @@ import {
   User as UserIcon,
   X,
   Mail,
-  Lock,
   LogOut,
   CheckCircle2,
   AlertCircle,
   KeyRound,
   Zap,
+  Menu,
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { useTranslation } from "react-i18next";
@@ -37,21 +39,34 @@ const CATEGORY_KEYS = [
 
 type CategoryKey = (typeof CATEGORY_KEYS)[number];
 
+const NAV_ROUTES = [
+  { href: "/dsa", labelKey: "nav.dsa" },
+  { href: "/code-viz", labelKey: "nav.codeViz" },
+  { href: "/practice", labelKey: "nav.practice" },
+  { href: "/system-design", labelKey: "nav.systemDesign" },
+  { href: "/interview", labelKey: "nav.interview" },
+  { href: "/dashboard", labelKey: "nav.dashboard" },
+  { href: "/pricing", labelKey: "nav.pricing" },
+] as const;
+
 interface HeaderProps {
-  selectedCategory: CategoryKey | null;
-  onSelectCategory: (cat: CategoryKey) => void;
+  selectedCategory?: CategoryKey | null;
+  onSelectCategory?: (cat: CategoryKey) => void;
 }
 
 export default function Header({
-  selectedCategory,
+  selectedCategory = null,
   onSelectCategory,
 }: HeaderProps) {
   const { lang, t, setLang } = useI18n();
   const { t: tc } = useTranslation("common");
+  const pathname = usePathname();
+  const router = useRouter();
 
-  // Category & language dropdown state
+  // Category, language & mobile nav state
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const langDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -96,8 +111,20 @@ export default function Header({
   }, []);
 
   const handleSelect = (cat: CategoryKey) => {
-    onSelectCategory(cat);
     setDropdownOpen(false);
+    if (onSelectCategory) {
+      onSelectCategory(cat);
+      return;
+    }
+    const tabMap: Partial<Record<CategoryKey, string>> = {
+      sorting: "sorting",
+      graph: "pathfinding",
+      ml: "ml",
+      dp: "aiSolver",
+      searching: "aiSolver",
+    };
+    const targetTab = tabMap[cat];
+    router.push(targetTab ? `/dsa?tab=${targetTab}` : "/dsa");
   };
 
   // Auth actions
@@ -231,29 +258,54 @@ export default function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-50 flex items-center justify-between px-6 py-3 border-b border-zinc-800 bg-slate-950/90 backdrop-blur-md">
-        {/* Logo */}
-        <div className="flex items-center gap-2.5 select-none">
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 shadow-lg shadow-indigo-900/40">
-            <Cpu className="w-4 h-4 text-white" strokeWidth={2.5} />
-          </div>
-          <div className="leading-none">
-            <span className="text-lg font-bold tracking-tight text-white">
-              Algo
-            </span>
-            <span className="text-lg font-bold tracking-tight text-indigo-400">
-              UZ
-            </span>
-            <p className="text-[10px] text-slate-500 font-medium mt-0.5 hidden sm:block">
-              {t.tagline}
-            </p>
-          </div>
-        </div>
+      <header className="sticky top-0 z-50 border-b border-zinc-800 bg-slate-950/90 backdrop-blur-md">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 max-w-[1536px] mx-auto">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 select-none shrink-0">
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 shadow-lg shadow-indigo-900/40">
+              <Cpu className="w-4 h-4 text-white" strokeWidth={2.5} />
+            </div>
+            <div className="leading-none">
+              <span className="text-lg font-bold tracking-tight text-white">
+                Algo
+              </span>
+              <span className="text-lg font-bold tracking-tight text-indigo-400">
+                UZ
+              </span>
+              <p className="text-[10px] text-slate-500 font-medium mt-0.5 hidden sm:block">
+                {t.tagline}
+              </p>
+            </div>
+          </Link>
 
-        {/* Controls */}
-        <div className="flex items-center gap-2.5">
-          {/* Category Dropdown */}
-          <div className="relative" ref={dropdownRef}>
+          {/* Desktop Primary Navigation (7 routes) */}
+          <nav
+            aria-label={tc("nav.ariaLabel")}
+            className="hidden lg:flex items-center gap-1 overflow-x-auto"
+          >
+            {NAV_ROUTES.map(({ href, labelKey }) => {
+              const isActive =
+                pathname === href || pathname.startsWith(`${href}/`);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium whitespace-nowrap transition-colors duration-150 ${
+                    isActive
+                      ? "bg-indigo-600/20 text-indigo-300 border border-indigo-500/40"
+                      : "text-slate-400 hover:text-white hover:bg-zinc-900 border border-transparent"
+                  }`}
+                >
+                  {tc(labelKey)}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Controls */}
+          <div className="flex items-center gap-2">
+          {/* Category Dropdown (hidden on narrow mobile to prevent header overflow) */}
+          <div className="relative hidden md:block" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen((o) => !o)}
               aria-haspopup="listbox"
@@ -370,7 +422,51 @@ export default function Header({
               <span className="font-mono text-xs">{t.auth.signIn}</span>
             </button>
           )}
+          {/* Mobile Navigation Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((o) => !o)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={
+              mobileMenuOpen ? tc("nav.closeMenu") : tc("nav.openMenu")
+            }
+            className="lg:hidden p-2 rounded-lg border border-zinc-700 bg-zinc-900 text-slate-300 hover:border-indigo-500 hover:text-white transition-colors"
+          >
+            {mobileMenuOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Menu className="w-4 h-4" />
+            )}
+          </button>
         </div>
+        </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label={tc("nav.ariaLabel")}
+            className="lg:hidden border-t border-zinc-800 bg-slate-950 px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5"
+          >
+            {NAV_ROUTES.map(({ href, labelKey }) => {
+              const isActive =
+                pathname === href || pathname.startsWith(`${href}/`);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3 py-2 rounded-lg text-xs font-mono font-medium text-center transition-colors ${
+                    isActive
+                      ? "bg-indigo-600/20 text-indigo-300 border border-indigo-500/40"
+                      : "text-slate-300 hover:text-white bg-zinc-900/60 border border-zinc-800"
+                  }`}
+                >
+                  {tc(labelKey)}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
       </header>
 
       {/* ── Student Account / Supabase Auth Modal ───────────────────────── */}

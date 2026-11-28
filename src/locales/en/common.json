@@ -60,5 +60,17 @@
     "ru": "Русский",
     "en": "English"
   },
-  "switchLanguageTitle": "Select language"
+  "switchLanguageTitle": "Select language",
+  "nav": {
+    "ariaLabel": "Primary navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "dsa": "DSA",
+    "codeViz": "Code Viz",
+    "practice": "Practice",
+    "systemDesign": "System Design",
+    "interview": "Interview",
+    "dashboard": "Dashboard",
+    "pricing": "Pricing"
+  }
 }

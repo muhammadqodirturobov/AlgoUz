@@ -97,5 +97,79 @@
         "testCase": "nums = [-1, 0, 3, 5, 9, 12], target = 9"
       }
     }
+  },
+  "intro": {
+    "statusPlanned": "Ishlab chiqilmoqda",
+    "statusPreview": "Ochiq ko'rish (Preview)",
+    "statusNoticeLabel": "Joriy holat:",
+    "ctaDsa": "Faol DSA va AI laboratoriyalarini ochish",
+    "ctaHome": "Bosh sahifaga qaytish",
+    "plannedScopeTitle": "Rejalashtirilgan imkoniyatlar",
+    "codeViz": {
+      "badge": "2-modul · Kod ijrosi",
+      "title": "Kod bajarilishi vizualizatori",
+      "subtitle": "Chaqiruvlar steki, o'zgaruvchilar va xotira holatini qadam-baqadam kuzatish muhiti.",
+      "availability": "Bu bo'lim hozirda ishlab chiqilmoqda. Hozircha algoritmik qadamlarni tahlil qilish uchun DSA bo'limidagi AI Masala Yechuvchidan foydalanishingiz mumkin.",
+      "capabilities": [
+        "Python va C++ dasturlari uchun qatorma-qator ijro izi",
+        "Chaqiruvlar steki (Call Stack) va mahalliy o'zgaruvchilar holati",
+        "Xotira ko'rsatkichlari va standart chiqish (stdout) paneli"
+      ]
+    },
+    "practice": {
+      "badge": "3-modul · Onlayn hakam",
+      "title": "Amaliyot va Onlayn Hakam",
+      "subtitle": "Algoritmik masalalarni yechish, kod yozish va avtomatik testlardan o'tkazish tizimi.",
+      "availability": "Masalalar bazasi va xavfsiz kod bajarish (sandbox) tizimi hozircha tayyorlanmoqda. Bu sahifa modul tuzilmasini tanishtirish uchun xizmat qiladi.",
+      "capabilities": [
+        "O'zbek, rus va ingliz tillaridagi algoritmik masalalar to'plami",
+        "Avtomatik test to'plamlari va vaqt/xotira cheklovlari tekshiruvi",
+        "Yechimlar bo'yicha AI maslahatlari va murakkablik tahlili"
+      ]
+    },
+    "systemDesign": {
+      "badge": "4-modul · Arxitektura",
+      "title": "Interaktiv Tizim Dizayni",
+      "subtitle": "Taqsimlangan tizimlarni vizual loyihalash va arxitektura qarorlarini baholash laboratoriyasi.",
+      "availability": "Tizim dizayni konstruktori va ssenariylar hozircha ishlab chiqilmoqda. Yaqin bosqichlarda interaktiv tugunlar maydoni qo'shiladi.",
+      "capabilities": [
+        "Load Balancer, Kesh, Ma'lumotlar bazasi va Navbat tugunlari bilan ishlash",
+        "Kengayuvchanlik (Scalability) va kechikish bo'yicha amaliy ssenariylar",
+        "Arxitektura yechimlari uchun tuzilgan tahlil va tavsiyalar"
+      ]
+    },
+    "interview": {
+      "badge": "5-modul · Suhbatga tayyorgarlik",
+      "title": "Texnik Suhbatga Tayyorgarlik",
+      "subtitle": "Algoritmik, tizim dizayni va nazariy savollar asosida tuzilgan mashq muhiti.",
+      "availability": "Bu sahifa ochiq ko'rish (Preview) sifatida taqdim etilgan. Vaqtli mashqlar va suhbat sessiyalari keyingi bosqichda ishga tushiriladi.",
+      "capabilities": [
+        "Vaqt bilan chegaralangan kodlash va arxitektura mashqlari",
+        "Aniq baholash mezonlari (Rubrics) va nazariy savollar to'plami",
+        "Suhbat davomida tushuntirish va fikrlashni mashq qilish"
+      ]
+    },
+    "dashboard": {
+      "badge": "6-modul · Boshqaruv paneli",
+      "title": "Boshqaruv Paneli va Reyting",
+      "subtitle": "O'quv jarayoni, yechilgan masalalar va hamjamiyat natijalarini kuzatish markazi.",
+      "availability": "Shaxsiy statistika, faollik zanjiri va reyting jadvallari hozircha mavjud emas. Ma'lumotlar bazasi integratsiyasidan so'ng bu yerda haqiqiy natijalaringiz ko'rsatiladi.",
+      "capabilities": [
+        "Modullar bo'yicha shaxsiy o'zlashtirish ko'rsatkichlari",
+        "Yechilgan masalalar tarixi va kunlik faollik zanjiri",
+        "Haqiqiy natijalarga asoslangan umumiy reyting jadvali"
+      ]
+    },
+    "pricing": {
+      "badge": "Tarif rejasi · Freemium",
+      "title": "Tariflar va Imkoniyatlar",
+      "subtitle": "AlgoUZ platformasining bepul va kengaytirilgan ta'lim imkoniyatlari haqida umumiy ma'lumot.",
+      "availability": "To'lov tizimi va pullik obunalar hozircha faollashtirilmagan. Hozirda barcha mavjud DSA va AI vositalari ochiq holatda.",
+      "capabilities": [
+        "Bepul (Free) daraja: asosiy DSA vizualizatorlari va cheklangan AI tahlillari",
+        "Pro daraja (rejalashtirilgan): kengaytirilgan AI yordami, tizim dizayni va suhbat mashqlari",
+        "Narxlar va to'lov usullari ishga tushirishdan oldin e'lon qilinadi"
+      ]
+    }
   }
 }

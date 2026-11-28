@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import AppShell from "@/components/AppShell";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,9 +10,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AlgoUZ — Algorithm & ML Visualizer",
+  title: {
+    default: "AlgoUZ — Computer Science & Algorithm Platform",
+    template: "%s | AlgoUZ",
+  },
   description:
-    "Interactive algorithm and machine learning visualizations in English and Uzbek.",
+    "Interactive algorithm, machine learning, and computer science education platform in Uzbek, Russian, and English.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -27,7 +31,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} font-sans antialiased bg-slate-950 text-white`}
       >
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

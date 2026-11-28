@@ -60,5 +60,17 @@
     "ru": "Русский",
     "en": "English"
   },
-  "switchLanguageTitle": "Выбрать язык"
+  "switchLanguageTitle": "Выбрать язык",
+  "nav": {
+    "ariaLabel": "Основная навигация",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню",
+    "dsa": "DSA",
+    "codeViz": "Код",
+    "practice": "Практика",
+    "systemDesign": "System Design",
+    "interview": "Интервью",
+    "dashboard": "Панель",
+    "pricing": "Тарифы"
+  }
 }

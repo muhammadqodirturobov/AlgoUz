@@ -97,5 +97,79 @@
         "testCase": "nums = [-1, 0, 3, 5, 9, 12], target = 9"
       }
     }
+  },
+  "intro": {
+    "statusPlanned": "In Development",
+    "statusPreview": "Public Preview",
+    "statusNoticeLabel": "Current status:",
+    "ctaDsa": "Open Active DSA & AI Labs",
+    "ctaHome": "Back to Homepage",
+    "plannedScopeTitle": "Planned Capabilities",
+    "codeViz": {
+      "badge": "Module 2 · Execution Tracing",
+      "title": "Code Execution Visualizer",
+      "subtitle": "Step-by-step environment for inspecting call stacks, variables, and memory state.",
+      "availability": "This module is currently in development. For now, you can explore step-by-step algorithm breakdowns in the AI Problem Solver inside the DSA section.",
+      "capabilities": [
+        "Line-by-line execution trace for Python and C++ programs",
+        "Live call stack frames and local variable inspection",
+        "Memory state and standard output (stdout) console"
+      ]
+    },
+    "practice": {
+      "badge": "Module 3 · Online Judge",
+      "title": "Coding Practice & Online Judge",
+      "subtitle": "Solve algorithmic problems with automated test suites and complexity feedback.",
+      "availability": "The problem bank and sandboxed code runner are currently in development. This page outlines the upcoming module.",
+      "capabilities": [
+        "Curated algorithmic tasks in Uzbek, Russian, and English",
+        "Automated test-case verification with time and memory bounds",
+        "AI-assisted hints and complexity analysis for submitted solutions"
+      ]
+    },
+    "systemDesign": {
+      "badge": "Module 4 · Architecture",
+      "title": "Interactive System Design",
+      "subtitle": "Visual laboratory for designing distributed architectures and evaluating trade-offs.",
+      "availability": "The interactive architecture canvas and design scenarios are currently in development and will be introduced in an upcoming stage.",
+      "capabilities": [
+        "Node-based diagrams with load balancers, caches, databases, and queues",
+        "Guided scalability, reliability, and latency scenarios",
+        "Structured architectural review and trade-off feedback"
+      ]
+    },
+    "interview": {
+      "badge": "Module 5 · Interview Prep",
+      "title": "Technical Interview Preparation",
+      "subtitle": "Structured practice environment for coding, system design, and CS fundamentals.",
+      "availability": "This page is publicly accessible as a preview. Timed mock interview sessions and scoring rubrics will be enabled in a future update.",
+      "capabilities": [
+        "Timed coding and system design interview simulations",
+        "Clear evaluation rubrics and core CS theory prompts",
+        "Structured practice for explaining solutions under time constraints"
+      ]
+    },
+    "dashboard": {
+      "badge": "Module 6 · Progress & Rankings",
+      "title": "Dashboard, Progress & Leaderboards",
+      "subtitle": "Central workspace for tracking learning progress, solved tasks, and community rankings.",
+      "availability": "Personal statistics, streaks, and leaderboards are not yet active. Real user metrics will appear here once database progress tracking is connected.",
+      "capabilities": [
+        "Module-by-module progress tracking across the platform",
+        "Submission history and daily study consistency",
+        "Community leaderboards backed by verified problem completions"
+      ]
+    },
+    "pricing": {
+      "badge": "Access Model · Freemium",
+      "title": "Pricing & Plans",
+      "subtitle": "Overview of AlgoUZ's planned free and extended educational access tiers.",
+      "availability": "Billing and paid subscriptions are not active yet. All currently implemented DSA visualizers and AI tools remain open to explore.",
+      "capabilities": [
+        "Free tier: core DSA visualizers and standard AI explanation access",
+        "Pro tier (planned): extended AI tutoring, system design reviews, and interview simulations",
+        "Plan pricing and payment methods will be announced prior to commercial launch"
+      ]
+    }
   }
 }

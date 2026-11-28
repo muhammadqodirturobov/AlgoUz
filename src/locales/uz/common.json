@@ -60,5 +60,17 @@
     "ru": "Русский",
     "en": "English"
   },
-  "switchLanguageTitle": "Tilni tanlash"
+  "switchLanguageTitle": "Tilni tanlash",
+  "nav": {
+    "ariaLabel": "Asosiy navigatsiya",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "dsa": "DSA",
+    "codeViz": "Kod ijrosi",
+    "practice": "Amaliyot",
+    "systemDesign": "Tizim dizayni",
+    "interview": "Suhbat",
+    "dashboard": "Panel",
+    "pricing": "Tariflar"
+  }
 }
