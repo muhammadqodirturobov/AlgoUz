@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import ModuleIntroPage from "@/components/ModuleIntroPage";
+import PracticeCatalog from "@/components/practice/PracticeCatalog";
 
 export const metadata: Metadata = {
-  title: "Coding Practice & Online Judge",
+  title: "Coding Practice & Online Judge | AlgoUZ",
   description:
-    "Algorithmic coding challenges with automated test execution in Uzbek, Russian, and English.",
+    "Algorithmic coding challenges with automated Python test execution in Uzbek, Russian, and English.",
 };
 
 export default function PracticePage() {
-  return <ModuleIntroPage moduleKey="practice" statusType="planned" />;
+  return <PracticeCatalog />;
 }

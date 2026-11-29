@@ -51,6 +51,10 @@
     "msgEmailBypass": "Email not confirmed. Activating instant student test access...",
     "msgSignedIn": "Signed in successfully!",
     "msgInstantActivated": "Instant student access activated!",
+    "msgCheckEmailVerify": "Account created! Please check your email and click the verification link before signing in.",
+    "errEmailNotConfirmed": "Your email is not verified yet. Please check your inbox or resend the verification email.",
+    "resendVerification": "Resend verification email",
+    "msgVerificationResent": "Verification email sent! Please check your inbox.",
     "errAuthGeneric": "Authentication error",
     "errOAuthGeneric": "OAuth error"
   },

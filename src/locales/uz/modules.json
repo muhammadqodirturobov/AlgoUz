@@ -33,6 +33,11 @@
     "loadSampleBtn": "Namunaviy Masala Yuklash (Two Sum / Maximum Subarray)",
     "historyBtn": "Tarix",
     "historyDrawerTitle": "Saqlangan Masalalar Tarixi",
+    "legacySync": {
+      "prompt": "Oldingi brauzer xotirasida saqlangan tahlillar topildi. Ularni joriy hisobingizga o'tkazasizmi?",
+      "claim": "Hisobimga o'tkazish",
+      "dismiss": "Eski ma'lumotni o'chirish"
+    },
     "close": "Yopish",
     "deleteTitle": "O'chirish",
     "modeProblem": "Masala Matni",
@@ -273,6 +278,97 @@
         "title": "Ikkilik qidiruv (Binary Search)",
         "description": "Saralangan ro'yxatda O(log N) qidiruv qadamlari"
       }
+    }
+  },
+  "practiceLab": {
+    "title": "Amaliyot va Onlayn Hakam",
+    "subtitle": "Algoritmik masalalarni Python tilida yeching va brauzerda darhol tekshiring.",
+    "stats": {
+      "solved": "Yechilgan",
+      "attempted": "Urinilgan",
+      "total": "Jami masalalar"
+    },
+    "searchPlaceholder": "Masala nomi yoki mavzu bo'yicha qidirish...",
+    "filters": {
+      "allDifficulties": "Barcha darajalar",
+      "allCategories": "Barcha mavzular",
+      "allStatuses": "Barcha holatlar",
+      "difficulty": {
+        "easy": "Oson",
+        "medium": "O'rta",
+        "hard": "Qiyin"
+      },
+      "category": {
+        "arrays": "Massivlar",
+        "strings": "Satrlar",
+        "twoPointers": "Ikki ko'rsatkich",
+        "binarySearch": "Ikkilik qidiruv",
+        "stack": "Stek",
+        "hashing": "Xesh-jadval",
+        "dp": "Dinamik dasturlash",
+        "math": "Matematika"
+      },
+      "status": {
+        "solved": "Yechilgan",
+        "attempted": "Urinilgan",
+        "unsolved": "Yechilmagan"
+      }
+    },
+    "table": {
+      "problem": "Masala",
+      "category": "Mavzu",
+      "difficulty": "Daraja",
+      "status": "Holat",
+      "attempts": "Urinishlar",
+      "solve": "Yechish"
+    },
+    "emptyState": "Qidiruv yoki filtr shartlariga mos masala topilmadi.",
+    "workspace": {
+      "backToCatalog": "Masalalar ro'yxatiga qaytish",
+      "statement": "Masala sharti",
+      "constraints": "Cheklovlar",
+      "examples": "Namuna testlar",
+      "input": "Kirish",
+      "expectedOutput": "Kutilgan natija",
+      "starterNote": "Funksiya imzosini saqlab qoling",
+      "runSamples": "Namunalarni tekshirish",
+      "submit": "Topshirish",
+      "resetCode": "Kodni tiklash",
+      "running": "Tekshirilmoqda...",
+      "workerStatus": {
+        "idle": "Python muhiti tayyor emas",
+        "loading": "Python (Pyodide) yuklanmoqda...",
+        "ready": "Python muhiti tayyor",
+        "running": "Testlar bajarilmoqda...",
+        "error": "Python muhitida xatolik"
+      },
+      "verdictLabel": "Natija",
+      "verdicts": {
+        "accepted": "Qabul qilindi (Accepted)",
+        "wrong_answer": "Noto'g'ri javob (Wrong Answer)",
+        "runtime_error": "Ishlash vaqti xatosi (Runtime Error)",
+        "syntax_error": "Sintaksis xatosi (Syntax Error)",
+        "timeout": "Vaqt limiti tugadi (5s Timeout)"
+      },
+      "summary": {
+        "passedCount": "{{passed}} / {{total}} ta test o'tdi",
+        "sampleOnly": "Faqat namuna testlar",
+        "fullSuite": "Namuna + qo'shimcha lokal testlar"
+      },
+      "caseLabel": "Namuna test #{{index}}",
+      "hiddenCaseLabel": "Qo'shimcha lokal test #{{index}}",
+      "actualOutput": "Sizning natijangiz",
+      "errorLabel": "Xato",
+      "passed": "O'tdi",
+      "failed": "O'tmadi",
+      "noRunYet": "Natijalarni ko'rish uchun namuna testlarni tekshiring yoki yechimni topshiring.",
+      "securityNoticeTitle": "Brauzerda lokal tekshiruv",
+      "securityNoticeBody": "Barcha testlar (namuna va qo'shimcha lokal testlar) Pyodide Web Worker orqali brauzeringizda lokal bajariladi (5 soniya vaqt limiti). Bu yechim server tarafidagi xavfsiz hakam emas va natijalar faqat ushbu qurilmada saqlanadi."
+    },
+    "legacySync": {
+      "prompt": "Oldingi brauzer xotirasida saqlangan mashq natijalari topildi. Ularni joriy hisobingizga o'tkazasizmi?",
+      "claim": "Hisobimga o'tkazish",
+      "dismiss": "Eski ma'lumotni o'chirish"
     }
   }
 }

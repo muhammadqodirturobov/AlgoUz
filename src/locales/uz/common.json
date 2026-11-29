@@ -51,6 +51,10 @@
     "msgEmailBypass": "Email tasdiqlanmagan, ammo test rejimi faollashtirildi! Tizimga kiritilmoqda...",
     "msgSignedIn": "Tizimga xush kelibsiz!",
     "msgInstantActivated": "Tezkor talaba hisobi yoqildi!",
+    "msgCheckEmailVerify": "Hisob yaratildi! Kirishdan oldin emailingizga yuborilgan tasdiqlash havolasini bosing.",
+    "errEmailNotConfirmed": "Emailingiz hali tasdiqlanmagan. Pochtangizni tekshiring yoki tasdiqlash xatini qayta yuboring.",
+    "resendVerification": "Tasdiqlash xatini qayta yuborish",
+    "msgVerificationResent": "Tasdiqlash xati qayta yuborildi! Pochtangizni tekshiring.",
     "errAuthGeneric": "Autentifikatsiya xatosi",
     "errOAuthGeneric": "OAuth xatosi"
   },

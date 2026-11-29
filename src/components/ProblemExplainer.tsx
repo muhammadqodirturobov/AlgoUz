@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   Sparkles,
   Code2,
@@ -28,6 +28,14 @@ import type { User } from "@supabase/supabase-js";
 import { useTranslation } from "react-i18next";
 import { useI18n } from "@/lib/I18nProvider";
 import { supabase, subscribeToAuth } from "@/lib/supabaseClient";
+import {
+  claimLegacySavedProblems,
+  discardLegacySavedProblems,
+  hasLegacySavedProblems,
+  readScopedSavedProblems,
+  SyncGenerationGuard,
+  writeScopedSavedProblems,
+} from "@/lib/storageIsolation";
 
 export interface StepExplanation {
   stepNumber: number;
@@ -168,30 +176,34 @@ export default function ProblemExplainer() {
   const [savedHistory, setSavedHistory] = useState<SavedProblemItem[]>([]);
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [showHistory, setShowHistory] = useState<boolean>(false);
+  const [hasLegacySaved, setHasLegacySaved] = useState<boolean>(false);
+  const authGuardRef = useRef<SyncGenerationGuard>(new SyncGenerationGuard());
 
   // Track auth state with unified listener
   useEffect(() => {
+    setHasLegacySaved(hasLegacySavedProblems());
     const unsubscribe = subscribeToAuth((currentUser) => {
+      const nextUid = currentUser?.id ?? null;
+      if (authGuardRef.current.currentUserId !== nextUid) {
+        authGuardRef.current.switchUser(nextUid);
+        // Clear previous user's in-memory history and load only the new user's scope
+        setSavedHistory(readScopedSavedProblems<SavedProblemItem>(nextUid));
+      }
       setUser(currentUser);
+      setHasLegacySaved(hasLegacySavedProblems());
     });
     return () => unsubscribe();
   }, []);
 
-  // Load history from Supabase / localStorage
+  // Load history from user-scoped localStorage / Supabase
   const loadSavedHistory = useCallback(async () => {
     if (typeof window === "undefined") return;
 
-    let items: SavedProblemItem[] = [];
-
-    // Check localStorage first
-    try {
-      const localData = localStorage.getItem("algouz_saved_problems");
-      if (localData) {
-        items = JSON.parse(localData);
-        setSavedHistory(items);
-      }
-    } catch {
-      // ignore
+    const uid = user?.id ?? null;
+    const gen = authGuardRef.current.currentGeneration;
+    const items = readScopedSavedProblems<SavedProblemItem>(uid);
+    if (authGuardRef.current.isCurrent(gen, uid)) {
+      setSavedHistory(items);
     }
 
     // If user is authenticated, query Supabase user_problems table
@@ -202,6 +214,8 @@ export default function ProblemExplainer() {
           .select("*")
           .eq("user_id", user.id)
           .order("created_at", { ascending: false });
+
+        if (!authGuardRef.current.isCurrent(gen, uid)) return;
 
         if (!error && data && data.length > 0) {
           const formatted: SavedProblemItem[] = data.map((d) => ({
@@ -215,10 +229,11 @@ export default function ProblemExplainer() {
             ...formatted,
             ...items.filter((i) => !formatted.some((f) => f.title === i.title)),
           ];
+          writeScopedSavedProblems(uid, combined);
           setSavedHistory(combined);
         }
       } catch {
-        // Fallback to local storage
+        // Fallback to user-scoped local storage
       }
     }
   }, [user]);
@@ -292,20 +307,18 @@ export default function ProblemExplainer() {
       analysis: result,
     };
 
-    // 1. Save to LocalStorage
-    try {
-      const updated = [
-        newItem,
-        ...savedHistory.filter((i) => i.title !== newItem.title),
-      ].slice(0, 20);
-      setSavedHistory(updated);
-      localStorage.setItem("algouz_saved_problems", JSON.stringify(updated));
-    } catch {
-      // ignore
-    }
+    // 1. Save to user-scoped LocalStorage
+    const targetUserId = authGuardRef.current.currentUserId;
+    const currentScoped = readScopedSavedProblems<SavedProblemItem>(targetUserId);
+    const updated = [
+      newItem,
+      ...currentScoped.filter((i) => i.title !== newItem.title),
+    ].slice(0, 20);
+    setSavedHistory(updated);
+    writeScopedSavedProblems(targetUserId, updated);
 
     // 2. Save to Supabase user_problems table if authenticated
-    if (user) {
+    if (user && user.id === targetUserId) {
       try {
         await supabase.from("user_problems").insert([
           {
@@ -337,13 +350,26 @@ export default function ProblemExplainer() {
 
   const handleDeleteSavedItem = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
+    const targetUserId = authGuardRef.current.currentUserId;
     const updated = savedHistory.filter((i) => i.id !== id);
     setSavedHistory(updated);
-    try {
-      localStorage.setItem("algouz_saved_problems", JSON.stringify(updated));
-    } catch {
-      // ignore
+    writeScopedSavedProblems(targetUserId, updated);
+  };
+
+  const handleClaimLegacySaved = () => {
+    const targetUserId = authGuardRef.current.currentUserId;
+    const gen = authGuardRef.current.currentGeneration;
+    if (!targetUserId) return;
+    const merged = claimLegacySavedProblems<SavedProblemItem>(targetUserId);
+    setHasLegacySaved(false);
+    if (authGuardRef.current.isCurrent(gen, targetUserId)) {
+      setSavedHistory(merged);
     }
+  };
+
+  const handleDiscardLegacySaved = () => {
+    discardLegacySavedProblems();
+    setHasLegacySaved(false);
   };
 
   const activeReferenceCode =
@@ -410,6 +436,29 @@ export default function ProblemExplainer() {
           )}
         </div>
       </div>
+
+      {/* ── Explicit Legacy Saved Problems Ownership Banner ───────────────── */}
+      {user && hasLegacySaved && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+          <span>{t("aiSolver.legacySync.prompt")}</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleClaimLegacySaved}
+              className="rounded-lg bg-amber-500/20 px-3 py-1.5 font-semibold text-amber-100 transition hover:bg-amber-500/30"
+            >
+              {t("aiSolver.legacySync.claim")}
+            </button>
+            <button
+              type="button"
+              onClick={handleDiscardLegacySaved}
+              className="rounded-lg border border-zinc-700 bg-zinc-900/70 px-3 py-1.5 text-zinc-300 transition hover:bg-zinc-800"
+            >
+              {t("aiSolver.legacySync.dismiss")}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ── Saved History Drawer (Collapsible) ─────────────────────────── */}
       {showHistory && savedHistory.length > 0 && (

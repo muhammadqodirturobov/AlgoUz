@@ -33,6 +33,11 @@
     "loadSampleBtn": "Загрузить пример олимпиадной задачи (Two Sum / Maximum Subarray)",
     "historyBtn": "История",
     "historyDrawerTitle": "Сохранённые задачи",
+    "legacySync": {
+      "prompt": "В локальном хранилище браузера найдены прежние разборы задач. Импортировать их в текущий аккаунт?",
+      "claim": "Импортировать в аккаунт",
+      "dismiss": "Удалить прежние данные"
+    },
     "close": "Закрыть",
     "deleteTitle": "Удалить",
     "modeProblem": "Условие задачи",
@@ -273,6 +278,97 @@
         "title": "Бинарный поиск (Binary Search)",
         "description": "Пошаговый поиск O(log N) в отсортированном списке"
       }
+    }
+  },
+  "practiceLab": {
+    "title": "Практика и Онлайн-судья",
+    "subtitle": "Решайте алгоритмические задачи на Python и мгновенно проверяйте их в браузере.",
+    "stats": {
+      "solved": "Решено",
+      "attempted": "Попыток",
+      "total": "Всего задач"
+    },
+    "searchPlaceholder": "Поиск по названию или теме...",
+    "filters": {
+      "allDifficulties": "Все уровни",
+      "allCategories": "Все темы",
+      "allStatuses": "Все статусы",
+      "difficulty": {
+        "easy": "Лёгкий",
+        "medium": "Средний",
+        "hard": "Сложный"
+      },
+      "category": {
+        "arrays": "Массивы",
+        "strings": "Строки",
+        "twoPointers": "Два указателя",
+        "binarySearch": "Бинарный поиск",
+        "stack": "Стек",
+        "hashing": "Хеш-таблица",
+        "dp": "Динамическое программирование",
+        "math": "Математика"
+      },
+      "status": {
+        "solved": "Решено",
+        "attempted": "Были попытки",
+        "unsolved": "Не решено"
+      }
+    },
+    "table": {
+      "problem": "Задача",
+      "category": "Тема",
+      "difficulty": "Сложность",
+      "status": "Статус",
+      "attempts": "Попытки",
+      "solve": "Решить"
+    },
+    "emptyState": "Задачи по вашему запросу или фильтру не найдены.",
+    "workspace": {
+      "backToCatalog": "Назад к каталогу задач",
+      "statement": "Условие задачи",
+      "constraints": "Ограничения",
+      "examples": "Примеры тестов",
+      "input": "Ввод",
+      "expectedOutput": "Ожидаемый вывод",
+      "starterNote": "Сохраняйте сигнатуру функции",
+      "runSamples": "Запустить примеры",
+      "submit": "Отправить",
+      "resetCode": "Сбросить код",
+      "running": "Проверка...",
+      "workerStatus": {
+        "idle": "Среда Python не загружена",
+        "loading": "Загрузка Python (Pyodide)...",
+        "ready": "Среда Python готова",
+        "running": "Выполнение тестов...",
+        "error": "Ошибка среды Python"
+      },
+      "verdictLabel": "Вердикт",
+      "verdicts": {
+        "accepted": "Принято (Accepted)",
+        "wrong_answer": "Неверный ответ (Wrong Answer)",
+        "runtime_error": "Ошибка выполнения (Runtime Error)",
+        "syntax_error": "Синтаксическая ошибка (Syntax Error)",
+        "timeout": "Превышен лимит времени (5с Timeout)"
+      },
+      "summary": {
+        "passedCount": "Пройдено тестов: {{passed}} из {{total}}",
+        "sampleOnly": "Только примеры",
+        "fullSuite": "Примеры + дополнительные локальные тесты"
+      },
+      "caseLabel": "Пример #{{index}}",
+      "hiddenCaseLabel": "Доп. локальный тест #{{index}}",
+      "actualOutput": "Ваш вывод",
+      "errorLabel": "Ошибка",
+      "passed": "Пройден",
+      "failed": "Не пройден",
+      "noRunYet": "Запустите примеры или отправьте решение, чтобы увидеть результаты.",
+      "securityNoticeTitle": "Локальная проверка в браузере",
+      "securityNoticeBody": "Все тесты (примеры и дополнительные локальные тесты) выполняются локально в вашем браузере через Pyodide Web Worker (лимит 5 с). Это не серверная изолированная проверка; прогресс хранится локально на устройстве."
+    },
+    "legacySync": {
+      "prompt": "В локальном хранилище браузера найден прежний прогресс. Импортировать его в текущий аккаунт?",
+      "claim": "Импортировать в аккаунт",
+      "dismiss": "Удалить прежние данные"
     }
   }
 }

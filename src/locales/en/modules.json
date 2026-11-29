@@ -33,6 +33,11 @@
     "loadSampleBtn": "Load Sample Olympiad Task (Two Sum / Maximum Subarray)",
     "historyBtn": "History",
     "historyDrawerTitle": "Saved Problem History",
+    "legacySync": {
+      "prompt": "Previous browser-local saved analyses were found. Import them into your signed-in account?",
+      "claim": "Import to my account",
+      "dismiss": "Discard legacy data"
+    },
     "close": "Close",
     "deleteTitle": "Delete",
     "modeProblem": "Problem Statement",
@@ -273,6 +278,97 @@
         "title": "Binary Search",
         "description": "Step-by-step O(log N) search in a sorted list"
       }
+    }
+  },
+  "practiceLab": {
+    "title": "Coding Practice & Online Judge",
+    "subtitle": "Solve algorithmic problems in Python and verify your solutions instantly in the browser.",
+    "stats": {
+      "solved": "Solved",
+      "attempted": "Attempted",
+      "total": "Total Problems"
+    },
+    "searchPlaceholder": "Search by problem title or topic...",
+    "filters": {
+      "allDifficulties": "All Difficulties",
+      "allCategories": "All Topics",
+      "allStatuses": "All Statuses",
+      "difficulty": {
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard"
+      },
+      "category": {
+        "arrays": "Arrays",
+        "strings": "Strings",
+        "twoPointers": "Two Pointers",
+        "binarySearch": "Binary Search",
+        "stack": "Stack",
+        "hashing": "Hash Table",
+        "dp": "Dynamic Programming",
+        "math": "Math"
+      },
+      "status": {
+        "solved": "Solved",
+        "attempted": "Attempted",
+        "unsolved": "Unsolved"
+      }
+    },
+    "table": {
+      "problem": "Problem",
+      "category": "Topic",
+      "difficulty": "Difficulty",
+      "status": "Status",
+      "attempts": "Attempts",
+      "solve": "Solve"
+    },
+    "emptyState": "No problems match your search or filter criteria.",
+    "workspace": {
+      "backToCatalog": "Back to Problem Catalog",
+      "statement": "Problem Statement",
+      "constraints": "Constraints",
+      "examples": "Sample Cases",
+      "input": "Input",
+      "expectedOutput": "Expected Output",
+      "starterNote": "Keep the starter function signature",
+      "runSamples": "Run Sample Tests",
+      "submit": "Submit",
+      "resetCode": "Reset Code",
+      "running": "Running...",
+      "workerStatus": {
+        "idle": "Python runtime idle",
+        "loading": "Loading Python (Pyodide)...",
+        "ready": "Python runtime ready",
+        "running": "Running test cases...",
+        "error": "Python runtime error"
+      },
+      "verdictLabel": "Verdict",
+      "verdicts": {
+        "accepted": "Accepted",
+        "wrong_answer": "Wrong Answer",
+        "runtime_error": "Runtime Error",
+        "syntax_error": "Syntax Error",
+        "timeout": "Time Limit Exceeded (5s)"
+      },
+      "summary": {
+        "passedCount": "{{passed}} / {{total}} test cases passed",
+        "sampleOnly": "Sample cases only",
+        "fullSuite": "Sample + additional local cases"
+      },
+      "caseLabel": "Sample Case #{{index}}",
+      "hiddenCaseLabel": "Additional Local Case #{{index}}",
+      "actualOutput": "Your Output",
+      "errorLabel": "Error",
+      "passed": "Passed",
+      "failed": "Failed",
+      "noRunYet": "Run sample tests or submit your solution to see test results.",
+      "securityNoticeTitle": "Local Browser Evaluation",
+      "securityNoticeBody": "All tests (sample and additional local cases) run locally in your browser via Pyodide in a Web Worker (5s timeout). This is not a secure server-side judge, and progress is stored locally on your device."
+    },
+    "legacySync": {
+      "prompt": "Previous browser-local practice progress was found. Import it into your signed-in account?",
+      "claim": "Import to my account",
+      "dismiss": "Discard legacy data"
     }
   }
 }

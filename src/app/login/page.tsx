@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import LoginForm from "@/components/auth/LoginForm";
+
+export const metadata: Metadata = {
+  title: "Sign In | AlgoUZ",
+  description: "Sign in or create an AlgoUZ student account with Supabase Auth.",
+};
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; error?: string }>;
+}) {
+  const params = await searchParams;
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const nextPath =
+    params.next && params.next.startsWith("/") && !params.next.startsWith("//")
+      ? params.next
+      : "/dashboard";
+
+  if (user) {
+    redirect(nextPath);
+  }
+
+  return (
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-slate-950 px-4 py-12">
+      <LoginForm
+        nextPath={nextPath}
+        initialError={
+          params.error === "auth_callback_failed"
+            ? "Authentication callback failed. Please try signing in again."
+            : undefined
+        }
+      />
+    </div>
+  );
+}

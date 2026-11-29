@@ -1,0 +1,186 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  claimLegacyPracticeProgress,
+  claimLegacySavedProblems,
+  discardLegacySavedProblems,
+  getPracticeProgressKey,
+  getSavedProblemsKey,
+  hasLegacyPracticeProgress,
+  hasLegacySavedProblems,
+  isValidUserId,
+  LEGACY_PRACTICE_KEY,
+  LEGACY_SAVED_PROBLEMS_KEY,
+  mergeUserProgressMaps,
+  readScopedPracticeProgress,
+  readScopedSavedProblems,
+  SyncGenerationGuard,
+  writeScopedPracticeProgress,
+  writeScopedSavedProblems,
+} from "../src/lib/storageIsolation.ts";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+
+function createMemoryStorage() {
+  const store = new Map();
+  return {
+    getItem(key) {
+      return store.has(key) ? store.get(key) : null;
+    },
+    setItem(key, value) {
+      store.set(key, String(value));
+    },
+    removeItem(key) {
+      store.delete(key);
+    },
+  };
+}
+
+test("Multi-user practice progress isolation: A saves -> signs out -> B signs in -> A recovers", () => {
+  const storage = createMemoryStorage();
+  const userA = "11111111-1111-1111-1111-111111111111";
+  const userB = "22222222-2222-2222-2222-222222222222";
+
+  writeScopedPracticeProgress(
+    userA,
+    {
+      "two-sum-indices": {
+        solved: true,
+        attempts: 2,
+        lastVerdict: "accepted",
+        savedCode: "def two_sum(nums, target): return [0, 1]",
+        updatedAt: "2026-11-29T10:00:00.000Z",
+      },
+    },
+    storage
+  );
+
+  assert.deepEqual(readScopedPracticeProgress(null, storage), {});
+  const userBLocal = readScopedPracticeProgress(userB, storage);
+  assert.deepEqual(userBLocal, {});
+  const { merged: userBMerged, rowsToUpsert: userBUpserts } = mergeUserProgressMaps(
+    userBLocal,
+    []
+  );
+  assert.deepEqual(userBMerged, {});
+  assert.deepEqual(userBUpserts, []);
+
+  const userARecovered = readScopedPracticeProgress(userA, storage);
+  assert.equal(userARecovered["two-sum-indices"]?.solved, true);
+  assert.equal(userARecovered["two-sum-indices"]?.attempts, 2);
+});
+
+test("Saved AI problems remain isolated across User A, Guest, and User B", () => {
+  const storage = createMemoryStorage();
+  const userA = "user-a";
+  const userB = "user-b";
+
+  writeScopedSavedProblems(
+    userA,
+    [{ id: "1", title: "User A Kadane", mode: "problem", createdAt: "2026-11-29T10:00:00Z" }],
+    storage
+  );
+
+  assert.deepEqual(readScopedSavedProblems(null, storage), []);
+  assert.deepEqual(readScopedSavedProblems(userB, storage), []);
+  assert.equal(readScopedSavedProblems(userA, storage).length, 1);
+  assert.equal(readScopedSavedProblems(userA, storage)[0].title, "User A Kadane");
+});
+
+test("Rapid account switching prevents stale async writes via SyncGenerationGuard", () => {
+  const guard = new SyncGenerationGuard();
+  const userA = "user-a";
+  const userB = "user-b";
+
+  const genA = guard.switchUser(userA);
+  assert.equal(guard.isCurrent(genA, userA), true);
+
+  guard.switchUser(null);
+  const genB = guard.switchUser(userB);
+
+  assert.equal(guard.isCurrent(genA, userA), false);
+  assert.equal(guard.isCurrent(genA, userB), false);
+  assert.equal(guard.isCurrent(genB, userB), true);
+});
+
+test("Invalid user IDs are rejected and never silently fall back to guest storage", () => {
+  assert.equal(isValidUserId("11111111-1111-1111-1111-111111111111"), true);
+  assert.equal(isValidUserId("user-a"), true);
+  assert.equal(isValidUserId(""), false);
+  assert.equal(isValidUserId("   "), false);
+  assert.equal(isValidUserId("../guest"), false);
+  assert.equal(isValidUserId("user id"), false);
+
+  for (const badId of ["", "   ", "../guest", "user id"]) {
+    assert.throws(() => getPracticeProgressKey(badId), /Invalid authenticated user ID/);
+    assert.throws(() => getSavedProblemsKey(badId), /Invalid authenticated user ID/);
+    assert.throws(() => claimLegacyPracticeProgress(badId, createMemoryStorage()), /Invalid authenticated user ID/);
+    assert.throws(() => claimLegacySavedProblems(badId, createMemoryStorage()), /Invalid authenticated user ID/);
+  }
+});
+
+test("Legacy saved problems require explicit import/discard and never transfer automatically", () => {
+  const storage = createMemoryStorage();
+  const userA = "user-a";
+  const userB = "user-b";
+
+  storage.setItem(
+    LEGACY_SAVED_PROBLEMS_KEY,
+    JSON.stringify([{ id: "legacy-1", title: "Legacy Analysis", mode: "problem" }])
+  );
+
+  assert.equal(hasLegacySavedProblems(storage), true);
+  assert.deepEqual(readScopedSavedProblems(userA, storage), []);
+  assert.deepEqual(readScopedSavedProblems(userB, storage), []);
+
+  // Explicit claim by User A transfers only to User A; User B still sees nothing
+  const claimedA = claimLegacySavedProblems(userA, storage);
+  assert.equal(claimedA.length, 1);
+  assert.equal(hasLegacySavedProblems(storage), false);
+  assert.deepEqual(readScopedSavedProblems(userB, storage), []);
+
+  // Explicit discard removes legacy data without touching User A
+  storage.setItem(
+    LEGACY_SAVED_PROBLEMS_KEY,
+    JSON.stringify([{ id: "legacy-2", title: "Another Legacy", mode: "problem" }])
+  );
+  discardLegacySavedProblems(storage);
+  assert.equal(hasLegacySavedProblems(storage), false);
+  assert.equal(readScopedSavedProblems(userA, storage).length, 1);
+});
+
+test("usePracticeProgress checks Supabase error on legacy import and preserves local data on failure", () => {
+  const storage = createMemoryStorage();
+  const userA = "11111111-1111-1111-1111-111111111111";
+
+  storage.setItem(
+    LEGACY_PRACTICE_KEY,
+    JSON.stringify({
+      "count-vowels": {
+        solved: true,
+        attempts: 1,
+        lastVerdict: "accepted",
+        savedCode: "def count_vowels(s): return 0",
+        updatedAt: "2026-11-28T10:00:00.000Z",
+      },
+    })
+  );
+
+  assert.equal(hasLegacyPracticeProgress(storage), true);
+  const claimed = claimLegacyPracticeProgress(userA, storage);
+  assert.equal(claimed["count-vowels"]?.solved, true);
+  assert.equal(readScopedPracticeProgress(userA, storage)["count-vowels"]?.solved, true);
+
+  // Verify hook implementation explicitly checks `if (error)` before reporting synced and exposes retrySync
+  const hookSrc = fs.readFileSync(
+    path.join(ROOT, "src/lib/practice/usePracticeProgress.ts"),
+    "utf8"
+  );
+  assert.match(hookSrc, /const \{ error \} = await supabase[\s\S]*?\.from\("practice_drafts"\)/);
+  assert.match(hookSrc, /if \(error\) \{\s*setSyncStatus\("offline_error"\);\s*return false;\s*\}/);
+  assert.match(hookSrc, /retrySync/);
+});

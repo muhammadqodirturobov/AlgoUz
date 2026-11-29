@@ -14,7 +14,6 @@ import {
   CheckCircle2,
   AlertCircle,
   KeyRound,
-  Zap,
   Menu,
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
@@ -23,7 +22,6 @@ import { useI18n } from "@/lib/I18nProvider";
 import { SUPPORTED_LANGS, type Lang } from "@/lib/i18n/config";
 import {
   supabase,
-  setStoredLocalUser,
   clearStoredLocalUser,
   subscribeToAuth,
 } from "@/lib/supabaseClient";
@@ -77,6 +75,7 @@ export default function Header({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
+  const [needsVerification, setNeedsVerification] = useState(false);
   const [authMsg, setAuthMsg] = useState<{
     type: "success" | "error";
     text: string;
@@ -140,36 +139,36 @@ export default function Header({
 
     setAuthLoading(true);
     setAuthMsg(null);
+    setNeedsVerification(false);
+
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "";
 
     try {
       if (authMode === "signup") {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
+          options: {
+            emailRedirectTo: origin ? `${origin}/auth/callback` : undefined,
+          },
         });
         if (error) throw error;
 
-        // If session is null (due to Supabase email verification settings),
-        // provide immediate fallback to local session so students don't have to wait.
         if (!data.session) {
+          setNeedsVerification(true);
           setAuthMsg({
             type: "success",
-            text: tc("authModal.msgAccountCreatedSigningIn"),
+            text: tc("authModal.msgCheckEmailVerify"),
           });
-
-          const localUser = setStoredLocalUser(email, data.user?.id);
-          setUser(localUser);
-
-          setTimeout(() => {
-            setAuthModalOpen(false);
-          }, 1200);
         } else {
           setUser(data.session.user);
           setAuthMsg({
             type: "success",
             text: tc("authModal.msgSignUpSuccess"),
           });
-          setTimeout(() => setAuthModalOpen(false), 1200);
+          router.refresh();
+          setTimeout(() => setAuthModalOpen(false), 900);
         }
       } else {
         const { data, error } = await supabase.auth.signInWithPassword({
@@ -183,18 +182,11 @@ export default function Header({
             (error as { code?: string }).code === "email_not_confirmed";
 
           if (isEmailNotConfirmed) {
-            // Automatic bypass for unconfirmed emails so students can test immediately
+            setNeedsVerification(true);
             setAuthMsg({
-              type: "success",
-              text: tc("authModal.msgEmailBypass"),
+              type: "error",
+              text: tc("authModal.errEmailNotConfirmed"),
             });
-
-            const localUser = setStoredLocalUser(email);
-            setUser(localUser);
-
-            setTimeout(() => {
-              setAuthModalOpen(false);
-            }, 1400);
             return;
           }
 
@@ -207,7 +199,8 @@ export default function Header({
             type: "success",
             text: tc("authModal.msgSignedIn"),
           });
-          setTimeout(() => setAuthModalOpen(false), 1200);
+          router.refresh();
+          setTimeout(() => setAuthModalOpen(false), 900);
         }
       }
     } catch (err: unknown) {
@@ -218,15 +211,30 @@ export default function Header({
     }
   };
 
-  const handleInstantBypass = () => {
-    const targetEmail = email.trim() || "student@algouz.edu";
-    setAuthMsg({
-      type: "success",
-      text: tc("authModal.msgInstantActivated"),
-    });
-    const localUser = setStoredLocalUser(targetEmail);
-    setUser(localUser);
-    setTimeout(() => setAuthModalOpen(false), 800);
+  const handleResendVerification = async () => {
+    if (!email.trim()) return;
+    setAuthLoading(true);
+    try {
+      const origin =
+        typeof window !== "undefined" ? window.location.origin : "";
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: email.trim(),
+        options: {
+          emailRedirectTo: origin ? `${origin}/auth/callback` : undefined,
+        },
+      });
+      if (error) throw error;
+      setAuthMsg({
+        type: "success",
+        text: tc("authModal.msgVerificationResent"),
+      });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : tc("authModal.errAuthGeneric");
+      setAuthMsg({ type: "error", text: msg });
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
   const handleGoogleOAuth = async () => {
@@ -235,7 +243,9 @@ export default function Header({
         provider: "google",
         options: {
           redirectTo:
-            typeof window !== "undefined" ? window.location.origin : undefined,
+            typeof window !== "undefined"
+              ? `${window.location.origin}/auth/callback`
+              : undefined,
         },
       });
       if (error) throw error;
@@ -254,6 +264,7 @@ export default function Header({
     clearStoredLocalUser();
     setUser(null);
     setAuthModalOpen(false);
+    router.refresh();
   };
 
   return (
@@ -513,16 +524,12 @@ export default function Header({
                   </span>
                   <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5 mt-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    {user.user_metadata?.is_local_bypass
-                      ? tc("authModal.instantAccessActive")
-                      : tc("authModal.cloudSyncActive")}
+                    {tc("authModal.cloudSyncActive")}
                   </span>
                 </div>
 
                 <p className="text-xs text-slate-300 font-sans leading-relaxed">
-                  {user.user_metadata?.is_local_bypass
-                    ? tc("authModal.instantAccessDesc")
-                    : tc("authModal.cloudSyncDesc")}
+                  {tc("authModal.cloudSyncDesc")}
                 </p>
 
                 <button
@@ -646,15 +653,16 @@ export default function Header({
                     )}
                   </button>
 
-                  {/* Instant Test Mode Bypass Button */}
-                  <button
-                    type="button"
-                    onClick={handleInstantBypass}
-                    className="flex items-center justify-center gap-1.5 w-full py-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800/80 text-[11px] font-mono text-slate-400 hover:text-emerald-300 transition-colors"
-                  >
-                    <Zap className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{tc("authModal.instantBypassBtn")}</span>
-                  </button>
+                  {needsVerification && (
+                    <button
+                      type="button"
+                      onClick={handleResendVerification}
+                      disabled={authLoading}
+                      className="w-full py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-mono text-indigo-300 transition-colors disabled:opacity-50"
+                    >
+                      {tc("authModal.resendVerification")}
+                    </button>
+                  )}
                 </form>
 
                 {authMsg && (
