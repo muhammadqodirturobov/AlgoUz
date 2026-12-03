@@ -2,6 +2,38 @@ import type { JudgeVerdict, PracticeProgressMap, ProblemProgressEntry } from "@/
 
 export const LEGACY_PRACTICE_KEY = "algouz_practice_progress_v1";
 export const LEGACY_SAVED_PROBLEMS_KEY = "algouz_saved_problems";
+export const SYSTEM_DESIGN_PROGRESS_KEY = "algouz_system_design_progress_v1";
+export const INTERVIEW_PROGRESS_KEY = "algouz_interview_progress_v1";
+
+export interface SystemDesignProgressState {
+  completedLessons: string[];
+  completedCaseStudies: string[];
+  lastVisitedId: string | null;
+  updatedAt: string;
+}
+
+export const EMPTY_SYSTEM_DESIGN_PROGRESS: SystemDesignProgressState = {
+  completedLessons: [],
+  completedCaseStudies: [],
+  lastVisitedId: null,
+  updatedAt: "",
+};
+
+export interface InterviewProgressState {
+  reviewedQuestionIds: string[];
+  completedTracks: string[];
+  mockInterviewsCompleted: number;
+  lastVisitedTrack: string | null;
+  updatedAt: string;
+}
+
+export const EMPTY_INTERVIEW_PROGRESS: InterviewProgressState = {
+  reviewedQuestionIds: [],
+  completedTracks: [],
+  mockInterviewsCompleted: 0,
+  lastVisitedTrack: null,
+  updatedAt: "",
+};
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -51,6 +83,93 @@ export function getSavedProblemsKey(userId: string | null): string {
     throw new Error("Invalid authenticated user ID for scoped saved-problems storage.");
   }
   return `${LEGACY_SAVED_PROBLEMS_KEY}:user:${userId}`;
+}
+
+export function getSystemDesignProgressKey(userId: string | null): string {
+  if (userId === null) {
+    return `${SYSTEM_DESIGN_PROGRESS_KEY}:guest`;
+  }
+  if (!isValidUserId(userId)) {
+    throw new Error("Invalid authenticated user ID for scoped system-design storage.");
+  }
+  return `${SYSTEM_DESIGN_PROGRESS_KEY}:user:${userId}`;
+}
+
+export function readScopedSystemDesignProgress(
+  userId: string | null,
+  storage = defaultStorage()
+): SystemDesignProgressState {
+  const parsed = readJson<Partial<SystemDesignProgressState>>(
+    getSystemDesignProgressKey(userId),
+    {},
+    storage
+  );
+  return {
+    completedLessons: Array.isArray(parsed.completedLessons)
+      ? parsed.completedLessons
+      : [],
+    completedCaseStudies: Array.isArray(parsed.completedCaseStudies)
+      ? parsed.completedCaseStudies
+      : [],
+    lastVisitedId:
+      typeof parsed.lastVisitedId === "string" ? parsed.lastVisitedId : null,
+    updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
+  };
+}
+
+export function writeScopedSystemDesignProgress(
+  userId: string | null,
+  state: SystemDesignProgressState,
+  storage = defaultStorage()
+): void {
+  writeJson(getSystemDesignProgressKey(userId), state, storage);
+}
+
+export function getInterviewProgressKey(userId: string | null): string {
+  if (userId === null) {
+    return `${INTERVIEW_PROGRESS_KEY}:guest`;
+  }
+  if (!isValidUserId(userId)) {
+    throw new Error("Invalid authenticated user ID for scoped interview storage.");
+  }
+  return `${INTERVIEW_PROGRESS_KEY}:user:${userId}`;
+}
+
+export function readScopedInterviewProgress(
+  userId: string | null,
+  storage = defaultStorage()
+): InterviewProgressState {
+  const parsed = readJson<Partial<InterviewProgressState>>(
+    getInterviewProgressKey(userId),
+    {},
+    storage
+  );
+  return {
+    reviewedQuestionIds: Array.isArray(parsed.reviewedQuestionIds)
+      ? parsed.reviewedQuestionIds
+      : [],
+    completedTracks: Array.isArray(parsed.completedTracks)
+      ? parsed.completedTracks
+      : [],
+    mockInterviewsCompleted:
+      typeof parsed.mockInterviewsCompleted === "number" &&
+      parsed.mockInterviewsCompleted >= 0
+        ? parsed.mockInterviewsCompleted
+        : 0,
+    lastVisitedTrack:
+      typeof parsed.lastVisitedTrack === "string"
+        ? parsed.lastVisitedTrack
+        : null,
+    updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
+  };
+}
+
+export function writeScopedInterviewProgress(
+  userId: string | null,
+  state: InterviewProgressState,
+  storage = defaultStorage()
+): void {
+  writeJson(getInterviewProgressKey(userId), state, storage);
 }
 
 function readJson<T>(key: string, fallback: T, storage = defaultStorage()): T {

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import ModuleIntroPage from "@/components/ModuleIntroPage";
+import SystemDesignPlatform from "@/components/systemDesign/SystemDesignPlatform";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Interactive System Design",
+export const metadata: Metadata = buildPageMetadata({
+  title: "System Design Learning Platform",
   description:
-    "Visual distributed system architecture designer and trade-off evaluation lab.",
-};
+    "Interactive System Design curriculum, architecture builder playground, and guided case studies in Uzbek, Russian, and English.",
+  path: "/system-design",
+});
 
 export default function SystemDesignPage() {
-  return <ModuleIntroPage moduleKey="systemDesign" statusType="planned" />;
+  return <SystemDesignPlatform />;
 }

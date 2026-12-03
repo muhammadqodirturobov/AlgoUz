@@ -370,5 +370,609 @@
       "claim": "Импортировать в аккаунт",
       "dismiss": "Удалить прежние данные"
     }
+  },
+  "home": {
+    "badge": "AlgoUZ · CS-лаборатория на узбекском, русском и английском",
+    "heroTitle": "Осваивайте информатику и алгоритмы на практике",
+    "heroSubtitle": "Наблюдайте за работой алгоритмов шаг за шагом, исследуйте стек вызовов и память Python-кода, а также решайте задачи прямо в браузере.",
+    "primaryCta": "Начать обучение",
+    "secondaryCta": "Перейти к практике",
+    "preview": {
+      "label": "Превью интерфейса · Выполнение Python и стек",
+      "fileName": "two_sum.py",
+      "stepLabel": "Шаг 4 / 9",
+      "runtimeTag": "Pyodide Worker",
+      "callStackTitle": "Стек вызовов",
+      "memoryTitle": "Память и переменные",
+      "activeLineNote": "Проверка 7: 9 - 7 = 2 найдено в хеш-таблице"
+    },
+    "modules": {
+      "eyebrow": "Учебные модули",
+      "title": "Единая среда для изучения CS",
+      "subtitle": "Последовательные направления от базовых алгоритмов и отладки Python до практики и системного дизайна.",
+      "openModule": "Открыть модуль",
+      "viewOverview": "Смотреть обзор",
+      "status": {
+        "active": "Активен",
+        "planned": "Планируется",
+        "auth": "Синхронизация"
+      },
+      "items": {
+        "dsa": {
+          "title": "Структуры данных и алгоритмы",
+          "description": "Интерактивная визуализация сортировок, поиска пути (BFS/Dijkstra/A*) и градиентного спуска."
+        },
+        "codeViz": {
+          "title": "Визуализатор выполнения кода",
+          "description": "Пошаговое выполнение Python с просмотром стека вызовов, локальных переменных и объектов в памяти."
+        },
+        "practice": {
+          "title": "Практика программирования",
+          "description": "Задачи на Python по массивам, строкам, бинарному поиску, стеку и ДП с проверкой в браузере."
+        },
+        "systemDesign": {
+          "title": "Проектирование систем",
+          "description": "Учебный модуль по кэшированию, балансировке нагрузки и масштабируемой архитектуре."
+        },
+        "interview": {
+          "title": "Подготовка к техсобеседованию",
+          "description": "Структурированная подготовка по алгоритмическому мышлению и анализу сложности."
+        },
+        "dashboard": {
+          "title": "Личный кабинет и прогресс",
+          "description": "Отслеживайте синхронизированные попытки решения задач и сохранённые AI-разборы."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Процесс обучения",
+      "title": "Как устроено обучение",
+      "subtitle": "Четыре последовательных шага для уверенного понимания алгоритмов и кода.",
+      "steps": {
+        "learn": {
+          "title": "Изучите концепцию",
+          "description": "Разберите идею алгоритма, асимптотику по времени и памяти."
+        },
+        "visualize": {
+          "title": "Увидьте работу вживую",
+          "description": "Наблюдайте за изменением массивов, графов и стека Python на каждом шаге."
+        },
+        "solve": {
+          "title": "Решайте задачи",
+          "description": "Пишите код на Python и проверяйте его на примерах и локальных тестах."
+        },
+        "track": {
+          "title": "Отслеживайте прогресс",
+          "description": "Сохраняйте решённые задачи и историю разборов локально и в аккаунте."
+        }
+      }
+    },
+    "highlights": {
+      "eyebrow": "Возможности платформы",
+      "title": "Реальные инженерные инструменты",
+      "subtitle": "Без выдуманной статистики — только работающие интерактивные лаборатории прямо в браузере.",
+      "items": {
+        "pythonViz": {
+          "title": "Визуализация выполнения Python",
+          "description": "Трассировка через Pyodide и sys.settrace в отдельном Web Worker с шагом вперёд и назад."
+        },
+        "algoExplore": {
+          "title": "Пошаговое исследование алгоритмов",
+          "description": "Интерактивная визуализация сортировок, графов и ML-оптимизации с управлением скоростью."
+        },
+        "localPractice": {
+          "title": "Практика с примерами и локальными тестами",
+          "description": "16 задач DSA проверяются локально в браузерном Pyodide Web Worker с лимитом 5 секунд."
+        },
+        "multilingual": {
+          "title": "Трёхъязычный интерфейс",
+          "description": "Полная поддержка узбекского, русского и английского языков с приоритетом узбекского."
+        }
+      }
+    },
+    "finalCta": {
+      "title": "Начните с первого алгоритма или задачи на Python",
+      "subtitle": "Все интерактивные лаборатории и каталог задач доступны сразу без обязательной регистрации.",
+      "primary": "Открыть визуализатор кода",
+      "secondary": "Каталог задач"
+    },
+    "footer": {
+      "description": "Платформа для интерактивного изучения информатики, алгоритмов и Python на узбекском, русском и английском языках.",
+      "modulesTitle": "Модули",
+      "languagesTitle": "Языки интерфейса",
+      "copyright": "© 2026 AlgoUZ. Все права защищены."
+    }
+  },
+  "dsaHub": {
+    "badge": "Структурированная программа DSA",
+    "title": "Центр изучения структур данных и алгоритмов",
+    "subtitle": "Последовательный маршрут от базовых концепций до графов и динамического программирования. Изучайте темы, запускайте визуализаторы и решайте задачи на Python.",
+    "jumpToLab": "Перейти к лаборатории визуализации",
+    "progress": {
+      "title": "Прогресс обучения",
+      "emptyHint": "Решённых задач пока нет. Начните с первого этапа — реальный прогресс появится здесь.",
+      "activeHint": "Прогресс рассчитывается на основе ваших решённых практических задач.",
+      "topicsCompleted": "Завершено тем",
+      "problemsSolved": "Решено задач",
+      "totalTopics": "Всего тем",
+      "storageSynced": "Синхронизировано с аккаунтом",
+      "storageLocal": "Локальное хранилище браузера"
+    },
+    "difficulty": {
+      "beginner": "Начальный",
+      "intermediate": "Средний",
+      "advanced": "Продвинутый"
+    },
+    "status": {
+      "completed": "Завершено",
+      "in_progress": "В процессе",
+      "not_started": "Не начато",
+      "planned": "Планируется"
+    },
+    "actions": {
+      "openVisualizer": "Визуализатор",
+      "practiceCount": "Практика ({{count}})",
+      "plannedNote": "Материалы и задания в разработке",
+      "minutes": "~{{min}} мин"
+    },
+    "labSection": {
+      "eyebrow": "Интерактивная лаборатория",
+      "title": "Визуализаторы алгоритмов и AI-решатель",
+      "subtitle": "Используйте встроенные лаборатории сортировки, поиска пути, градиентного спуска и AI-анализа задач."
+    },
+    "stages": {
+      "foundations": {
+        "title": "Основы",
+        "description": "Асимптотический анализ и базовые линейные приёмы."
+      },
+      "linear": {
+        "title": "Линейные структуры данных",
+        "description": "Связные списки, стек, очередь и бинарный поиск."
+      },
+      "trees": {
+        "title": "Деревья и кучи (Heaps)",
+        "description": "Иерархические структуры, обходы и очереди с приоритетом."
+      },
+      "graphs": {
+        "title": "Графы",
+        "description": "Представление графов, обходы BFS/DFS и кратчайшие пути."
+      },
+      "techniques": {
+        "title": "Алгоритмические методы",
+        "description": "Сортировки, рекурсия, перебор с возвратом, жадные алгоритмы и ДП."
+      }
+    },
+    "topics": {
+      "big-o-notation": {
+        "title": "Нотация Big O",
+        "description": "Оценка временной и пространственной сложности алгоритмов."
+      },
+      "arrays": {
+        "title": "Массивы (Arrays)",
+        "description": "Индексация, смежная память и базовые операции со списками."
+      },
+      "strings": {
+        "title": "Строки (Strings)",
+        "description": "Обработка символов, парсинг и работа с подстроками."
+      },
+      "hash-tables": {
+        "title": "Хеш-таблицы (Hash Tables)",
+        "description": "Поиск за O(1) в среднем, подсчёт частот и префиксные суммы."
+      },
+      "two-pointers": {
+        "title": "Два указателя (Two Pointers)",
+        "description": "Эффективный проход двумя индексами по массивам и строкам."
+      },
+      "sliding-window": {
+        "title": "Скользящее окно (Sliding Window)",
+        "description": "Линейный поиск оптимальных непрерывных подмассивов и подстрок."
+      },
+      "linked-lists": {
+        "title": "Связные списки (Linked Lists)",
+        "description": "Узлы, ссылки и динамические цепочки в памяти."
+      },
+      "stacks": {
+        "title": "Стек (Stack)",
+        "description": "Принцип LIFO, проверка скобок и разбор выражений."
+      },
+      "queues": {
+        "title": "Очередь (Queue)",
+        "description": "Принцип FIFO и основа для поиска в ширину."
+      },
+      "binary-search": {
+        "title": "Бинарный поиск (Binary Search)",
+        "description": "Поиск за O(log N) в отсортированном пространстве и lower bound."
+      },
+      "binary-trees": {
+        "title": "Бинарные деревья",
+        "description": "Иерархические узлы, глубина и рекурсивная структура."
+      },
+      "binary-search-trees": {
+        "title": "Бинарные деревья поиска (BST)",
+        "description": "Быстрый поиск, вставка и удаление с сохранением порядка."
+      },
+      "tree-traversals": {
+        "title": "Обходы деревьев",
+        "description": "Preorder, inorder, postorder и обход по уровням."
+      },
+      "heaps-priority-queues": {
+        "title": "Кучи и очереди с приоритетом",
+        "description": "Извлечение минимума или максимума за O(log N)."
+      },
+      "graph-representation": {
+        "title": "Представление графов",
+        "description": "Списки смежности и матрицы смежности."
+      },
+      "bfs": {
+        "title": "Поиск в ширину (BFS)",
+        "description": "Послойный обход и кратчайший путь в невзвешенных графах."
+      },
+      "dfs": {
+        "title": "Поиск в глубину (DFS)",
+        "description": "Поиск компонент связности и циклов."
+      },
+      "topological-sorting": {
+        "title": "Топологическая сортировка",
+        "description": "Упорядочивание зависимостей в направленных ациклических графах."
+      },
+      "shortest-paths": {
+        "title": "Кратчайшие пути (Dijkstra / A*)",
+        "description": "Поиск оптимальных маршрутов во взвешенных графах и сетках."
+      },
+      "sorting-algorithms": {
+        "title": "Алгоритмы сортировки",
+        "description": "Сравнение Bubble, Insertion, Merge и Quick Sort."
+      },
+      "recursion": {
+        "title": "Рекурсия",
+        "description": "Базовый случай, самовызов и глубина стека вызовов."
+      },
+      "backtracking": {
+        "title": "Поиск с возвратом (Backtracking)",
+        "description": "Перебор комбинаций и отсечение ветвей дерева решений."
+      },
+      "greedy-algorithms": {
+        "title": "Жадные алгоритмы (Greedy)",
+        "description": "Локально оптимальный выбор на каждом шаге."
+      },
+      "dynamic-programming": {
+        "title": "Динамическое программирование (ДП)",
+        "description": "Перекрывающиеся подзадачи, мемоизация и табличный метод."
+      }
+    }
+  },
+  "systemDesignLab": {
+    "badge": "Интерактивное проектирование систем",
+    "title": "Платформа System Design",
+    "subtitle": "Изучайте проектирование масштабируемых систем через структурированные уроки, интерактивный конструктор и разборы реальных систем.",
+    "tabs": {
+      "roadmap": "Программа",
+      "lessons": "Уроки (5)",
+      "builder": "Конструктор схем",
+      "caseStudies": "Кейсы (3)"
+    },
+    "progress": {
+      "title": "Ваш прогресс",
+      "emptyHint": "Уроки и кейсы ещё не завершены. Начните с первого этапа.",
+      "activeHint": "Прогресс рассчитывается по завершённым урокам и кейсам.",
+      "lessonsCompleted": "Завершено уроков",
+      "caseStudiesCompleted": "Завершено кейсов",
+      "overallProgress": "Всего завершено",
+      "lastVisited": "Последний открытый",
+      "noneVisited": "Пока нет",
+      "nextRecommended": "Рекомендуемый следующий шаг",
+      "allDone": "Все доступные уроки и кейсы завершены!",
+      "storageScopeUser": "Сохраняется локально для вашего аккаунта",
+      "storageScopeGuest": "Сохраняется локально в гостевом режиме"
+    },
+    "difficulty": {
+      "beginner": "Начальный",
+      "intermediate": "Средний",
+      "advanced": "Продвинутый"
+    },
+    "status": {
+      "lesson": "Урок",
+      "case_study": "Кейс",
+      "planned": "Планируется",
+      "completed": "Завершено"
+    },
+    "actions": {
+      "openLesson": "Открыть урок",
+      "openCaseStudy": "Открыть кейс",
+      "plannedNote": "Урок в разработке",
+      "minutes": "~{{min}} мин",
+      "markCompleted": "Отметить завершённым",
+      "completedBtn": "Завершено",
+      "backToRoadmap": "Назад к программе"
+    },
+    "lesson": {
+      "objectives": "Цели урока",
+      "technicalExample": "Технический пример",
+      "diagram": "Схема архитектуры",
+      "advantages": "Преимущества",
+      "disadvantages": "Недостатки и компромиссы",
+      "realWorld": "Применение на практике",
+      "quizTitle": "Проверка знаний",
+      "correct": "Верно!",
+      "incorrect": "Попробуйте ещё раз:"
+    },
+    "caseStudy": {
+      "functional": "Функциональные требования",
+      "nonFunctional": "Нефункциональные требования",
+      "scaleAssumptions": "Оценка нагрузки и объёма",
+      "architecture": "Высокоуровневая архитектура",
+      "database": "Выбор базы данных",
+      "bottlenecks": "Узкие места и компромиссы",
+      "improvements": "Возможные улучшения",
+      "decisionsTitle": "Проектные решения"
+    },
+    "builder": {
+      "title": "Интерактивный конструктор архитектуры",
+      "subtitle": "Добавляйте компоненты, соединяйте их и отслеживайте путь запроса (учебная песочница).",
+      "examplesLabel": "Примеры схем:",
+      "examples": {
+        "basic": "Базовый Клиент–Сервер",
+        "cached": "БД + Кэш",
+        "scaled": "Load Balancer + Горизонтальный"
+      },
+      "addPalette": "Добавить компонент",
+      "components": {
+        "client": "Клиент",
+        "lb": "Load Balancer",
+        "server": "API-сервер",
+        "cache": "Кэш (Redis)",
+        "db": "База данных",
+        "queue": "Очередь сообщений"
+      },
+      "descriptions": {
+        "client": "Браузер или мобильное приложение, отправляющее HTTP/WS-запросы.",
+        "lb": "Распределяет входящий трафик между здоровыми API-серверами.",
+        "server": "Выполняет бизнес-логику, авторизацию и формирует ответы.",
+        "cache": "Быстрое хранилище в RAM для горячих данных.",
+        "db": "Надёжное долговременное хранилище данных.",
+        "queue": "Буфер для асинхронных фоновых задач."
+      },
+      "connectMode": "Режим соединения",
+      "connectHint": "Нажмите сначала на источник, затем на целевой компонент.",
+      "selectSource": "Выберите источник...",
+      "selectTarget": "Выберите цель...",
+      "traceRequest": "Пройти путь запроса",
+      "clearCanvas": "Очистить",
+      "removeSelected": "Удалить выбранный",
+      "connectionsList": "Соединения",
+      "noConnections": "Соединений пока нет. Используйте режим соединения.",
+      "traceOutput": "Трассировка запроса",
+      "traceEmpty": "Соедините компоненты начиная с Клиента и нажмите «Пройти путь запроса».",
+      "mobileHint": "На мобильном экране добавляйте компоненты, связывайте их через селекторы и проверяйте путь запроса."
+    },
+    "stages": {
+      "fundamentals": {
+        "title": "Основы",
+        "description": "Принципы System Design, задержка, пропускная способность и масштабирование."
+      },
+      "networking": {
+        "title": "Сети и протоколы",
+        "description": "HTTP/HTTPS, DNS, TCP/UDP, REST API и WebSockets."
+      },
+      "storage": {
+        "title": "Хранение данных",
+        "description": "SQL и NoSQL, индексы, репликация, шардирование и транзакции."
+      },
+      "scalabilityPerf": {
+        "title": "Масштабирование и производительность",
+        "description": "Кэширование, балансировка нагрузки, CDN, очереди и rate limiting."
+      },
+      "distributed": {
+        "title": "Распределённые системы",
+        "description": "Теорема CAP, модели согласованности и отказоустойчивость."
+      },
+      "practical": {
+        "title": "Практическое проектирование",
+        "description": "Кейсы проектирования реальных систем."
+      }
+    },
+    "topics": {
+      "what-is-system-design": { "title": "Что такое System Design?", "description": "Функциональные и нефункциональные требования и компромиссы." },
+      "client-server-architecture": { "title": "Архитектура Клиент–Сервер", "description": "Зоны ответственности, HTTP-цикл и stateless-серверы." },
+      "latency-and-throughput": { "title": "Задержка и Пропускная способность", "description": "Перцентили p95/p99 и закон Литтла." },
+      "availability-and-reliability": { "title": "Доступность и Надёжность", "description": "Девятки SLA, резервирование и отказоустойчивость." },
+      "scalability": { "title": "Масштабируемость", "description": "Вертикальное и горизонтальное масштабирование." },
+      "http-and-https": { "title": "HTTP и HTTPS", "description": "TLS, заголовки кэширования и HTTP/2-3." },
+      "dns": { "title": "DNS", "description": "Преобразование доменов в IP-адреса и TTL." },
+      "tcp-and-udp": { "title": "TCP и UDP", "description": "Надёжный поток против минимальной задержки." },
+      "rest-apis": { "title": "REST API", "description": "Ресурсы, идемпотентность, пагинация и версионирование." },
+      "websockets": { "title": "WebSockets", "description": "Постоянные двусторонние соединения реального времени." },
+      "sql-and-nosql": { "title": "SQL и NoSQL", "description": "Реляционные схемы и Key-Value/документные хранилища." },
+      "database-indexing": { "title": "Индексы БД", "description": "B-Tree индексы и баланс между чтением и записью." },
+      "database-replication": { "title": "Репликация БД", "description": "Leader–Follower, реплики чтения и задержка репликации." },
+      "database-sharding": { "title": "Шардирование БД", "description": "Горизонтальное разделение данных по ключу." },
+      "database-transactions": { "title": "Транзакции БД", "description": "ACID и уровни изоляции." },
+      "caching": { "title": "Кэширование", "description": "Cache-Aside, Write-Through и политики вытеснения." },
+      "load-balancing": { "title": "Балансировка нагрузки", "description": "Round Robin, Least Connections, L4 и L7." },
+      "cdns": { "title": "CDN", "description": "Доставка статики и медиа с граничных узлов." },
+      "message-queues": { "title": "Очереди сообщений", "description": "Асинхронная обработка и сглаживание пиков." },
+      "rate-limiting": { "title": "Ограничение частоты (Rate Limiting)", "description": "Token Bucket, Sliding Window и защита API." },
+      "cap-theorem": { "title": "Теорема CAP", "description": "Выбор между согласованностью и доступностью при сбое сети." },
+      "consistency-models": { "title": "Модели согласованности", "description": "Строгая, причинная и итоговая согласованность." },
+      "eventual-consistency": { "title": "Итоговая согласованность", "description": "Синхронизация реплик и разрешение конфликтов." },
+      "distributed-transactions": { "title": "Распределённые транзакции", "description": "2PC и паттерн Saga." },
+      "fault-tolerance": { "title": "Отказоустойчивость", "description": "Retry, Circuit Breaker и деградация." },
+      "url-shortener": { "title": "Сервис сокращения ссылок", "description": "Base62, кэш Redis и высокая нагрузка на чтение." },
+      "chat-application": { "title": "Чат-приложение", "description": "WebSocket-шлюзы, Pub/Sub и хранение сообщений." },
+      "social-media-feed": { "title": "Лента соцсети", "description": "Гибридный Fan-out и кэширование лент." },
+      "video-streaming-platform": { "title": "Видеостриминг", "description": "Транскодинг, HLS/DASH и CDN." },
+      "ecommerce-system": { "title": "Платформа E-commerce", "description": "Каталог, корзина, резервирование и оплата." }
+    }
+  },
+  "interviewLab": {
+    "badge": "Подготовка к техническому собеседованию",
+    "title": "Центр подготовки к интервью",
+    "subtitle": "Вопросы по 9 ключевым направлениям, интерактивное тренировочное интервью с самооценкой и подборки задач на Python.",
+    "tabs": {
+      "hub": "Направления",
+      "questionBank": "База вопросов (30)",
+      "mockInterview": "Мок-интервью",
+      "codingSets": "Задачи по темам"
+    },
+    "progress": {
+      "title": "Ваш прогресс",
+      "emptyHint": "Вопросы ещё не просмотрены и мок-интервью не пройдены.",
+      "activeHint": "Прогресс считается по изученным вопросам, пройденным интервью и решённым задачам.",
+      "questionsReviewed": "Изучено вопросов",
+      "mocksCompleted": "Пройдено мок-интервью",
+      "codingSolved": "Решено задач",
+      "topicsCompleted": "Завершено тем",
+      "lastVisited": "Последняя тема",
+      "noneVisited": "Пока нет",
+      "storageUser": "Сохраняется локально для вашего аккаунта",
+      "storageGuest": "Сохраняется локально в гостевом режиме"
+    },
+    "difficulty": {
+      "easy": "Лёгкий",
+      "medium": "Средний",
+      "hard": "Сложный"
+    },
+    "tracks": {
+      "fundamentals": { "title": "Основы программирования", "description": "Модель памяти, рекурсия, замыкания и особенности языка." },
+      "dsa": { "title": "Структуры данных и алгоритмы", "description": "Хеш-таблицы, сортировки, графы и кучи." },
+      "patterns": { "title": "Паттерны решения задач", "description": "Two Pointers, Sliding Window, Binary Search и ДП." },
+      "oop": { "title": "Объектно-ориентированное программирование", "description": "SOLID, композиция и абстракции." },
+      "databases": { "title": "Базы данных и SQL", "description": "B-Tree индексы, ACID, SQL/NoSQL и проблема N+1." },
+      "os": { "title": "Операционные системы", "description": "Процессы, потоки, Deadlock и виртуальная память." },
+      "networks": { "title": "Компьютерные сети", "description": "TCP/UDP, HTTPS/TLS и разрешение DNS." },
+      "systemDesign": { "title": "Проектирование систем", "description": "Кэширование, Rate Limiting и теорема CAP." },
+      "behavioral": { "title": "Поведенческие интервью", "description": "Метод STAR, технические разногласия и разбор инцидентов." }
+    },
+    "trackActions": {
+      "practiceQuestions": "Открыть вопросы",
+      "openResource": "Связанный модуль",
+      "markDone": "Завершить тему",
+      "completed": "Завершено"
+    },
+    "bank": {
+      "searchPlaceholder": "Поиск по вопросу или ключевым словам...",
+      "allTracks": "Все темы",
+      "allDifficulties": "Все уровни",
+      "empty": "Вопросы по вашему фильтру не найдены.",
+      "expectedAnswer": "Ожидаемый ответ",
+      "keyConcepts": "Что ожидает интервьюер",
+      "commonMistakes": "Частые ошибки",
+      "followUps": "Дополнительные вопросы",
+      "openResource": "Перейти к практике / визуализатору",
+      "markReviewed": "Отметить изученным",
+      "reviewed": "Изучено"
+    },
+    "mock": {
+      "setupTitle": "Настройка мок-интервью",
+      "setupNote": "Примечание: ответы не оцениваются AI или сервером — вы сравниваете ответ с эталоном и оцениваете себя самостоятельно.",
+      "categoriesLabel": "Выберите темы (если пусто — все темы):",
+      "countLabel": "Количество вопросов",
+      "timerLabel": "Таймер на вопрос",
+      "timerOff": "Без таймера",
+      "timer2m": "2 минуты",
+      "timer5m": "5 минут",
+      "startBtn": "Начать мок-интервью",
+      "questionProgress": "Вопрос {{current}} из {{total}}",
+      "timeLeft": "Осталось",
+      "answerLabel": "Ваш ответ / заметки",
+      "answerPlaceholder": "Запишите ключевые тезисы вашего ответа...",
+      "revealBtn": "Показать ожидаемый ответ",
+      "selfAssessPrompt": "Самооценка:",
+      "ratings": {
+        "confident": "Уверенно",
+        "review": "Повторить",
+        "missed": "Не ответил"
+      },
+      "nextBtn": "Следующий вопрос",
+      "finishBtn": "Завершить интервью",
+      "summaryTitle": "Итоги мок-интервью",
+      "summarySubtitle": "Все пройденные вопросы отмечены как изученные.",
+      "restartBtn": "Пройти ещё раз"
+    },
+    "coding": {
+      "title": "Подборки задач для интервью",
+      "subtitle": "Каждая задача открывается в /practice и проверяется в браузере через Pyodide.",
+      "visualizerLink": "Открыть визуализатор графов (BFS / DFS / Dijkstra)",
+      "noPracticeYet": "Отдельных задач по деревьям и графам в /practice пока нет — используйте интерактивный визуализатор.",
+      "solved": "Решено",
+      "solve": "Решить",
+      "sets": {
+        "arraysStrings": "Массивы и строки",
+        "hashMaps": "Хеш-таблицы (Hash Maps)",
+        "twoPointersSliding": "Два указателя и скользящее окно",
+        "binarySearch": "Бинарный поиск",
+        "stacksQueues": "Стеки и очереди",
+        "treesGraphs": "Деревья и графы",
+        "dp": "Динамическое программирование"
+      }
+    }
+  },
+  "dashboardLab": {
+    "greeting": "С возвращением, {{name}}",
+    "subtitle": "Ваш реальный прогресс по всем учебным модулям AlgoUZ и следующие шаги.",
+    "continueLearning": "Продолжить обучение",
+    "signOut": "Выйти",
+    "rlsNotice": "Защищено Supabase SSR Auth и PostgreSQL RLS. Результаты практики синхронизируются из локального Pyodide (is_server_verified = false).",
+    "stats": {
+      "codingSolved": "Решено задач",
+      "attemptsCount": "Попыток: {{count}}",
+      "systemDesign": "System Design",
+      "lessonsAndCases": "{{lessons}}/5 уроков · {{cases}}/3 кейса",
+      "interview": "Подготовка к интервью",
+      "mocksCount": "Мок-интервью: {{count}}",
+      "savedAi": "Сохранённые AI-разборы"
+    },
+    "modulesTitle": "Прогресс по модулям",
+    "modules": {
+      "dsa": {
+        "title": "Центр DSA",
+        "metric": "Завершено тем: {{done}} / {{total}}",
+        "statusActive": "В процессе",
+        "statusNew": "Не начато",
+        "cta": "Открыть DSA"
+      },
+      "practice": {
+        "title": "Практика программирования",
+        "metric": "Решено задач: {{solved}} / {{total}}",
+        "statusActive": "В процессе",
+        "statusNew": "Не начато",
+        "cta": "Открыть задачи"
+      },
+      "codeViz": {
+        "title": "Визуализатор Python",
+        "metric": "Пошаговая трассировка кода",
+        "statusTool": "Интерактивный инструмент",
+        "cta": "Открыть визуализатор"
+      },
+      "systemDesign": {
+        "title": "System Design",
+        "metric": "Пройдено: {{done}} / {{total}} уроков и кейсов",
+        "statusActive": "В процессе",
+        "statusNew": "Не начато",
+        "cta": "Открыть System Design"
+      },
+      "interview": {
+        "title": "Подготовка к интервью",
+        "metric": "Изучено вопросов: {{reviewed}} / {{total}}",
+        "statusActive": "В процессе",
+        "statusNew": "Не начато",
+        "cta": "Открыть интервью"
+      }
+    },
+    "recommendations": {
+      "title": "Рекомендуемые следующие шаги",
+      "nextPractice": "Следующая нерешённая задача",
+      "nextSystemDesign": "Следующий урок System Design",
+      "nextInterview": "Следующий вопрос к интервью",
+      "allComplete": "Все текущие материалы пройдены!"
+    },
+    "activity": {
+      "title": "Последняя активность",
+      "empty": "Активности пока нет. Начните с первой задачи или урока.",
+      "submissionLabel": "Отправка решения",
+      "aiLabel": "Сохранённый AI-разбор",
+      "sdLabel": "Активность в System Design",
+      "interviewLabel": "Подготовка к интервью"
+    }
   }
 }

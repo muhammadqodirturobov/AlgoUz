@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import LoginForm from "@/components/auth/LoginForm";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sign In | AlgoUZ",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Sign In",
   description: "Sign in or create an AlgoUZ student account with Supabase Auth.",
-};
+  path: "/login",
+  noIndex: true,
+});
 
 export default async function LoginPage({
   searchParams,

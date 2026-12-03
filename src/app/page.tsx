@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import DsaWorkspace from "@/components/DsaWorkspace";
+import HomeLanding from "@/components/HomeLanding";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "AlgoUZ — Algorithm & ML Visualizer",
+export const metadata: Metadata = buildPageMetadata({
+  title: "AlgoUZ — Interactive Computer Science & Python Platform",
   description:
-    "Interactive sorting, pathfinding, gradient descent, and AI problem solver laboratories.",
-};
+    "Uzbek-first computer science education platform with interactive algorithm visualizers, Python execution tracing, and browser-based coding practice.",
+  path: "/",
+});
 
 export default function HomePage() {
-  return <DsaWorkspace />;
+  return <HomeLanding />;
 }

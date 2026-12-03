@@ -370,5 +370,609 @@
       "claim": "Hisobimga o'tkazish",
       "dismiss": "Eski ma'lumotni o'chirish"
     }
+  },
+  "home": {
+    "badge": "AlgoUZ · O'zbekcha CS Laboratoriyasi",
+    "heroTitle": "Kompyuter fanlari va dasturlashni interaktiv tarzda o'rganing",
+    "heroSubtitle": "Algoritmlarning qadam-baqadam ishlashini kuzating, Python kodining xotira va chaqiruvlar stekidagi holatini tahlil qiling hamda brauzerning o'zida amaliy masalalar yeching.",
+    "primaryCta": "O'rganishni boshlash",
+    "secondaryCta": "Amaliyotga o'tish",
+    "preview": {
+      "label": "Interfeys ko'rinishi · Python bajarish va stek",
+      "fileName": "two_sum.py",
+      "stepLabel": "4 / 9-qadam",
+      "runtimeTag": "Pyodide Worker",
+      "callStackTitle": "Chaqiruvlar steki",
+      "memoryTitle": "Xotira va o'zgaruvchilar",
+      "activeLineNote": "7 qiymati tekshirilmoqda: 9 - 7 = 2 xesh-jadvalda topildi"
+    },
+    "modules": {
+      "eyebrow": "Asosiy bo'limlar",
+      "title": "Yagona o'quv ekotizimi",
+      "subtitle": "Nazariy tushunchalardan amaliy kodlash va tizim arxitekturasigacha bo'lgan izchil yo'nalishlar.",
+      "openModule": "Bo'limga o'tish",
+      "viewOverview": "Yo'nalish bilan tanishish",
+      "status": {
+        "active": "Faol",
+        "planned": "Rejalashtirilgan",
+        "auth": "Hisob sinxronizatsiyasi"
+      },
+      "items": {
+        "dsa": {
+          "title": "Ma'lumotlar tuzilmalari va algoritmlar",
+          "description": "Saralash, eng qisqa yo'l (BFS/Dijkstra/A*) va gradient tushish algoritmlarini jonli vizualizatsiya orqali o'rganing."
+        },
+        "codeViz": {
+          "title": "Kod bajarish vizualizatori",
+          "description": "Python kodini qatorma-qator ijro eting, chaqiruvlar steki, lokal o'zgaruvchilar va xotira obyektlarini kuzating."
+        },
+        "practice": {
+          "title": "Kodlash amaliyoti",
+          "description": "Massivlar, satrlar, ikkilik qidiruv, stek va dinamik dasturlash bo'yicha Python masalalarini brauzerda yeching."
+        },
+        "systemDesign": {
+          "title": "Tizim arxitekturasi (System Design)",
+          "description": "Keshlash, yuklama taqsimlash va kengaytiriladigan backend tizimlari bo'yicha o'quv moduli."
+        },
+        "interview": {
+          "title": "Texnik suhbatga tayyorgarlik",
+          "description": "Algoritmik fikrlash, murakkablik tahlili va muhandislik suhbatlari uchun tuzilgan tayyorgarlik."
+        },
+        "dashboard": {
+          "title": "Shaxsiy kabinet va natijalar",
+          "description": "Sinxronizatsiya qilingan amaliyot urinishlaringiz va saqlangan AI masala tahlillarini bir joyda kuzating."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "O'quv jarayoni",
+      "title": "Qanday ishlaydi",
+      "subtitle": "Har bir mavzuni chuqur tushunish uchun to'rt bosqichli amaliy yondashuv.",
+      "steps": {
+        "learn": {
+          "title": "Tushunchani o'rganing",
+          "description": "Algoritm g'oyasi, vaqt va xotira murakkabligi bilan tanishing."
+        },
+        "visualize": {
+          "title": "Ishlashini vizual ko'ring",
+          "description": "Har bir qadamda massiv, graf yoki Python stekidagi o'zgarishlarni kuzating."
+        },
+        "solve": {
+          "title": "Masalalar yeching",
+          "description": "Python tilida yechim yozib, namuna va qo'shimcha lokal testlardan o'tkazing."
+        },
+        "track": {
+          "title": "Natijani kuzating",
+          "description": "Yechilgan masalalar va tahlillar tarixini brauzer hamda profilingizda saqlang."
+        }
+      }
+    },
+    "highlights": {
+      "eyebrow": "Amaliy imkoniyatlar",
+      "title": "Haqiqiy ishchi vositalar asosida qurilgan",
+      "subtitle": "Hech qanday sun'iy ko'rsatkichlarsiz — faqat brauzeringizda ishlaydigan aniq muhandislik laboratoriyalari.",
+      "items": {
+        "pythonViz": {
+          "title": "Python bajarish vizualizatsiyasi",
+          "description": "Pyodide va sys.settrace asosida ishlaydigan izolyatsiyalangan Web Worker orqali oldinga va orqaga qadamlab tahlil."
+        },
+        "algoExplore": {
+          "title": "Qadamma-qadam algoritm tahlili",
+          "description": "Saralash, yo'l topish va ML optimallashtirish jarayonlarini tezlik boshqaruvi bilan interaktiv ko'rish."
+        },
+        "localPractice": {
+          "title": "Namuna va lokal testlar bilan amaliyot",
+          "description": "16 ta DSA masalasi brauzeringizda Pyodide Web Worker orqali 5 soniyalik vaqt limiti bilan lokal tekshiriladi."
+        },
+        "multilingual": {
+          "title": "Uch tilda to'liq interfeys",
+          "description": "O'zbek, rus va ingliz tillarida to'liq lokalizatsiya — o'zbek tilida birlamchi ta'lim tajribasi."
+        }
+      }
+    },
+    "finalCta": {
+      "title": "Birinchi algoritm yoki Python masalasidan boshlang",
+      "subtitle": "Ro'yxatdan o'tmasdan ham barcha interaktiv laboratoriyalar va amaliyot masalalaridan foydalanishingiz mumkin.",
+      "primary": "Kod vizualizatorini ochish",
+      "secondary": "Masalalar katalogi"
+    },
+    "footer": {
+      "description": "O'zbek, rus va ingliz tillarida kompyuter fanlari, algoritmlar va Python dasturlashni interaktiv o'rganish platformasi.",
+      "modulesTitle": "Bo'limlar",
+      "languagesTitle": "Interfeys tillari",
+      "copyright": "© 2026 AlgoUZ. Barcha huquqlar himoyalangan."
+    }
+  },
+  "dsaHub": {
+    "badge": "Tuzilgan DSA o'quv xaritasi",
+    "title": "Ma'lumotlar tuzilmalari va algoritmlar markazi",
+    "subtitle": "Asosiy tushunchalardan graf va dinamik dasturlashgacha bo'lgan tartibli o'quv yo'li. Mavzularni o'rganing, vizualizatorlarda sinab ko'ring va Python masalalarini yeching.",
+    "jumpToLab": "Vizualizator laboratoriyasiga o'tish",
+    "progress": {
+      "title": "O'quv natijalari",
+      "emptyHint": "Hali birorta amaliy masala yechilmagan. Birinchi mavzudan boshlang — natijalaringiz shu yerda ko'rinadi.",
+      "activeHint": "Natijalar brauzeringizdagi amaliyot yechimlaringiz asosida hisoblanadi.",
+      "topicsCompleted": "Yakunlangan mavzular",
+      "problemsSolved": "Yechilgan masalalar",
+      "totalTopics": "Jami mavzular",
+      "storageSynced": "Hisobingiz bilan sinxronlangan",
+      "storageLocal": "Lokal brauzer xotirasida"
+    },
+    "difficulty": {
+      "beginner": "Boshlang'ich",
+      "intermediate": "O'rta",
+      "advanced": "Murakkab"
+    },
+    "status": {
+      "completed": "Yakunlangan",
+      "in_progress": "Jarayonda",
+      "not_started": "Boshlanmagan",
+      "planned": "Tez kunda"
+    },
+    "actions": {
+      "openVisualizer": "Vizualizator",
+      "practiceCount": "Amaliyot ({{count}})",
+      "plannedNote": "Dars va mashqlar tayyorlanmoqda",
+      "minutes": "~{{min}} daq"
+    },
+    "labSection": {
+      "eyebrow": "Interaktiv laboratoriya",
+      "title": "Algoritm vizualizatorlari va AI tahlilchi",
+      "subtitle": "Saralash, eng qisqa yo'l topish, gradient tushish va AI masala tahlilidan to'g'ridan-to'g'ri foydalaning."
+    },
+    "stages": {
+      "foundations": {
+        "title": "Asoslar",
+        "description": "Algoritmik murakkablik va asosiy chiziqli naqshlar."
+      },
+      "linear": {
+        "title": "Chiziqli tuzilmalar",
+        "description": "Bog'langan ro'yxatlar, stek, navbat va ikkilik qidiruv."
+      },
+      "trees": {
+        "title": "Daraxtlar va uyalar (Heaps)",
+        "description": "Ierarxik tuzilmalar, aylanib chiqish va ustuvor navbatlar."
+      },
+      "graphs": {
+        "title": "Graflar",
+        "description": "Graf tasvirlash, kenglik/chuqurlik bo'yicha qidiruv va eng qisqa yo'llar."
+      },
+      "techniques": {
+        "title": "Algoritmik usullar",
+        "description": "Saralash, rekursiya, orqaga qaytish, ochko'z usul va dinamik dasturlash."
+      }
+    },
+    "topics": {
+      "big-o-notation": {
+        "title": "Big O notatsiyasi",
+        "description": "Vaqt va xotira murakkabligini asimptotik baholash asoslari."
+      },
+      "arrays": {
+        "title": "Massivlar (Arrays)",
+        "description": "Indekslash, ketma-ket xotira va ro'yxatlar ustida asosiy amallar."
+      },
+      "strings": {
+        "title": "Satrlar (Strings)",
+        "description": "Belgi ketma-ketliklari, tahlil qilish va satr algoritmlari."
+      },
+      "hash-tables": {
+        "title": "Xesh-jadvallar (Hash Tables)",
+        "description": "O(1) o'rtacha qidiruv, chastota hisoblash va prefiks yig'indilar."
+      },
+      "two-pointers": {
+        "title": "Ikki ko'rsatkich (Two Pointers)",
+        "description": "Saralangan yoki chiziqli ma'lumotlarda ikki indeks bilan samarali yurish."
+      },
+      "sliding-window": {
+        "title": "Sirpanuvchi oyna (Sliding Window)",
+        "description": "Uzluksiz qism massiv va qism satrlar ustida chiziqli vaqtli qidiruv."
+      },
+      "linked-lists": {
+        "title": "Bog'langan ro'yxatlar (Linked Lists)",
+        "description": "Tugunlar, ko'rsatkichlar va dinamik xotira zanjirlari."
+      },
+      "stacks": {
+        "title": "Stek (Stack)",
+        "description": "LIFO tamoyili, qavslarni tekshirish va ifodalarni tahlil qilish."
+      },
+      "queues": {
+        "title": "Navbat (Queue)",
+        "description": "FIFO tamoyili va kenglik bo'yicha qidiruv uchun asos."
+      },
+      "binary-search": {
+        "title": "Ikkilik qidiruv (Binary Search)",
+        "description": "Saralangan fazoda O(log N) qidiruv va quyi chegara (lower bound)."
+      },
+      "binary-trees": {
+        "title": "Ikkilik daraxtlar (Binary Trees)",
+        "description": "Ierarxik tugunlar, balandlik va rekursiv daraxt tuzilmasi."
+      },
+      "binary-search-trees": {
+        "title": "Ikkilik qidiruv daraxtlari (BST)",
+        "description": "Tartiblangan tugunlar bo'yicha tez qidiruv, qo'shish va o'chirish."
+      },
+      "tree-traversals": {
+        "title": "Daraxtlarni aylanib chiqish",
+        "description": "Preorder, inorder, postorder va daraja bo'yicha (level-order) yurish."
+      },
+      "heaps-priority-queues": {
+        "title": "Uya va ustuvor navbatlar (Heaps)",
+        "description": "Eng kichik/katta elementni O(log N) da ajratib olish."
+      },
+      "graph-representation": {
+        "title": "Grafni tasvirlash",
+        "description": "Qo'shnilik ro'yxati va qo'shnilik matritsasi yordamida graflarni modellashtirish."
+      },
+      "bfs": {
+        "title": "Kenglik bo'yicha qidiruv (BFS)",
+        "description": "Vaznsiz graflarda qatlamma-qatlam eng qisqa yo'lni topish."
+      },
+      "dfs": {
+        "title": "Chuqurlik bo'yicha qidiruv (DFS)",
+        "description": "Bog'langan komponentlar va sikllarni aniqlash uchun chuqur yurish."
+      },
+      "topological-sorting": {
+        "title": "Topologik saralash",
+        "description": "Yo'naltirilgan siklsiz graflarda (DAG) bog'liqlik tartibini tuzish."
+      },
+      "shortest-paths": {
+        "title": "Eng qisqa yo'llar (Dijkstra / A*)",
+        "description": "Vaznli graflar va to'rlarda optimal yo'l topish algoritmlari."
+      },
+      "sorting-algorithms": {
+        "title": "Saralash algoritmlari",
+        "description": "Bubble, Insertion, Merge va Quick Sort algoritmlarini solishtirish."
+      },
+      "recursion": {
+        "title": "Rekursiya",
+        "description": "Bazaviy holat, o'z-o'zini chaqirish va chaqiruvlar steki."
+      },
+      "backtracking": {
+        "title": "Orqaga qaytish (Backtracking)",
+        "description": "Qarorlar daraxtida barcha mumkin bo'lgan kombinatsiyalarni sinash."
+      },
+      "greedy-algorithms": {
+        "title": "Ochko'z algoritmlar (Greedy)",
+        "description": "Har qadamda lokal optimal tanlov orqali yechim topish."
+      },
+      "dynamic-programming": {
+        "title": "Dinamik dasturlash (DP)",
+        "description": "Takrorlanuvchi qism masalalarni memoizatsiya va jadval orqali yechish."
+      }
+    }
+  },
+  "systemDesignLab": {
+    "badge": "Interaktiv tizim arxitekturasi",
+    "title": "Tizim arxitekturasi (System Design) laboratoriyasi",
+    "subtitle": "Kengaytiriladigan tizimlarni nazariy darslar, amaliy arxitektura konstruktori va real loyihalash keyslari orqali o'rganing.",
+    "tabs": {
+      "roadmap": "O'quv xaritasi",
+      "lessons": "Darslar (5)",
+      "builder": "Arxitektura konstruktori",
+      "caseStudies": "Keyslar (3)"
+    },
+    "progress": {
+      "title": "O'quv natijalaringiz",
+      "emptyHint": "Hali birorta dars yoki keys yakunlanmagan. 1-bosqichdan boshlang.",
+      "activeHint": "Natijalar siz yakunlagan darslar va keyslar asosida hisoblanadi.",
+      "lessonsCompleted": "Yakunlangan darslar",
+      "caseStudiesCompleted": "Yakunlangan keyslar",
+      "overallProgress": "Jami yakunlangan",
+      "lastVisited": "Oxirgi ko'rilgan",
+      "noneVisited": "Hali yo'q",
+      "nextRecommended": "Tavsiya etilgan keyingi qadam",
+      "allDone": "Barcha mavjud dars va keyslar yakunlandi!",
+      "storageScopeUser": "Foydalanuvchi bo'yicha lokal saqlanadi",
+      "storageScopeGuest": "Mehmon rejimida lokal saqlanadi"
+    },
+    "difficulty": {
+      "beginner": "Boshlang'ich",
+      "intermediate": "O'rta",
+      "advanced": "Murakkab"
+    },
+    "status": {
+      "lesson": "Dars",
+      "case_study": "Keys",
+      "planned": "Tez kunda",
+      "completed": "Yakunlangan"
+    },
+    "actions": {
+      "openLesson": "Darsni ochish",
+      "openCaseStudy": "Keyzni ochish",
+      "plannedNote": "Dars tayyorlanmoqda",
+      "minutes": "~{{min}} daq",
+      "markCompleted": "Yakunlangan deb belgilash",
+      "completedBtn": "Yakunlangan",
+      "backToRoadmap": "Xaritaga qaytish"
+    },
+    "lesson": {
+      "objectives": "O'quv maqsadlari",
+      "technicalExample": "Texnik misol",
+      "diagram": "Arxitektura sxemasi",
+      "advantages": "Afzalliklari",
+      "disadvantages": "Kamchiliklari / Murosalar",
+      "realWorld": "Amaliy qo'llanilishi",
+      "quizTitle": "Bilimni tekshirish",
+      "correct": "To'g'ri!",
+      "incorrect": "Qayta o'ylab ko'ring:"
+    },
+    "caseStudy": {
+      "functional": "Funksional talablar",
+      "nonFunctional": "Nofunksional talablar",
+      "scaleAssumptions": "Yuklama va hajm taxminlari",
+      "architecture": "Yuqori darajadagi arxitektura",
+      "database": "Ma'lumotlar bazasi tanlovi",
+      "bottlenecks": "Tor joylar va murosalar",
+      "improvements": "Keyingi yaxshilanishlar",
+      "decisionsTitle": "Arxitektura qarorlari"
+    },
+    "builder": {
+      "title": "Interaktiv arxitektura konstruktori",
+      "subtitle": "Komponentlarni qo'shing, ularni bog'lang va so'rovning tizim bo'ylab harakatini kuzating (o'quv simulyatori).",
+      "examplesLabel": "Tayyor namunalar:",
+      "examples": {
+        "basic": "Asosiy Mijoz–Server",
+        "cached": "Baza + Kesh",
+        "scaled": "Load Balancer + Gorizontal"
+      },
+      "addPalette": "Komponent qo'shish",
+      "components": {
+        "client": "Mijoz",
+        "lb": "Load Balancer",
+        "server": "API Server",
+        "cache": "Kesh (Redis)",
+        "db": "Ma'lumotlar bazasi",
+        "queue": "Xabarlar navbati"
+      },
+      "descriptions": {
+        "client": "Brauzer yoki mobil ilova — HTTP/WebSocket so'rovlarini boshlaydi.",
+        "lb": "Kiruvchi so'rovlarni sog'lom API serverlar o'rtasida taqsimlaydi.",
+        "server": "Biznes mantiq, autentifikatsiya va javob qaytarish qatlami.",
+        "cache": "Tez-tez so'raladigan ma'lumotlar uchun xotira (RAM) keshi.",
+        "db": "Ma'lumotlarni doimiy va ishonchli saqlash qatlami.",
+        "queue": "Og'ir vazifalarni asinxron fon ishchilariga uzatuvchi navbat."
+      },
+      "connectMode": "Bog'lash rejimi",
+      "connectHint": "Avval manba komponentni, so'ng maqsad komponentni bosing.",
+      "selectSource": "Manba tanlang...",
+      "selectTarget": "Maqsad tanlang...",
+      "traceRequest": "So'rov yo'lini ko'rish",
+      "clearCanvas": "Tozalash",
+      "removeSelected": "Tanlanganni o'chirish",
+      "connectionsList": "Ulanishlar",
+      "noConnections": "Hali ulanishlar yo'q. Bog'lash rejimidan foydalaning.",
+      "traceOutput": "So'rov harakati",
+      "traceEmpty": "Avval Mijoz (Client) dan boshlanadigan ulanishlar tuzing, so'ng 'So'rov yo'lini ko'rish' tugmasini bosing.",
+      "mobileHint": "Mobil qurilmada komponentlarni qo'shing, quyidagi ro'yxat orqali bog'lang va so'rov yo'lini tekshiring."
+    },
+    "stages": {
+      "fundamentals": {
+        "title": "Asoslar",
+        "description": "Tizim arxitekturasi, kechikish, o'tkazuvchanlik va kengayish poydevori."
+      },
+      "networking": {
+        "title": "Tarmoq protokollari",
+        "description": "HTTP/HTTPS, DNS, TCP/UDP, REST va real vaqtli WebSocket."
+      },
+      "storage": {
+        "title": "Ma'lumotlarni saqlash",
+        "description": "SQL/NoSQL, indekslash, replikatsiya, sharding va tranzaksiyalar."
+      },
+      "scalabilityPerf": {
+        "title": "Kengayish va unumdorlik",
+        "description": "Keshlash, yuklama taqsimlash, CDN, navbatlar va tezlikni cheklash."
+      },
+      "distributed": {
+        "title": "Taqsimlangan tizimlar",
+        "description": "CAP teoremasi, izchillik modellari va nosozlikka chidamlilik."
+      },
+      "practical": {
+        "title": "Amaliy tizim loyihalash",
+        "description": "Real tizimlar arxitekturasi va muhandislik keyslari."
+      }
+    },
+    "topics": {
+      "what-is-system-design": { "title": "Tizim arxitekturasi nima?", "description": "Funksional/nofunksional talablar va muhandislik murosalarining asoslari." },
+      "client-server-architecture": { "title": "Mijoz-Server arxitekturasi", "description": "Mas'uliyat taqsimoti, HTTP sikli va stateless API serverlar." },
+      "latency-and-throughput": { "title": "Kechikish va O'tkazuvchanlik", "description": "p95/p99 persentillar va Little qonuni bilan unumdorlikni tahlil qilish." },
+      "availability-and-reliability": { "title": "Mavjudlik va Ishonchlilik", "description": "SLA to'qqizlari, zaxiralash va nosozlikka chidamlilik." },
+      "scalability": { "title": "Kengayuvchanlik (Scalability)", "description": "Vertikal va gorizontal kengayish strategiyalari." },
+      "http-and-https": { "title": "HTTP va HTTPS", "description": "TLS shifrlash, kesh sarlavhalari va HTTP/2-3." },
+      "dns": { "title": "DNS", "description": "Domen nomlarini IP manzilga aylantirish va TTL keshlash." },
+      "tcp-and-udp": { "title": "TCP va UDP", "description": "Ishonchli oqim va past kechikishli paket uzatish farqlari." },
+      "rest-apis": { "title": "REST API lar", "description": "Resurslar, idempotentlik, sahifalash va versiyalash." },
+      "websockets": { "title": "WebSockets", "description": "Real vaqtli ikki tomonlama doimiy ulanishlar." },
+      "sql-and-nosql": { "title": "SQL va NoSQL", "description": "Relatsion sxemalar va hujjat/key-value saqlash tanlovlari." },
+      "database-indexing": { "title": "Ma'lumotlar bazasi indekslari", "description": "B-Tree indekslari va o'qish/yozish tezligi muvozanati." },
+      "database-replication": { "title": "Baza replikatsiyasi", "description": "Leader–Follower modeli, o'qish replikalari va kechikish." },
+      "database-sharding": { "title": "Baza shardingi", "description": "Katta jadvallarni kalit bo'yicha tugunlarga taqsimlash." },
+      "database-transactions": { "title": "Baza tranzaksiyalari", "description": "ACID xossalari va izolyatsiya darajalari." },
+      "caching": { "title": "Keshlash (Caching)", "description": "Cache-Aside, Write-Through va TTL/eviction siyosatlari." },
+      "load-balancing": { "title": "Yuklama taqsimlash (Load Balancing)", "description": "Round Robin, Least Connections, L4 va L7 marshrutlash." },
+      "cdns": { "title": "CDN tarmoqlari", "description": "Statik va media kontentni foydalanuvchiga yaqin tugunlarda keshlash." },
+      "message-queues": { "title": "Xabarlar navbati (Message Queues)", "description": "Asinxron qayta ishlash va yuklama cho'qqilarini yumshatish." },
+      "rate-limiting": { "title": "Tezlikni cheklash (Rate Limiting)", "description": "Token Bucket, Sliding Window va API himoyasi." },
+      "cap-theorem": { "title": "CAP teoremasi", "description": "Tarmoq bo'linishida izchillik (C) va mavjudlik (A) tanlovi." },
+      "consistency-models": { "title": "Izchillik modellari", "description": "Kuchli, sababiy (causal) va yakuniy izchillik." },
+      "eventual-consistency": { "title": "Yakuniy izchillik", "description": "Replika sinxronizatsiyasi va ziddiyatlarni hal qilish." },
+      "distributed-transactions": { "title": "Taqsimlangan tranzaksiyalar", "description": "2PC va Saga naqshlari." },
+      "fault-tolerance": { "title": "Nosozlikka chidamlilik", "description": "Retry, Circuit Breaker va Graceful Degradation." },
+      "url-shortener": { "title": "URL qisqartiruvchi tizim", "description": "Base62 kodlash, Redis kesh va yuqori o'qish yuklamasi." },
+      "chat-application": { "title": "Chat ilovasi", "description": "WebSocket gateway, Pub/Sub va xabarlar tarixi." },
+      "social-media-feed": { "title": "Ijtimoiy tarmoq lentasi", "description": "Gibrid Fan-out va Timeline keshlash." },
+      "video-streaming-platform": { "title": "Video striming platformasi", "description": "Transkodlash, HLS/DASH segmentatsiya va CDN." },
+      "ecommerce-system": { "title": "Elektron tijorat tizimi", "description": "Katalog, savat, zaxira band qilish va to'lovlar." }
+    }
+  },
+  "interviewLab": {
+    "badge": "Texnik suhbatga tayyorgarlik",
+    "title": "Texnik suhbat markazi",
+    "subtitle": "9 ta asosiy yo'nalish bo'yicha nazariy savollar, interaktiv sinov suhbati (mock interview) va amaliy kodlash to'plamlari.",
+    "tabs": {
+      "hub": "Yo'nalishlar",
+      "questionBank": "Savollar bazasi (30)",
+      "mockInterview": "Sinov suhbati",
+      "codingSets": "Kodlash masalalari"
+    },
+    "progress": {
+      "title": "Tayyorgarlik natijalari",
+      "emptyHint": "Hali savollar ko'rib chiqilmagan yoki sinov suhbati yakunlanmagan.",
+      "activeHint": "Natijalar siz ko'rib chiqqan savollar, sinov suhbatlari va yechilgan masalalardan hisoblanadi.",
+      "questionsReviewed": "Ko'rilgan savollar",
+      "mocksCompleted": "Sinov suhbatlari",
+      "codingSolved": "Yechilgan masalalar",
+      "topicsCompleted": "Yakunlangan yo'nalishlar",
+      "lastVisited": "Oxirgi yo'nalish",
+      "noneVisited": "Hali yo'q",
+      "storageUser": "Hisobingiz bo'yicha lokal saqlanadi",
+      "storageGuest": "Mehmon rejimida lokal saqlanadi"
+    },
+    "difficulty": {
+      "easy": "Oson",
+      "medium": "O'rta",
+      "hard": "Qiyin"
+    },
+    "tracks": {
+      "fundamentals": { "title": "Dasturlash asoslari", "description": "Xotira modeli, rekursiya, closure va til xususiyatlari." },
+      "dsa": { "title": "Ma'lumotlar tuzilmalari va algoritmlar", "description": "Xesh-jadval, saralash, graf va uya (heap) asoslari." },
+      "patterns": { "title": "Masala yechish naqshlari", "description": "Two Pointers, Sliding Window, Binary Search va DP." },
+      "oop": { "title": "Obyektga yo'naltirilgan dasturlash", "description": "SOLID, kompozitsiya va abstraksiya tamoyillari." },
+      "databases": { "title": "Ma'lumotlar bazalari va SQL", "description": "B-Tree indekslar, ACID, SQL/NoSQL va N+1 muammosi." },
+      "os": { "title": "Operatsion tizimlar", "description": "Process/Thread, Deadlock va Virtual xotira." },
+      "networks": { "title": "Kompyuter tarmoqlari", "description": "TCP/UDP, HTTPS/TLS va DNS ishlash mexanizmi." },
+      "systemDesign": { "title": "Tizim arxitekturasi", "description": "Keshlash, Rate Limiting va CAP teoremasi." },
+      "behavioral": { "title": "Behavioral suhbatlar", "description": "STAR usuli, jamoadagi bahslar va insidentlar tahlili." }
+    },
+    "trackActions": {
+      "practiceQuestions": "Savollarni ko'rish",
+      "openResource": "Bog'liq laboratoriya",
+      "markDone": "Yakunlandi",
+      "completed": "Yakunlangan"
+    },
+    "bank": {
+      "searchPlaceholder": "Savol yoki kalit so'z bo'yicha qidirish...",
+      "allTracks": "Barcha yo'nalishlar",
+      "allDifficulties": "Barcha darajalar",
+      "empty": "Qidiruv shartlariga mos savol topilmadi.",
+      "expectedAnswer": "Kutilgan javob",
+      "keyConcepts": "Suhbatda kutiladigan asosiy tushunchalar",
+      "commonMistakes": "Ko'p uchraydigan xatolar",
+      "followUps": "Qo'shimcha savollar",
+      "openResource": "Amaliyot / Vizualizatorga o'tish",
+      "markReviewed": "Ko'rib chiqildi deb belgilash",
+      "reviewed": "Ko'rib chiqilgan"
+    },
+    "mock": {
+      "setupTitle": "Sinov suhbatini sozlash",
+      "setupNote": "Eslatma: Javoblaringiz server/AI tomonidan baholanmaydi — kutilgan javobni ochib o'zingizni baholaysiz.",
+      "categoriesLabel": "Yo'nalishlarni tanlang (bo'sh qolsa hammasi):",
+      "countLabel": "Savollar soni",
+      "timerLabel": "Har bir savol uchun taymer",
+      "timerOff": "Taymersiz",
+      "timer2m": "2 daqiqa",
+      "timer5m": "5 daqiqa",
+      "startBtn": "Sinov suhbatini boshlash",
+      "questionProgress": "{{current}} / {{total}}-savol",
+      "timeLeft": "Qolgan vaqt",
+      "answerLabel": "Sizning javobingiz / qoralamangiz",
+      "answerPlaceholder": "Asosiy fikrlaringizni yozing...",
+      "revealBtn": "Kutilgan javobni ko'rsatish",
+      "selfAssessPrompt": "O'zingizni baholang:",
+      "ratings": {
+        "confident": "Ishonchli javob",
+        "review": "Qayta ko'rish kerak",
+        "missed": "Bilmadim"
+      },
+      "nextBtn": "Keyingi savol",
+      "finishBtn": "Suhbatni yakunlash",
+      "summaryTitle": "Sinov suhbati yakuni",
+      "summarySubtitle": "Barcha savollar ko'rib chiqilgan deb belgilandi.",
+      "restartBtn": "Yangi suhbat boshlash"
+    },
+    "coding": {
+      "title": "Suhbat uchun kodlash to'plamlari",
+      "subtitle": "Har bir masala mavjud /practice muhitida Pyodide orqali ishlaydi.",
+      "visualizerLink": "Graf vizualizatorini ochish (BFS / DFS / Dijkstra)",
+      "noPracticeYet": "Daraxt va graflar bo'yicha alohida kodlash masalalari hozircha /practice da mavjud emas — vizualizator orqali mashq qiling.",
+      "solved": "Yechilgan",
+      "solve": "Yechish",
+      "sets": {
+        "arraysStrings": "Massivlar va satrlar",
+        "hashMaps": "Xesh-jadvallar (Hash Maps)",
+        "twoPointersSliding": "Ikki ko'rsatkich va Sirpanuvchi oyna",
+        "binarySearch": "Ikkilik qidiruv",
+        "stacksQueues": "Stek va navbatlar",
+        "treesGraphs": "Daraxtlar va graflar",
+        "dp": "Dinamik dasturlash"
+      }
+    }
+  },
+  "dashboardLab": {
+    "greeting": "Xush kelibsiz, {{name}}",
+    "subtitle": "Barcha AlgoUZ o'quv bo'limlaridagi haqiqiy natijalaringiz va keyingi qadamlar.",
+    "continueLearning": "O'qishni davom ettirish",
+    "signOut": "Chiqish",
+    "rlsNotice": "Supabase SSR autentifikatsiyasi va PostgreSQL RLS bilan himoyalangan. Amaliyot natijalari lokal Pyodide tekshiruvi asosida sinxronlanadi (is_server_verified = false).",
+    "stats": {
+      "codingSolved": "Yechilgan masalalar",
+      "attemptsCount": "{{count}} ta urinish",
+      "systemDesign": "System Design",
+      "lessonsAndCases": "{{lessons}}/5 dars · {{cases}}/3 keys",
+      "interview": "Suhbat tayyorgarligi",
+      "mocksCount": "{{count}} ta sinov suhbati",
+      "savedAi": "Saqlangan AI tahlillar"
+    },
+    "modulesTitle": "Bo'limlar bo'yicha holat",
+    "modules": {
+      "dsa": {
+        "title": "DSA o'quv markazi",
+        "metric": "{{done}} / {{total}} mavzu yakunlangan",
+        "statusActive": "Jarayonda",
+        "statusNew": "Boshlanmagan",
+        "cta": "DSA ga o'tish"
+      },
+      "practice": {
+        "title": "Kodlash amaliyoti",
+        "metric": "{{solved}} / {{total}} masala yechilgan",
+        "statusActive": "Jarayonda",
+        "statusNew": "Boshlanmagan",
+        "cta": "Masalalar katalogi"
+      },
+      "codeViz": {
+        "title": "Kod bajarish vizualizatori",
+        "metric": "Python qadam-baqadam tahlil",
+        "statusTool": "Interaktiv vosita",
+        "cta": "Vizualizatorni ochish"
+      },
+      "systemDesign": {
+        "title": "Tizim arxitekturasi",
+        "metric": "{{done}} / {{total}} dars va keyslar",
+        "statusActive": "Jarayonda",
+        "statusNew": "Boshlanmagan",
+        "cta": "System Design ga o'tish"
+      },
+      "interview": {
+        "title": "Texnik suhbat markazi",
+        "metric": "{{reviewed}} / {{total}} savol ko'rilgan",
+        "statusActive": "Jarayonda",
+        "statusNew": "Boshlanmagan",
+        "cta": "Tayyorgarlikni ochish"
+      }
+    },
+    "recommendations": {
+      "title": "Tavsiya etilgan keyingi qadamlar",
+      "nextPractice": "Keyingi yechilmagan masala",
+      "nextSystemDesign": "Keyingi System Design darsi",
+      "nextInterview": "Keyingi suhbat savoli",
+      "allComplete": "Barcha joriy bo'limlar yakunlangan!"
+    },
+    "activity": {
+      "title": "So'nggi faoliyat",
+      "empty": "Hali qayd etilgan faoliyat yo'q. Birinchi masala yoki darsdan boshlang.",
+      "submissionLabel": "Amaliyot topshirish",
+      "aiLabel": "Saqlangan AI tahlil",
+      "sdLabel": "System Design faoliyati",
+      "interviewLabel": "Suhbat tayyorgarligi"
+    }
   }
 }

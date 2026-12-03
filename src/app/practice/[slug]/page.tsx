@@ -5,6 +5,7 @@ import {
   PRACTICE_PROBLEMS,
   getProblemBySlug,
 } from "@/lib/practice/problems";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return PRACTICE_PROBLEMS.map((problem) => ({
@@ -20,12 +21,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const problem = getProblemBySlug(slug);
   if (!problem) {
-    return { title: "Problem Not Found | AlgoUZ" };
+    return buildPageMetadata({
+      title: "Problem Not Found",
+      description: "The requested practice problem was not found.",
+      path: `/practice/${slug}`,
+      noIndex: true,
+    });
   }
-  return {
-    title: `${problem.title.en} | AlgoUZ Practice`,
+  return buildPageMetadata({
+    title: `${problem.title.en} — Python Practice`,
     description: problem.statement.en.slice(0, 150),
-  };
+    path: `/practice/${problem.slug}`,
+  });
 }
 
 export default async function PracticeProblemPage({

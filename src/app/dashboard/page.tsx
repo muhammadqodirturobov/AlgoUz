@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DashboardClient from "@/components/dashboard/DashboardClient";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dashboard | AlgoUZ",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Dashboard",
   description:
     "Personal AlgoUZ student dashboard with synced practice history and saved problem analyses.",
-};
+  path: "/dashboard",
+  noIndex: true,
+});
 
 export default async function DashboardPage() {
   const supabase = await createClient();

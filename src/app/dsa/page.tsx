@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import DsaWorkspace from "@/components/DsaWorkspace";
+import DsaLearningHub from "@/components/dsa/DsaLearningHub";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "DSA Visualizer",
+export const metadata: Metadata = buildPageMetadata({
+  title: "DSA Learning Hub & Visualizers",
   description:
-    "Interactive Sorting, Dijkstra Pathfinding, 2D Gradient Descent, and AI Problem Solver laboratories.",
-};
+    "Structured Data Structures & Algorithms roadmap with interactive Sorting, Dijkstra Pathfinding, 2D Gradient Descent, and AI Problem Solver laboratories.",
+  path: "/dsa",
+});
 
 export default function DsaPage() {
-  return <DsaWorkspace />;
+  return <DsaLearningHub />;
 }

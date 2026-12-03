@@ -370,5 +370,609 @@
       "claim": "Import to my account",
       "dismiss": "Discard legacy data"
     }
+  },
+  "home": {
+    "badge": "AlgoUZ · Uzbek-First CS Laboratory",
+    "heroTitle": "Master computer science and coding through interactive learning",
+    "heroSubtitle": "Watch algorithms step through data, inspect Python call stacks and memory in real time, and practice DSA problems directly in your browser.",
+    "primaryCta": "Start learning",
+    "secondaryCta": "Explore practice",
+    "preview": {
+      "label": "Interface Preview · Python Execution & Stack",
+      "fileName": "two_sum.py",
+      "stepLabel": "Step 4 / 9",
+      "runtimeTag": "Pyodide Worker",
+      "callStackTitle": "Call Stack",
+      "memoryTitle": "Memory & Locals",
+      "activeLineNote": "Checking 7: 9 - 7 = 2 found in hash map"
+    },
+    "modules": {
+      "eyebrow": "Learning Modules",
+      "title": "A focused developer learning environment",
+      "subtitle": "Structured paths spanning algorithm visualization, Python execution tracing, coding practice, and architecture.",
+      "openModule": "Open module",
+      "viewOverview": "View overview",
+      "status": {
+        "active": "Active",
+        "planned": "Planned",
+        "auth": "Account Sync"
+      },
+      "items": {
+        "dsa": {
+          "title": "Data Structures & Algorithms",
+          "description": "Explore sorting, pathfinding (BFS, Dijkstra, A*), and gradient descent through interactive step-by-step visualizers."
+        },
+        "codeViz": {
+          "title": "Code Execution Visualizer",
+          "description": "Step forward and backward through Python execution while inspecting the call stack, locals, and heap snapshots."
+        },
+        "practice": {
+          "title": "Coding Practice",
+          "description": "Solve Python DSA problems across arrays, strings, binary search, stacks, and DP right in the browser."
+        },
+        "systemDesign": {
+          "title": "System Design",
+          "description": "Upcoming learning module covering caching, load balancing, and scalable backend architecture."
+        },
+        "interview": {
+          "title": "Technical Interview Preparation",
+          "description": "Structured preparation for algorithmic reasoning, complexity analysis, and engineering interviews."
+        },
+        "dashboard": {
+          "title": "Personal Dashboard & Progress",
+          "description": "Review your synced practice attempts and saved AI problem analyses in one protected workspace."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Learning Flow",
+      "title": "How it works",
+      "subtitle": "A four-stage workflow built to turn abstract concepts into working intuition.",
+      "steps": {
+        "learn": {
+          "title": "Learn a concept",
+          "description": "Study the core idea along with time and space complexity trade-offs."
+        },
+        "visualize": {
+          "title": "Visualize how it works",
+          "description": "Inspect array mutations, graph traversals, or Python stack frames line by line."
+        },
+        "solve": {
+          "title": "Solve problems",
+          "description": "Write Python solutions and test them against sample and additional local test cases."
+        },
+        "track": {
+          "title": "Track progress",
+          "description": "Keep your solved problems and saved analyses locally or synced to your account."
+        }
+      }
+    },
+    "highlights": {
+      "eyebrow": "Core Capabilities",
+      "title": "Built around real interactive tools",
+      "subtitle": "No inflated metrics—just focused browser-based CS tools you can run immediately.",
+      "items": {
+        "pythonViz": {
+          "title": "Python execution visualization",
+          "description": "Isolated Web Worker tracing with Pyodide and sys.settrace, supporting forward and backward stepping."
+        },
+        "algoExplore": {
+          "title": "Step-by-step algorithm exploration",
+          "description": "Interactive sorting, pathfinding, and ML optimization laboratories with speed controls."
+        },
+        "localPractice": {
+          "title": "Practice with sample & local tests",
+          "description": "16 DSA problems evaluated locally in a Pyodide Web Worker with a 5-second execution timeout."
+        },
+        "multilingual": {
+          "title": "Multilingual interface",
+          "description": "Full Uzbek, Russian, and English localization with an Uzbek-first learning experience."
+        }
+      }
+    },
+    "finalCta": {
+      "title": "Start with your first algorithm or Python problem",
+      "subtitle": "Every interactive visualizer and coding practice workspace is open to explore right away.",
+      "primary": "Open Code Visualizer",
+      "secondary": "Browse Practice"
+    },
+    "footer": {
+      "description": "Interactive computer science, algorithms, and Python learning platform in Uzbek, Russian, and English.",
+      "modulesTitle": "Modules",
+      "languagesTitle": "Languages",
+      "copyright": "© 2026 AlgoUZ. All rights reserved."
+    }
+  },
+  "dsaHub": {
+    "badge": "Structured DSA Roadmap",
+    "title": "Data Structures & Algorithms Learning Hub",
+    "subtitle": "A sequential curriculum from complexity foundations to graphs and dynamic programming. Explore visualizers and reinforce concepts with Python practice problems.",
+    "jumpToLab": "Jump to Visualizer Studio",
+    "progress": {
+      "title": "Learning Progress",
+      "emptyHint": "No practice problems solved yet. Start with Stage 1—your real progress will appear here.",
+      "activeHint": "Progress is calculated directly from your solved practice problems.",
+      "topicsCompleted": "Topics Completed",
+      "problemsSolved": "Problems Solved",
+      "totalTopics": "Total Roadmap Topics",
+      "storageSynced": "Synced to your account",
+      "storageLocal": "Stored locally in browser"
+    },
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "status": {
+      "completed": "Completed",
+      "in_progress": "In Progress",
+      "not_started": "Not Started",
+      "planned": "Planned"
+    },
+    "actions": {
+      "openVisualizer": "Visualizer",
+      "practiceCount": "Practice ({{count}})",
+      "plannedNote": "Lesson and exercises planned",
+      "minutes": "~{{min}} min"
+    },
+    "labSection": {
+      "eyebrow": "Interactive Studio",
+      "title": "Algorithm Visualizers & AI Problem Solver",
+      "subtitle": "Experiment directly with sorting, pathfinding, gradient descent, and step-by-step AI problem explanations."
+    },
+    "stages": {
+      "foundations": {
+        "title": "Foundations",
+        "description": "Asymptotic analysis and essential linear problem-solving patterns."
+      },
+      "linear": {
+        "title": "Linear Data Structures",
+        "description": "Linked lists, stacks, queues, and binary search."
+      },
+      "trees": {
+        "title": "Trees and Heaps",
+        "description": "Hierarchical data structures, traversals, and priority queues."
+      },
+      "graphs": {
+        "title": "Graphs",
+        "description": "Graph representation, BFS/DFS traversals, and shortest-path algorithms."
+      },
+      "techniques": {
+        "title": "Algorithmic Techniques",
+        "description": "Sorting, recursion, backtracking, greedy strategies, and dynamic programming."
+      }
+    },
+    "topics": {
+      "big-o-notation": {
+        "title": "Big O Notation",
+        "description": "Asymptotic time and space complexity fundamentals."
+      },
+      "arrays": {
+        "title": "Arrays",
+        "description": "Indexing, contiguous memory, and core list operations."
+      },
+      "strings": {
+        "title": "Strings",
+        "description": "Character manipulation, parsing, and substring techniques."
+      },
+      "hash-tables": {
+        "title": "Hash Tables",
+        "description": "Average O(1) lookups, frequency counting, and prefix-sum maps."
+      },
+      "two-pointers": {
+        "title": "Two Pointers",
+        "description": "Coordinated two-index traversal across arrays and strings."
+      },
+      "sliding-window": {
+        "title": "Sliding Window",
+        "description": "Linear-time scanning over contiguous subarrays and substrings."
+      },
+      "linked-lists": {
+        "title": "Linked Lists",
+        "description": "Nodes, pointer manipulation, and dynamic chains."
+      },
+      "stacks": {
+        "title": "Stacks",
+        "description": "LIFO ordering, bracket validation, and expression parsing."
+      },
+      "queues": {
+        "title": "Queues",
+        "description": "FIFO ordering and breadth-first traversal foundations."
+      },
+      "binary-search": {
+        "title": "Binary Search",
+        "description": "O(log N) search in sorted spaces and lower-bound insertion."
+      },
+      "binary-trees": {
+        "title": "Binary Trees",
+        "description": "Hierarchical nodes, depth, and recursive tree properties."
+      },
+      "binary-search-trees": {
+        "title": "Binary Search Trees",
+        "description": "Ordered node invariants for fast lookup, insertion, and deletion."
+      },
+      "tree-traversals": {
+        "title": "Tree Traversals",
+        "description": "Preorder, inorder, postorder, and level-order traversal."
+      },
+      "heaps-priority-queues": {
+        "title": "Heaps and Priority Queues",
+        "description": "O(log N) extraction of minimum or maximum priority elements."
+      },
+      "graph-representation": {
+        "title": "Graph Representation",
+        "description": "Modeling graphs using adjacency lists and adjacency matrices."
+      },
+      "bfs": {
+        "title": "BFS",
+        "description": "Level-by-level traversal and shortest paths in unweighted graphs."
+      },
+      "dfs": {
+        "title": "DFS",
+        "description": "Depth-first exploration for connectivity and cycle detection."
+      },
+      "topological-sorting": {
+        "title": "Topological Sorting",
+        "description": "Dependency ordering in directed acyclic graphs (DAGs)."
+      },
+      "shortest-paths": {
+        "title": "Shortest Paths",
+        "description": "Optimal weighted pathfinding using Dijkstra and A*."
+      },
+      "sorting-algorithms": {
+        "title": "Sorting Algorithms",
+        "description": "Comparing Bubble, Insertion, Merge, and Quick Sort."
+      },
+      "recursion": {
+        "title": "Recursion",
+        "description": "Base cases, self-calls, and call-stack frame unwinding."
+      },
+      "backtracking": {
+        "title": "Backtracking",
+        "description": "Exploring decision trees and pruning invalid branches."
+      },
+      "greedy-algorithms": {
+        "title": "Greedy Algorithms",
+        "description": "Building global solutions through locally optimal choices."
+      },
+      "dynamic-programming": {
+        "title": "Dynamic Programming",
+        "description": "Overlapping subproblems solved via memoization and tabulation."
+      }
+    }
+  },
+  "systemDesignLab": {
+    "badge": "Interactive System Design",
+    "title": "System Design Learning Platform",
+    "subtitle": "Learn how to design scalable software systems through structured lessons, an interactive architecture builder, and guided case studies.",
+    "tabs": {
+      "roadmap": "Roadmap",
+      "lessons": "Lessons (5)",
+      "builder": "Architecture Builder",
+      "caseStudies": "Case Studies (3)"
+    },
+    "progress": {
+      "title": "Learning Progress",
+      "emptyHint": "No lessons or case studies completed yet. Start with Stage 1.",
+      "activeHint": "Progress is calculated from your completed lessons and case studies.",
+      "lessonsCompleted": "Lessons Completed",
+      "caseStudiesCompleted": "Case Studies Completed",
+      "overallProgress": "Overall Completed",
+      "lastVisited": "Last Visited",
+      "noneVisited": "None yet",
+      "nextRecommended": "Recommended Next Step",
+      "allDone": "All available lessons and case studies completed!",
+      "storageScopeUser": "Stored locally per signed-in account",
+      "storageScopeGuest": "Stored locally in guest session"
+    },
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "status": {
+      "lesson": "Lesson",
+      "case_study": "Case Study",
+      "planned": "Planned",
+      "completed": "Completed"
+    },
+    "actions": {
+      "openLesson": "Open Lesson",
+      "openCaseStudy": "Open Case Study",
+      "plannedNote": "Lesson planned",
+      "minutes": "~{{min}} min",
+      "markCompleted": "Mark as Completed",
+      "completedBtn": "Completed",
+      "backToRoadmap": "Back to Roadmap"
+    },
+    "lesson": {
+      "objectives": "Learning Objectives",
+      "technicalExample": "Technical Example",
+      "diagram": "Architecture Diagram",
+      "advantages": "Advantages",
+      "disadvantages": "Disadvantages & Trade-offs",
+      "realWorld": "Real-World Applications",
+      "quizTitle": "Knowledge Check",
+      "correct": "Correct!",
+      "incorrect": "Not quite:"
+    },
+    "caseStudy": {
+      "functional": "Functional Requirements",
+      "nonFunctional": "Non-Functional Requirements",
+      "scaleAssumptions": "Traffic & Scale Assumptions",
+      "architecture": "High-Level Architecture",
+      "database": "Database Choices",
+      "bottlenecks": "Bottlenecks & Trade-offs",
+      "improvements": "Possible Improvements",
+      "decisionsTitle": "Guided Design Decisions"
+    },
+    "builder": {
+      "title": "Interactive Architecture Builder",
+      "subtitle": "Add components, connect them, load examples, and trace how a request flows through your design (educational playground).",
+      "examplesLabel": "Example Architectures:",
+      "examples": {
+        "basic": "Basic Client–Server",
+        "cached": "App + DB + Cache",
+        "scaled": "Scaled + Load Balancer"
+      },
+      "addPalette": "Add Component",
+      "components": {
+        "client": "Client",
+        "lb": "Load Balancer",
+        "server": "API Server",
+        "cache": "Cache (Redis)",
+        "db": "Database",
+        "queue": "Message Queue"
+      },
+      "descriptions": {
+        "client": "Browser or mobile app initiating HTTP or WebSocket requests.",
+        "lb": "Distributes incoming traffic across healthy API server instances.",
+        "server": "Stateless application layer handling business logic and auth.",
+        "cache": "In-memory store reducing read latency for hot keys.",
+        "db": "Durable persistent storage for primary application records.",
+        "queue": "Asynchronous buffer decoupling heavy work from request paths."
+      },
+      "connectMode": "Connect Mode",
+      "connectHint": "Click a source component, then click a target component.",
+      "selectSource": "Select source...",
+      "selectTarget": "Select target...",
+      "traceRequest": "Trace Request Flow",
+      "clearCanvas": "Clear",
+      "removeSelected": "Remove Selected",
+      "connectionsList": "Connections",
+      "noConnections": "No connections yet. Use Connect Mode or selectors to link components.",
+      "traceOutput": "Request Trace",
+      "traceEmpty": "Connect components starting from a Client, then click 'Trace Request Flow'.",
+      "mobileHint": "On mobile, add components, connect them via the selectors below, and trace the request path."
+    },
+    "stages": {
+      "fundamentals": {
+        "title": "Fundamentals",
+        "description": "Core system design concepts, latency, throughput, and scalability."
+      },
+      "networking": {
+        "title": "Networking",
+        "description": "HTTP/HTTPS, DNS, TCP/UDP, REST APIs, and WebSockets."
+      },
+      "storage": {
+        "title": "Data Storage",
+        "description": "SQL vs NoSQL, indexing, replication, sharding, and transactions."
+      },
+      "scalabilityPerf": {
+        "title": "Scalability and Performance",
+        "description": "Caching, load balancing, CDNs, message queues, and rate limiting."
+      },
+      "distributed": {
+        "title": "Distributed Systems",
+        "description": "CAP theorem, consistency models, distributed transactions, and fault tolerance."
+      },
+      "practical": {
+        "title": "Practical System Design",
+        "description": "End-to-end architecture case studies."
+      }
+    },
+    "topics": {
+      "what-is-system-design": { "title": "What Is System Design?", "description": "Functional vs non-functional requirements and architectural trade-offs." },
+      "client-server-architecture": { "title": "Client-Server Architecture", "description": "Separation of concerns, HTTP lifecycle, and stateless servers." },
+      "latency-and-throughput": { "title": "Latency and Throughput", "description": "p95/p99 tail latency and Little's Law concurrency estimation." },
+      "availability-and-reliability": { "title": "Availability and Reliability", "description": "SLA nines, redundancy, and failure modes." },
+      "scalability": { "title": "Scalability", "description": "Vertical vs horizontal scaling strategies." },
+      "http-and-https": { "title": "HTTP and HTTPS", "description": "TLS encryption, caching headers, and HTTP/2-3." },
+      "dns": { "title": "DNS", "description": "Domain resolution hierarchy and TTL caching." },
+      "tcp-and-udp": { "title": "TCP and UDP", "description": "Reliable ordered streams vs low-latency datagrams." },
+      "rest-apis": { "title": "REST APIs", "description": "Resource modeling, idempotency, pagination, and versioning." },
+      "websockets": { "title": "WebSockets", "description": "Persistent bidirectional connections for real-time apps." },
+      "sql-and-nosql": { "title": "SQL and NoSQL", "description": "Relational schemas vs document and key-value stores." },
+      "database-indexing": { "title": "Database Indexing", "description": "B-Tree indexes and read/write performance trade-offs." },
+      "database-replication": { "title": "Database Replication", "description": "Leader-follower replication, read replicas, and lag." },
+      "database-sharding": { "title": "Database Sharding", "description": "Horizontal partitioning across database nodes." },
+      "database-transactions": { "title": "Database Transactions", "description": "ACID guarantees and isolation levels." },
+      "caching": { "title": "Caching", "description": "Cache-aside, write-through, and eviction policies." },
+      "load-balancing": { "title": "Load Balancing", "description": "Round Robin, Least Connections, L4 vs L7 routing." },
+      "cdns": { "title": "CDNs", "description": "Edge caching for static assets and media delivery." },
+      "message-queues": { "title": "Message Queues", "description": "Asynchronous processing and load leveling." },
+      "rate-limiting": { "title": "Rate Limiting", "description": "Token bucket, sliding window, and abuse protection." },
+      "cap-theorem": { "title": "CAP Theorem", "description": "Consistency vs availability trade-offs under network partitions." },
+      "consistency-models": { "title": "Consistency Models", "description": "Strong, causal, and eventual consistency." },
+      "eventual-consistency": { "title": "Eventual Consistency", "description": "Replica convergence and conflict resolution." },
+      "distributed-transactions": { "title": "Distributed Transactions", "description": "Two-phase commit (2PC) and the Saga pattern." },
+      "fault-tolerance": { "title": "Fault Tolerance", "description": "Retries, circuit breakers, and graceful degradation." },
+      "url-shortener": { "title": "URL Shortener", "description": "Base62 encoding, Redis hot-key caching, and read-heavy scale." },
+      "chat-application": { "title": "Chat Application", "description": "WebSocket gateways, Pub/Sub fan-out, and message ordering." },
+      "social-media-feed": { "title": "Social Media Feed", "description": "Hybrid fan-out and timeline caching." },
+      "video-streaming-platform": { "title": "Video Streaming Platform", "description": "Transcoding pipelines, HLS/DASH, and CDN delivery." },
+      "ecommerce-system": { "title": "E-commerce System", "description": "Catalogs, carts, inventory locking, and checkout." }
+    }
+  },
+  "interviewLab": {
+    "badge": "Technical Interview Preparation",
+    "title": "Technical Interview Preparation Hub",
+    "subtitle": "Prepare across 9 core engineering tracks with a curated question bank, self-assessed mock interviews, and Python coding problem sets.",
+    "tabs": {
+      "hub": "Tracks",
+      "questionBank": "Question Bank (30)",
+      "mockInterview": "Mock Interview",
+      "codingSets": "Coding Sets"
+    },
+    "progress": {
+      "title": "Preparation Progress",
+      "emptyHint": "No questions reviewed or mock interviews completed yet.",
+      "activeHint": "Progress is calculated from your reviewed questions, mock interviews, and solved coding problems.",
+      "questionsReviewed": "Questions Reviewed",
+      "mocksCompleted": "Mock Interviews",
+      "codingSolved": "Coding Solved",
+      "topicsCompleted": "Tracks Completed",
+      "lastVisited": "Last Visited Track",
+      "noneVisited": "None yet",
+      "storageUser": "Stored locally per signed-in account",
+      "storageGuest": "Stored locally in guest session"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "tracks": {
+      "fundamentals": { "title": "Programming Fundamentals", "description": "Memory model, recursion, closures, and language semantics." },
+      "dsa": { "title": "Data Structures and Algorithms", "description": "Hash tables, sorting, graphs, and binary heaps." },
+      "patterns": { "title": "Problem-Solving Patterns", "description": "Two Pointers, Sliding Window, Binary Search, and DP." },
+      "oop": { "title": "Object-Oriented Programming", "description": "SOLID principles, composition, and abstractions." },
+      "databases": { "title": "Databases and SQL", "description": "B-Tree indexes, ACID isolation, SQL vs NoSQL, and N+1." },
+      "os": { "title": "Operating Systems", "description": "Processes vs threads, deadlocks, and virtual memory." },
+      "networks": { "title": "Computer Networks", "description": "TCP vs UDP, HTTPS/TLS, and DNS resolution." },
+      "systemDesign": { "title": "System Design", "description": "Caching strategies, rate limiting, and the CAP theorem." },
+      "behavioral": { "title": "Behavioral Interviews", "description": "STAR framework, technical disagreements, and incident debugging." }
+    },
+    "trackActions": {
+      "practiceQuestions": "Review Questions",
+      "openResource": "Related Lab",
+      "markDone": "Mark Track Done",
+      "completed": "Completed"
+    },
+    "bank": {
+      "searchPlaceholder": "Search questions or concepts...",
+      "allTracks": "All Tracks",
+      "allDifficulties": "All Difficulties",
+      "empty": "No questions match your search or filter.",
+      "expectedAnswer": "Expected Answer",
+      "keyConcepts": "Key Concepts Expected",
+      "commonMistakes": "Common Mistakes",
+      "followUps": "Follow-Up Questions",
+      "openResource": "Open Related Practice / Visualizer",
+      "markReviewed": "Mark as Reviewed",
+      "reviewed": "Reviewed"
+    },
+    "mock": {
+      "setupTitle": "Configure Mock Interview",
+      "setupNote": "Note: Answers are not graded by AI or a backend—reveal the expected answer and self-assess your response.",
+      "categoriesLabel": "Select tracks (leave empty for all):",
+      "countLabel": "Question Count",
+      "timerLabel": "Timer per Question",
+      "timerOff": "No timer",
+      "timer2m": "2 minutes",
+      "timer5m": "5 minutes",
+      "startBtn": "Start Mock Interview",
+      "questionProgress": "Question {{current}} of {{total}}",
+      "timeLeft": "Time left",
+      "answerLabel": "Your Answer / Notes",
+      "answerPlaceholder": "Outline your key points and trade-offs...",
+      "revealBtn": "Reveal Expected Answer",
+      "selfAssessPrompt": "Self-assess your answer:",
+      "ratings": {
+        "confident": "Confident",
+        "review": "Needs Review",
+        "missed": "Missed"
+      },
+      "nextBtn": "Next Question",
+      "finishBtn": "Finish Interview",
+      "summaryTitle": "Mock Interview Summary",
+      "summarySubtitle": "All completed questions have been marked as reviewed.",
+      "restartBtn": "Start Another Session"
+    },
+    "coding": {
+      "title": "Curated Coding Interview Sets",
+      "subtitle": "Each problem links directly to /practice with browser-local Pyodide test execution.",
+      "visualizerLink": "Open Graph Visualizer (BFS / DFS / Dijkstra)",
+      "noPracticeYet": "Dedicated tree/graph coding problems are not yet in /practice—explore graph algorithms in the visualizer.",
+      "solved": "Solved",
+      "solve": "Solve",
+      "sets": {
+        "arraysStrings": "Arrays & Strings",
+        "hashMaps": "Hash Maps",
+        "twoPointersSliding": "Two Pointers & Sliding Window",
+        "binarySearch": "Binary Search",
+        "stacksQueues": "Stacks & Queues",
+        "treesGraphs": "Trees & Graphs",
+        "dp": "Dynamic Programming"
+      }
+    }
+  },
+  "dashboardLab": {
+    "greeting": "Welcome back, {{name}}",
+    "subtitle": "Your real progress across all AlgoUZ learning modules and recommended next steps.",
+    "continueLearning": "Continue Learning",
+    "signOut": "Sign Out",
+    "rlsNotice": "Protected by Supabase SSR Auth and PostgreSQL RLS. Practice outcomes are synced from local browser Pyodide runs (is_server_verified = false).",
+    "stats": {
+      "codingSolved": "Coding Solved",
+      "attemptsCount": "{{count}} attempts",
+      "systemDesign": "System Design",
+      "lessonsAndCases": "{{lessons}}/5 lessons · {{cases}}/3 cases",
+      "interview": "Interview Prep",
+      "mocksCount": "{{count}} mock interviews",
+      "savedAi": "Saved AI Analyses"
+    },
+    "modulesTitle": "Module Progress",
+    "modules": {
+      "dsa": {
+        "title": "DSA Learning Hub",
+        "metric": "{{done}} / {{total}} topics completed",
+        "statusActive": "In Progress",
+        "statusNew": "Not Started",
+        "cta": "Open DSA"
+      },
+      "practice": {
+        "title": "Coding Practice",
+        "metric": "{{solved}} / {{total}} problems solved",
+        "statusActive": "In Progress",
+        "statusNew": "Not Started",
+        "cta": "Open Practice"
+      },
+      "codeViz": {
+        "title": "Code Execution Visualizer",
+        "metric": "Step-by-step Python execution",
+        "statusTool": "Interactive Tool",
+        "cta": "Open Visualizer"
+      },
+      "systemDesign": {
+        "title": "System Design",
+        "metric": "{{done}} / {{total}} lessons & case studies",
+        "statusActive": "In Progress",
+        "statusNew": "Not Started",
+        "cta": "Open System Design"
+      },
+      "interview": {
+        "title": "Interview Preparation",
+        "metric": "{{reviewed}} / {{total}} questions reviewed",
+        "statusActive": "In Progress",
+        "statusNew": "Not Started",
+        "cta": "Open Interview"
+      }
+    },
+    "recommendations": {
+      "title": "Recommended Next Steps",
+      "nextPractice": "Next unsolved problem",
+      "nextSystemDesign": "Next unfinished System Design lesson",
+      "nextInterview": "Next unreviewed interview question",
+      "allComplete": "All available items completed!"
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "empty": "No recorded activity yet. Start with a practice problem or lesson.",
+      "submissionLabel": "Practice submission",
+      "aiLabel": "Saved AI analysis",
+      "sdLabel": "System Design activity",
+      "interviewLabel": "Interview prep activity"
+    }
   }
 }

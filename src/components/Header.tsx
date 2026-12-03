@@ -289,10 +289,10 @@ export default function Header({
             </div>
           </Link>
 
-          {/* Desktop Primary Navigation (7 routes) */}
+          {/* Desktop Primary Navigation (7 routes, inline at xl+) */}
           <nav
             aria-label={tc("nav.ariaLabel")}
-            className="hidden lg:flex items-center gap-1 overflow-x-auto"
+            className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0"
           >
             {NAV_ROUTES.map(({ href, labelKey }) => {
               const isActive =
@@ -301,7 +301,7 @@ export default function Header({
                 <Link
                   key={href}
                   href={href}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium whitespace-nowrap transition-colors duration-150 ${
+                  className={`px-2 2xl:px-3 py-1.5 rounded-lg text-xs font-mono font-medium whitespace-nowrap transition-colors duration-150 ${
                     isActive
                       ? "bg-indigo-600/20 text-indigo-300 border border-indigo-500/40"
                       : "text-slate-400 hover:text-white hover:bg-zinc-900 border border-transparent"
@@ -314,25 +314,25 @@ export default function Header({
           </nav>
 
           {/* Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Category Dropdown (hidden on narrow mobile to prevent header overflow) */}
-          <div className="relative hidden md:block" ref={dropdownRef}>
+          <div className="relative hidden md:block shrink-0" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen((o) => !o)}
               aria-haspopup="listbox"
               aria-expanded={dropdownOpen}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs sm:text-sm text-slate-300 hover:border-indigo-500 hover:text-white transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs sm:text-sm text-slate-300 hover:border-indigo-500 hover:text-white transition-all duration-150 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
             >
-              <span className="hidden sm:inline text-slate-500 text-xs font-medium mr-0.5">
+              <span className="hidden 2xl:inline text-slate-500 text-xs font-medium mr-0.5">
                 {t.categories}:
               </span>
-              <span className="max-w-[130px] truncate">
+              <span className="max-w-[115px] 2xl:max-w-[140px] truncate">
                 {selectedCategory
                   ? t.cats[selectedCategory]
                   : t.selectCategory}
               </span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+                className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
                   dropdownOpen ? "rotate-180" : ""
                 }`}
               />
@@ -363,18 +363,18 @@ export default function Header({
           </div>
 
           {/* Language Selector (UZ / RU / EN) */}
-          <div className="relative" ref={langDropdownRef}>
+          <div className="relative shrink-0" ref={langDropdownRef}>
             <button
               onClick={() => setLangDropdownOpen((o) => !o)}
               aria-haspopup="listbox"
               aria-expanded={langDropdownOpen}
               title={t.switchLanguageTitle}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs sm:text-sm text-slate-300 hover:border-indigo-500 hover:text-white transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs sm:text-sm text-slate-300 hover:border-indigo-500 hover:text-white transition-all duration-150 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
             >
-              <Globe className="w-3.5 h-3.5 text-slate-400" />
+              <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span className="font-medium">{t.languages[lang]}</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+                className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
                   langDropdownOpen ? "rotate-180" : ""
                 }`}
               />
@@ -414,9 +414,9 @@ export default function Header({
           {user ? (
             <button
               onClick={() => setAuthModalOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs sm:text-sm font-mono text-emerald-300 transition-all shadow-sm"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs sm:text-sm font-mono text-emerald-300 transition-all shadow-sm whitespace-nowrap shrink-0"
             >
-              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
               <span className="max-w-[120px] truncate">
                 {user.email?.split("@")[0] || t.auth.student}
               </span>
@@ -427,13 +427,13 @@ export default function Header({
                 setAuthMsg(null);
                 setAuthModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/50 text-xs sm:text-sm font-medium text-indigo-200 hover:text-white transition-all duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/50 text-xs sm:text-sm font-medium text-indigo-200 hover:text-white transition-all duration-150 shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
             >
-              <UserIcon className="w-3.5 h-3.5 text-indigo-400" />
-              <span className="font-mono text-xs">{t.auth.signIn}</span>
+              <UserIcon className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+              <span className="font-mono text-xs whitespace-nowrap">{t.auth.signIn}</span>
             </button>
           )}
-          {/* Mobile Navigation Toggle */}
+          {/* Mobile & Tablet Navigation Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((o) => !o)}
@@ -441,7 +441,7 @@ export default function Header({
             aria-label={
               mobileMenuOpen ? tc("nav.closeMenu") : tc("nav.openMenu")
             }
-            className="lg:hidden p-2 rounded-lg border border-zinc-700 bg-zinc-900 text-slate-300 hover:border-indigo-500 hover:text-white transition-colors"
+            className="xl:hidden p-2 rounded-lg border border-zinc-700 bg-zinc-900 text-slate-300 hover:border-indigo-500 hover:text-white transition-colors shrink-0"
           >
             {mobileMenuOpen ? (
               <X className="w-4 h-4" />
@@ -452,11 +452,11 @@ export default function Header({
         </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Responsive Navigation Drawer (mobile & intermediate widths) */}
         {mobileMenuOpen && (
           <nav
             aria-label={tc("nav.ariaLabel")}
-            className="lg:hidden border-t border-zinc-800 bg-slate-950 px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5"
+            className="xl:hidden border-t border-zinc-800 bg-slate-950 px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5"
           >
             {NAV_ROUTES.map(({ href, labelKey }) => {
               const isActive =

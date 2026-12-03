@@ -9,6 +9,8 @@ import {
   discardLegacySavedProblems,
   getPracticeProgressKey,
   getSavedProblemsKey,
+  getSystemDesignProgressKey,
+  getInterviewProgressKey,
   hasLegacyPracticeProgress,
   hasLegacySavedProblems,
   isValidUserId,
@@ -17,10 +19,17 @@ import {
   mergeUserProgressMaps,
   readScopedPracticeProgress,
   readScopedSavedProblems,
+  readScopedSystemDesignProgress,
+  readScopedInterviewProgress,
   SyncGenerationGuard,
   writeScopedPracticeProgress,
   writeScopedSavedProblems,
+  writeScopedSystemDesignProgress,
+  writeScopedInterviewProgress,
 } from "../src/lib/storageIsolation.ts";
+import { INTERVIEW_QUESTIONS } from "../src/lib/interview/questions.ts";
+import { CODING_INTERVIEW_SETS } from "../src/lib/interview/tracks.ts";
+import { getProblemBySlug } from "../src/lib/practice/problems.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -183,4 +192,57 @@ test("usePracticeProgress checks Supabase error on legacy import and preserves l
   assert.match(hookSrc, /const \{ error \} = await supabase[\s\S]*?\.from\("practice_drafts"\)/);
   assert.match(hookSrc, /if \(error\) \{\s*setSyncStatus\("offline_error"\);\s*return false;\s*\}/);
   assert.match(hookSrc, /retrySync/);
+});
+
+test("System Design progress remains isolated across User A, Guest, and User B", () => {
+  const storage = createMemoryStorage();
+  const userA = "11111111-1111-1111-1111-111111111111";
+  const userB = "22222222-2222-2222-2222-222222222222";
+
+  writeScopedSystemDesignProgress(
+    userA,
+    {
+      completedLessons: ["what-is-system-design", "scalability"],
+      completedCaseStudies: ["url-shortener"],
+      lastVisitedId: "url-shortener",
+      updatedAt: "2026-11-29T12:00:00.000Z",
+    },
+    storage
+  );
+
+  assert.deepEqual(readScopedSystemDesignProgress(null, storage).completedLessons, []);
+  assert.deepEqual(readScopedSystemDesignProgress(userB, storage).completedLessons, []);
+  assert.equal(readScopedSystemDesignProgress(userA, storage).completedLessons.length, 2);
+  assert.equal(readScopedSystemDesignProgress(userA, storage).completedCaseStudies[0], "url-shortener");
+  assert.throws(() => getSystemDesignProgressKey("   "), /Invalid authenticated user ID/);
+});
+
+test("Interview progress isolation and question/coding-set integrity", () => {
+  const storage = createMemoryStorage();
+  const userA = "11111111-1111-1111-1111-111111111111";
+  const userB = "22222222-2222-2222-2222-222222222222";
+
+  writeScopedInterviewProgress(
+    userA,
+    {
+      reviewedQuestionIds: ["pf-value-vs-reference"],
+      completedTracks: ["fundamentals"],
+      mockInterviewsCompleted: 1,
+      lastVisitedTrack: "fundamentals",
+      updatedAt: "2026-11-29T12:00:00.000Z",
+    },
+    storage
+  );
+
+  assert.deepEqual(readScopedInterviewProgress(null, storage).reviewedQuestionIds, []);
+  assert.deepEqual(readScopedInterviewProgress(userB, storage).reviewedQuestionIds, []);
+  assert.equal(readScopedInterviewProgress(userA, storage).mockInterviewsCompleted, 1);
+  assert.throws(() => getInterviewProgressKey("   "), /Invalid authenticated user ID/);
+
+  assert.ok(INTERVIEW_QUESTIONS.length >= 30, "Expected at least 30 interview questions");
+  for (const set of CODING_INTERVIEW_SETS) {
+    for (const slug of set.slugs) {
+      assert.ok(getProblemBySlug(slug), `Missing practice problem for slug: ${slug}`);
+    }
+  }
 });

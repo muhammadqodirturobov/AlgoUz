@@ -1,6 +1,7 @@
 import type { User } from "@supabase/supabase-js";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
+export { isSupabaseConfigured };
 export const supabase = createClient();
 
 const LEGACY_LOCAL_USER_KEY = "algouz_local_user";
@@ -24,6 +25,11 @@ export function clearStoredLocalUser(): void {
 export function subscribeToAuth(
   callback: (user: User | null) => void
 ): () => void {
+  if (!isSupabaseConfigured()) {
+    callback(null);
+    return () => {};
+  }
+
   let isSubscribed = true;
 
   supabase.auth.getUser().then(({ data: { user } }) => {

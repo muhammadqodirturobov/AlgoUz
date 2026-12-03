@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import AppShell from "@/components/AppShell";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,14 +11,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: "AlgoUZ — Computer Science & Algorithm Platform",
+    default: "AlgoUZ — Interactive Computer Science & Python Platform",
     template: "%s | AlgoUZ",
   },
   description:
-    "Interactive algorithm, machine learning, and computer science education platform in Uzbek, Russian, and English.",
+    "Uzbek-first computer science education platform with interactive algorithm visualizers, Python execution tracing, coding practice, System Design, and interview preparation.",
   icons: {
     icon: "/favicon.svg",
+  },
+  openGraph: {
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "uz_UZ",
+    alternateLocale: ["ru_RU", "en_US"],
+  },
+  twitter: {
+    card: "summary",
   },
 };
 
