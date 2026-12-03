@@ -39,11 +39,11 @@ function DsaWorkspaceInner() {
   return (
     <div className="w-full">
       {/* ── Tab bar ────────────────────────────────────────────────── */}
-      <div className="w-full mb-7">
+      <div className="mb-6 w-full border-b border-[var(--border-hairline)]">
         <nav
           role="tablist"
           aria-label={t.tabs.ariaLabel}
-          className="inline-flex gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800 flex-wrap"
+          className="flex flex-wrap gap-1"
         >
           {TAB_IDS.map((id) => {
             const isActive = activeTab === id;
@@ -53,35 +53,31 @@ function DsaWorkspaceInner() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(id)}
-                className={`
-                  px-5 py-2 rounded-lg text-xs sm:text-sm font-mono font-semibold transition-all duration-150
-                  focus:outline-none focus:ring-2 focus:ring-indigo-500/50
-                  ${
-                    isActive
-                      ? "bg-indigo-600 text-white shadow-lg shadow-indigo-900/40"
-                      : "text-slate-400 hover:text-white hover:bg-zinc-800"
-                  }
-                `}
+                className={`relative px-4 py-2.5 font-mono text-xs font-medium transition-colors sm:text-sm focus:outline-none ${
+                  isActive
+                    ? "font-semibold text-[var(--text-primary)] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[var(--accent)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
               >
                 {t.tabs[id]}
               </button>
             );
           })}
         </nav>
-
-        <div className="mt-3 border-b border-zinc-800" />
       </div>
 
-      {/* ── Active visualizer ──────────────────────────────────────── */}
-      {activeTab === "sorting" ? (
-        <SortingVisualizer />
-      ) : activeTab === "pathfinding" ? (
-        <PathfindingVisualizer />
-      ) : activeTab === "ml" ? (
-        <GradientDescentVisualizer />
-      ) : (
-        <ProblemExplainer />
-      )}
+      {/* ── Active visualizer (focused dark lab canvas) ────────────── */}
+      <div className="theme-dark rounded-lg border border-[#252c37] bg-[#0d1015] p-4 text-zinc-100 sm:p-5">
+        {activeTab === "sorting" ? (
+          <SortingVisualizer />
+        ) : activeTab === "pathfinding" ? (
+          <PathfindingVisualizer />
+        ) : activeTab === "ml" ? (
+          <GradientDescentVisualizer />
+        ) : (
+          <ProblemExplainer />
+        )}
+      </div>
     </div>
   );
 }
@@ -90,7 +86,7 @@ export default function DsaWorkspace() {
   return (
     <Suspense
       fallback={
-        <div className="w-full min-h-[360px] rounded-2xl border border-zinc-800 bg-zinc-900/40" />
+        <div className="w-full min-h-[360px] rounded-lg border border-zinc-800 bg-zinc-900/40" />
       }
     >
       <DsaWorkspaceInner />

@@ -10,6 +10,7 @@ import {
   Search,
 } from "lucide-react";
 import { useI18n } from "@/lib/I18nProvider";
+import { InlineCodeText } from "@/components/ui/primitives";
 import { INTERVIEW_QUESTIONS } from "@/lib/interview/questions";
 import {
   INTERVIEW_TRACKS,
@@ -18,9 +19,9 @@ import {
 } from "@/lib/interview/tracks";
 
 const DIFFICULTY_STYLES: Record<InterviewDifficulty, string> = {
-  easy: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-  medium: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-  hard: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+  easy: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700",
+  medium: "border-amber-500/30 bg-amber-500/10 text-amber-700",
+  hard: "border-rose-500/30 bg-rose-500/10 text-rose-700",
 };
 
 export default function QuestionBankPanel({
@@ -41,6 +42,9 @@ export default function QuestionBankPanel({
   const [difficulty, setDifficulty] = useState<InterviewDifficulty | "all">(
     "all"
   );
+  const [reviewFilter, setReviewFilter] = useState<
+    "all" | "unreviewed" | "reviewed"
+  >("all");
   const [expandedId, setExpandedId] = useState<string | null>(
     INTERVIEW_QUESTIONS[0]?.id ?? null
   );
@@ -50,6 +54,9 @@ export default function QuestionBankPanel({
     return INTERVIEW_QUESTIONS.filter((item) => {
       if (selectedTrack !== "all" && item.track !== selectedTrack) return false;
       if (difficulty !== "all" && item.difficulty !== difficulty) return false;
+      const isItemReviewed = reviewedIds.includes(item.id);
+      if (reviewFilter === "reviewed" && !isItemReviewed) return false;
+      if (reviewFilter === "unreviewed" && isItemReviewed) return false;
       if (q) {
         const hay = [
           item.title[lang],
@@ -62,21 +69,21 @@ export default function QuestionBankPanel({
       }
       return true;
     });
-  }, [search, selectedTrack, difficulty, lang]);
+  }, [search, selectedTrack, difficulty, reviewFilter, reviewedIds, lang]);
 
   return (
     <div className="space-y-5">
       {/* Filter Bar */}
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 md:grid-cols-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("interviewLab.bank.searchPlaceholder")}
             aria-label={t("interviewLab.bank.searchPlaceholder")}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-2.5 pl-9 pr-3 text-xs text-[var(--text-primary)] placeholder-zinc-500 focus:border-[var(--accent)]/70 focus:outline-none"
           />
         </div>
 
@@ -86,7 +93,7 @@ export default function QuestionBankPanel({
             onSelectTrack(e.target.value as InterviewTrackId | "all")
           }
           aria-label={t("interviewLab.bank.allTracks")}
-          className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs text-slate-100 focus:border-blue-500 focus:outline-none"
+          className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)]/70 focus:outline-none"
         >
           <option value="all">{t("interviewLab.bank.allTracks")}</option>
           {INTERVIEW_TRACKS.map((tr) => (
@@ -102,35 +109,52 @@ export default function QuestionBankPanel({
             setDifficulty(e.target.value as InterviewDifficulty | "all")
           }
           aria-label={t("interviewLab.bank.allDifficulties")}
-          className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-xs text-slate-100 focus:border-blue-500 focus:outline-none"
+          className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)]/70 focus:outline-none"
         >
           <option value="all">{t("interviewLab.bank.allDifficulties")}</option>
           <option value="easy">{t("interviewLab.difficulty.easy")}</option>
           <option value="medium">{t("interviewLab.difficulty.medium")}</option>
           <option value="hard">{t("interviewLab.difficulty.hard")}</option>
         </select>
+
+        <select
+          value={reviewFilter}
+          onChange={(e) =>
+            setReviewFilter(
+              e.target.value as "all" | "unreviewed" | "reviewed"
+            )
+          }
+          aria-label={t("interviewLab.bank.allStatuses")}
+          className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)]/70 focus:outline-none"
+        >
+          <option value="all">{t("interviewLab.bank.allStatuses")}</option>
+          <option value="unreviewed">{t("interviewLab.bank.unreviewedOnly")}</option>
+          <option value="reviewed">{t("interviewLab.bank.reviewed")}</option>
+        </select>
       </div>
 
       {/* Question Cards */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400">
+        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-10 text-center text-sm text-[var(--text-secondary)]">
           {t("interviewLab.bank.empty")}
         </div>
       ) : (
         <div className="space-y-3">
-          {filtered.map((q) => {
+          {filtered.map((q, qIdx) => {
             const isOpen = expandedId === q.id;
             const isReviewed = reviewedIds.includes(q.id);
+            const nextQuestion =
+              qIdx + 1 < filtered.length ? filtered[qIdx + 1] : null;
             return (
               <div
                 key={q.id}
-                className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50"
+                className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
               >
                 <button
                   type="button"
                   onClick={() => setExpandedId(isOpen ? null : q.id)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-900/80"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[var(--bg-surface)]"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -139,70 +163,76 @@ export default function QuestionBankPanel({
                       >
                         {t(`interviewLab.difficulty.${q.difficulty}`)}
                       </span>
-                      <span className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                      <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
                         {t(`interviewLab.tracks.${q.track}.title`)}
                       </span>
                       {isReviewed && (
-                        <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] text-emerald-700">
                           <CheckCircle2 className="h-3 w-3" />
                           {t("interviewLab.bank.reviewed")}
                         </span>
                       )}
                     </div>
-                    <h3 className="text-sm font-semibold text-white sm:text-base">
-                      {q.title[lang]}
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)] sm:text-base">
+                      <InlineCodeText text={q.title[lang]} />
                     </h3>
                   </div>
 
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                    className={`h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="space-y-4 border-t border-slate-800 bg-slate-950/60 p-5 text-sm">
+                  <div className="space-y-4 border-t border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-5 text-sm">
                     <div>
-                      <div className="mb-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-blue-300">
+                      <div className="mb-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
                         {t("interviewLab.bank.expectedAnswer")}
                       </div>
-                      <p className="leading-relaxed text-slate-200">
-                        {q.expectedAnswer[lang]}
+                      <p className="leading-relaxed text-[var(--text-primary)]">
+                        <InlineCodeText text={q.expectedAnswer[lang]} />
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3.5">
-                        <div className="mb-1.5 font-mono text-xs font-semibold text-emerald-300">
+                      <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5">
+                        <div className="mb-1.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                           {t("interviewLab.bank.keyConcepts")}
                         </div>
-                        <ul className="list-disc space-y-1 pl-4 text-xs text-slate-300">
+                        <ul className="list-disc space-y-1 pl-4 text-xs text-[var(--text-secondary)]">
                           {q.keyConcepts[lang].map((kc, idx) => (
-                            <li key={idx}>{kc}</li>
+                            <li key={idx}>
+                              <InlineCodeText text={kc} />
+                            </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3.5">
-                        <div className="mb-1.5 font-mono text-xs font-semibold text-amber-300">
+                      <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5">
+                        <div className="mb-1.5 font-mono text-xs font-semibold text-rose-700 dark:text-rose-300">
                           {t("interviewLab.bank.commonMistakes")}
                         </div>
-                        <ul className="list-disc space-y-1 pl-4 text-xs text-slate-300">
+                        <ul className="list-disc space-y-1 pl-4 text-xs text-[var(--text-secondary)]">
                           {q.commonMistakes[lang].map((cm, idx) => (
-                            <li key={idx}>{cm}</li>
+                            <li key={idx}>
+                              <InlineCodeText text={cm} />
+                            </li>
                           ))}
                         </ul>
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5">
-                      <div className="mb-1.5 font-mono text-xs font-semibold text-slate-300">
+                    <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5">
+                      <div className="mb-1.5 font-mono text-xs font-semibold text-violet-700 dark:text-violet-300">
                         {t("interviewLab.bank.followUps")}
                       </div>
-                      <ul className="list-disc space-y-1 pl-4 text-xs text-slate-300">
+                      <ul className="list-disc space-y-1 pl-4 text-xs text-[var(--text-secondary)]">
                         {q.followUps[lang].map((fu, idx) => (
-                          <li key={idx}>{fu}</li>
+                          <li key={idx}>
+                            <InlineCodeText text={fu} />
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -211,7 +241,7 @@ export default function QuestionBankPanel({
                       {q.resourceHref ? (
                         <Link
                           href={q.resourceHref}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-blue-400 hover:text-blue-300"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-blue-700 hover:underline dark:text-blue-300"
                         >
                           <span>{t("interviewLab.bank.openResource")}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -220,22 +250,34 @@ export default function QuestionBankPanel({
                         <span />
                       )}
 
-                      <button
-                        type="button"
-                        onClick={() => onToggleReviewed(q.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition ${
-                          isReviewed
-                            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                            : "border-blue-500/40 bg-blue-600 text-white hover:bg-blue-500"
-                        }`}
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        <span>
-                          {isReviewed
-                            ? t("interviewLab.bank.reviewed")
-                            : t("interviewLab.bank.markReviewed")}
-                        </span>
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {nextQuestion && (
+                          <button
+                            type="button"
+                            onClick={() => setExpandedId(nextQuestion.id)}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
+                          >
+                            <span>{t("interviewLab.bank.nextQuestion")}</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onToggleReviewed(q.id)}
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition ${
+                            isReviewed
+                              ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                              : "border-[var(--accent-border)] bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]"
+                          }`}
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          <span>
+                            {isReviewed
+                              ? t("interviewLab.bank.reviewed")
+                              : t("interviewLab.bank.markReviewed")}
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}

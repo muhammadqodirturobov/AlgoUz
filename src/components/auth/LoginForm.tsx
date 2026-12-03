@@ -161,22 +161,22 @@ export default function LoginForm({
   };
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-950 p-6 shadow-2xl">
+    <div className="mx-auto w-full max-w-md rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-6 shadow-2xl">
       <div className="mb-5 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600/20 text-indigo-400">
+        <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent-text)]">
           <Lock className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="text-lg font-bold text-white">
+          <h1 className="text-lg font-bold text-[var(--text-primary)]">
             {mode === "signin"
               ? tc("authModal.signInTitle")
               : tc("authModal.signUpTitle")}
           </h1>
-          <p className="text-xs text-zinc-400">{tc("authModal.subtitle")}</p>
+          <p className="text-xs text-[var(--text-secondary)]">{tc("authModal.subtitle")}</p>
         </div>
       </div>
 
-      <div className="mb-4 grid grid-cols-2 rounded-xl border border-zinc-800 bg-zinc-900 p-1 text-xs font-mono">
+      <div className="mb-4 grid grid-cols-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1 text-xs font-mono">
         <button
           type="button"
           onClick={() => {
@@ -185,8 +185,8 @@ export default function LoginForm({
           }}
           className={`rounded-lg py-1.5 transition ${
             mode === "signin"
-              ? "bg-indigo-600 font-bold text-white"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-[var(--accent)] font-bold text-white"
+              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           }`}
         >
           {tc("authModal.signInTab")}
@@ -199,8 +199,8 @@ export default function LoginForm({
           }}
           className={`rounded-lg py-1.5 transition ${
             mode === "signup"
-              ? "bg-indigo-600 font-bold text-white"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-[var(--accent)] font-bold text-white"
+              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           }`}
         >
           {tc("authModal.signUpTab")}
@@ -210,26 +210,26 @@ export default function LoginForm({
       <button
         type="button"
         onClick={handleGoogle}
-        className="mb-4 flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 py-2.5 text-xs font-semibold text-zinc-200 transition hover:bg-zinc-800"
+        className="mb-4 flex w-full items-center justify-center gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-zinc-800"
       >
         <span>{tc("authModal.continueGoogle")}</span>
       </button>
 
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="relative">
-          <Mail className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
+          <Mail className="absolute left-3 top-3 h-4 w-4 text-[var(--text-muted)]" />
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={tc("authModal.emailPlaceholder")}
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-2.5 pl-9 pr-3 text-xs font-mono text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2.5 pl-9 pr-3 text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
           />
         </div>
 
         <div className="relative">
-          <KeyRound className="absolute left-3 top-3 h-4 w-4 text-zinc-500" />
+          <KeyRound className="absolute left-3 top-3 h-4 w-4 text-[var(--text-muted)]" />
           <input
             type="password"
             required
@@ -237,14 +237,14 @@ export default function LoginForm({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-2.5 pl-9 pr-3 text-xs font-mono text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2.5 pl-9 pr-3 text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-indigo-600 py-2.5 text-xs font-mono font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+          className="w-full rounded-md bg-[var(--accent)] py-2.5 text-xs font-mono font-semibold text-white transition hover:bg-[var(--accent-hover)] disabled:opacity-50"
         >
           {loading
             ? "..."
@@ -258,7 +258,7 @@ export default function LoginForm({
             type="button"
             onClick={handleResend}
             disabled={loading}
-            className="w-full rounded-xl border border-indigo-500/40 bg-indigo-500/10 py-2 text-xs font-mono text-indigo-300 transition hover:bg-indigo-500/20 disabled:opacity-50"
+            className="w-full rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] py-2 text-xs font-mono text-[var(--accent-text)] transition hover:bg-[var(--accent-hover)]/20 disabled:opacity-50"
           >
             {tc("authModal.resendVerification")}
           </button>
@@ -267,16 +267,16 @@ export default function LoginForm({
 
       {msg && (
         <div
-          className={`mt-4 flex items-start gap-2 rounded-xl border p-3 text-xs font-mono ${
+          className={`mt-4 flex items-start gap-2 rounded-md border p-3 text-xs font-mono ${
             msg.type === "success"
-              ? "border-emerald-500/40 bg-emerald-950/50 text-emerald-300"
-              : "border-rose-500/40 bg-rose-950/50 text-rose-300"
+              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700"
+              : "border-rose-500/40 bg-rose-500/10 text-rose-700"
           }`}
         >
           {msg.type === "success" ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
           ) : (
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           )}
           <span>{msg.text}</span>
         </div>

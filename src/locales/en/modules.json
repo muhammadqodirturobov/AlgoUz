@@ -365,6 +365,93 @@
       "securityNoticeTitle": "Local Browser Evaluation",
       "securityNoticeBody": "All tests (sample and additional local cases) run locally in your browser via Pyodide in a Web Worker (5s timeout). This is not a secure server-side judge, and progress is stored locally on your device."
     },
+    "flagship": {
+      "tabs": {
+        "problem": "Problem",
+        "learnAnimate": "Learn & Animate",
+        "aiTutor": "AI Tutor"
+      },
+      "modeToggle": {
+        "learning": "Learning Mode",
+        "solving": "Solving Mode"
+      },
+      "ioTitle": "Input & Output Explanation",
+      "visualExampleTarget": "Target",
+      "draftSaved": "Draft saved",
+      "loadIntoEditor": "Load into Editor",
+      "askTutorDebug": "Ask AI to Find Bug",
+      "animation": {
+        "prev": "Previous step",
+        "next": "Next step",
+        "play": "Play",
+        "pause": "Pause",
+        "reset": "Reset",
+        "customInput": "Custom input",
+        "applyInput": "Apply",
+        "stepCounter": "Step {{current}} / {{total}}",
+        "inputArrayLabel": "Input Array (nums)",
+        "waitingPointer": "Advance to the next step to start scanning at i = 0.",
+        "complementFound": "Found in seen! (index {{idx}})",
+        "complementMissing": "{{need}} is not in seen yet",
+        "answerFound": "Answer Found!",
+        "hashMapTitle": "Hash Map (seen)",
+        "entriesCount": "{{count}} entries",
+        "mapKey": "Key (value)",
+        "mapValue": "Index",
+        "variablesTitle": "Variables & Memory",
+        "codeSyncTitle": "Synchronized Python Code",
+        "explanationTitle": "Step Explanation",
+        "stages": {
+          "sortedArray": "Sorted Array (nums)",
+          "found": "Found",
+          "notFound": "Not Found",
+          "inputStream": "Input Stream (s)",
+          "valid": "Valid",
+          "invalid": "Invalid",
+          "stackLifo": "Stack (LIFO)",
+          "linkedListNodes": "Linked List Nodes & Pointers",
+          "sortedIntervals": "Sorted Input Intervals",
+          "mergedOutput": "Merged Output",
+          "dpTable": "DP Table"
+        }
+      },
+      "learning": {
+        "intuitionTitle": "Intuition & Core Idea",
+        "hintsTitle": "Progressive Hints",
+        "revealNextHint": "Reveal Next Hint ({{next}}/{{total}})",
+        "allHintsRevealed": "All hints revealed.",
+        "approachesTitle": "Solution Approaches",
+        "bruteTab": "Brute Force",
+        "optimalTab": "Optimal Approach",
+        "timeLabel": "Time",
+        "spaceLabel": "Space",
+        "copy": "Copy",
+        "copied": "Copied",
+        "mistakesTitle": "Common Mistakes",
+        "relatedTitle": "Related Problems"
+      },
+      "tutor": {
+        "title": "Contextual AI Tutor",
+        "subtitle": "Get beginner-friendly guidance tailored to this problem and your current Python code.",
+        "clear": "Clear",
+        "emptyState": "Choose a quick action above or ask a follow-up question below.",
+        "youLabel": "You",
+        "tutorLabel": "AlgoUZ AI Tutor",
+        "thinking": "Analyzing the problem and your code...",
+        "errorFallback": "Could not reach the AI tutor. Please try again.",
+        "inputPlaceholder": "Ask a follow-up question about your code or complexity...",
+        "send": "Send",
+        "actions": {
+          "hint": "Give me a hint ({{level}}/3)",
+          "approach": "Explain the approach",
+          "explainStep": "Explain current step",
+          "explainCode": "Explain my code",
+          "findBug": "Find the bug",
+          "compareOptimal": "Compare with optimal",
+          "complexity": "Time & space complexity"
+        }
+      }
+    },
     "legacySync": {
       "prompt": "Previous browser-local practice progress was found. Import it into your signed-in account?",
       "claim": "Import to my account",
@@ -506,6 +593,8 @@
     "status": {
       "completed": "Completed",
       "in_progress": "In Progress",
+      "current": "Current Lesson",
+      "upcoming": "Upcoming",
       "not_started": "Not Started",
       "planned": "Planned"
     },
@@ -519,6 +608,46 @@
       "eyebrow": "Interactive Studio",
       "title": "Algorithm Visualizers & AI Problem Solver",
       "subtitle": "Experiment directly with sorting, pathfinding, gradient descent, and step-by-step AI problem explanations."
+    },
+    "guidedPath": {
+      "eyebrow": "Guided Learning Path",
+      "title": "6 Core Algorithm Lessons",
+      "subtitle": "Each lesson connects conceptual intuition, visual illustrations, live algorithm tracing, and Python practice.",
+      "startBtn": "Start Course",
+      "continueBtn": "Continue Next Lesson",
+      "reviewBtn": "Review Course",
+      "openLesson": "Open Lesson",
+      "practiceBtn": "Practice",
+      "whatYouLearnTitle": "What you will learn in this course",
+      "outcomes": {
+        "item1": "O(1) lookups with hash maps",
+        "item2": "Binary search & interval merging",
+        "item3": "LIFO stacks & linked list pointers",
+        "item4": "Bottom-up dynamic programming"
+      },
+      "lessonCounter": "Lesson {{order}} of {{total}}",
+      "objectiveLabel": "Learning Objective",
+      "whyItMattersLabel": "Why It Matters",
+      "prerequisitesLabel": "Prerequisites",
+      "noPrerequisites": "Starting lesson (no prerequisites)",
+      "step1Title": "1. Conceptual & Illustrated Explanation",
+      "step1Subtitle": "Grasp the core intuition and input/output logic visually before tracing code.",
+      "step2Title": "2. Interactive Technical Simulation",
+      "step2Subtitle": "Blue = pointers, Amber = active step, Teal = data structure, Violet = memory, Emerald = match.",
+      "step3Title": "3. Code Walkthrough, Hints & Complexity",
+      "step3Subtitle": "Progressive hints, brute-force vs optimal comparison, complexity notes, and common mistakes.",
+      "step3ToggleShow": "Show Hints & Code Walkthrough",
+      "step3ToggleHide": "Hide Hints & Code Walkthrough",
+      "step4Title": "4. Practice Exercise & AI Tutor",
+      "openPractice": "Solve in Python Workspace",
+      "toggleTutor": "Toggle AI Tutor",
+      "markComplete": "Mark Lesson Complete",
+      "completedBtn": "Lesson Completed",
+      "prevLesson": "Previous Lesson",
+      "nextLesson": "Next Lesson",
+      "returnToCourse": "Return to Course",
+      "backToHub": "Back to DSA Hub",
+      "guidedLessonLink": "Guided Lesson"
     },
     "stages": {
       "foundations": {
@@ -673,6 +802,8 @@
     "status": {
       "lesson": "Lesson",
       "case_study": "Case Study",
+      "current": "Current",
+      "upcoming": "Upcoming",
       "planned": "Planned",
       "completed": "Completed"
     },
@@ -683,15 +814,23 @@
       "minutes": "~{{min}} min",
       "markCompleted": "Mark as Completed",
       "completedBtn": "Completed",
-      "backToRoadmap": "Back to Roadmap"
+      "backToRoadmap": "Return to Course",
+      "prevLesson": "Previous",
+      "nextLesson": "Next"
     },
     "lesson": {
+      "lessonCounter": "Lesson {{order}} of {{total}}",
       "objectives": "Learning Objectives",
+      "whyItMatters": "Why It Matters in Engineering",
+      "prerequisites": "Prerequisites",
+      "noPrerequisites": "Starting lesson (no prerequisites)",
       "technicalExample": "Technical Example",
       "diagram": "Architecture Diagram",
       "advantages": "Advantages",
       "disadvantages": "Disadvantages & Trade-offs",
       "realWorld": "Real-World Applications",
+      "relatedCaseStudy": "Related Case Study",
+      "openInBuilder": "Experiment in Architecture Builder",
       "quizTitle": "Knowledge Check",
       "correct": "Correct!",
       "incorrect": "Not quite:"
@@ -743,7 +882,17 @@
       "noConnections": "No connections yet. Use Connect Mode or selectors to link components.",
       "traceOutput": "Request Trace",
       "traceEmpty": "Connect components starting from a Client, then click 'Trace Request Flow'.",
-      "mobileHint": "On mobile, add components, connect them via the selectors below, and trace the request path."
+      "mobileHint": "On mobile, add components, connect them via the selectors below, and trace the request path.",
+      "removeEdge": "Remove connection",
+      "feedbackTitle": "Architecture Insights",
+      "feedback": {
+        "noClient": "Add a Client component as the entry point for incoming requests.",
+        "singleServer": "A single API server without a Load Balancer is a single point of failure (SPOF) under high load.",
+        "lbBalanced": "Load Balancer distributes incoming traffic across multiple API servers.",
+        "noCache": "Database has no Cache (Redis) in front — every frequent read hits the database.",
+        "cachedReads": "Cache (Redis) is connected to absorb hot read traffic before the database.",
+        "disconnected": "Some components are unreachable from the Client request path."
+      }
     },
     "stages": {
       "fundamentals": {
@@ -825,7 +974,9 @@
       "lastVisited": "Last Visited Track",
       "noneVisited": "None yet",
       "storageUser": "Stored locally per signed-in account",
-      "storageGuest": "Stored locally in guest session"
+      "storageGuest": "Stored locally in guest session",
+      "recommendedNext": "Recommended Next Activity",
+      "allTracksReviewed": "All tracks reviewed — test yourself with a Mock Interview!"
     },
     "difficulty": {
       "easy": "Easy",
@@ -853,18 +1004,25 @@
       "searchPlaceholder": "Search questions or concepts...",
       "allTracks": "All Tracks",
       "allDifficulties": "All Difficulties",
+      "allStatuses": "All Statuses",
+      "unreviewedOnly": "Unreviewed Only",
       "empty": "No questions match your search or filter.",
       "expectedAnswer": "Expected Answer",
       "keyConcepts": "Key Concepts Expected",
       "commonMistakes": "Common Mistakes",
       "followUps": "Follow-Up Questions",
       "openResource": "Open Related Practice / Visualizer",
+      "nextQuestion": "Next Question",
       "markReviewed": "Mark as Reviewed",
       "reviewed": "Reviewed"
     },
     "mock": {
       "setupTitle": "Configure Mock Interview",
       "setupNote": "Note: Answers are not graded by AI or a backend—reveal the expected answer and self-assess your response.",
+      "step1Hint": "Outline your answer and trade-offs first",
+      "step2Hint": "Reveal the model answer, key concepts, and pitfalls",
+      "step3Hint": "Rate your confidence to identify gaps",
+      "exitBtn": "Exit Session",
       "categoriesLabel": "Select tracks (leave empty for all):",
       "countLabel": "Question Count",
       "timerLabel": "Timer per Question",

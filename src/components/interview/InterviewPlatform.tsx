@@ -28,9 +28,9 @@ import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 type InterviewTab = "hub" | "questionBank" | "mockInterview" | "codingSets";
 
 const DIFFICULTY_STYLES: Record<InterviewDifficulty, string> = {
-  easy: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-  medium: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-  hard: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+  easy: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700",
+  medium: "border-amber-500/30 bg-amber-500/10 text-amber-700",
+  hard: "border-rose-500/30 bg-rose-500/10 text-rose-700",
 };
 
 export default function InterviewPlatform() {
@@ -60,6 +60,15 @@ export default function InterviewPlatform() {
       progress.completedTracks.length > 0 ||
       codingSolved > 0;
 
+    const nextTrack =
+      INTERVIEW_TRACKS.find((tr) => {
+        const qs = INTERVIEW_QUESTIONS.filter((q) => q.track === tr.id);
+        return (
+          !progress.completedTracks.includes(tr.id) &&
+          qs.some((q) => !progress.reviewedQuestionIds.includes(q.id))
+        );
+      }) ?? INTERVIEW_TRACKS.find((tr) => !progress.completedTracks.includes(tr.id));
+
     return {
       questionsReviewed: progress.reviewedQuestionIds.length,
       totalQuestions: INTERVIEW_QUESTIONS.length,
@@ -68,6 +77,7 @@ export default function InterviewPlatform() {
       totalProblems: PRACTICE_PROBLEMS.length,
       tracksCompleted: progress.completedTracks.length,
       totalTracks: INTERVIEW_TRACKS.length,
+      nextTrackId: nextTrack?.id ?? null,
       hasActivity,
     };
   }, [progress, practiceProgress]);
@@ -81,15 +91,15 @@ export default function InterviewPlatform() {
   return (
     <div className="space-y-8 pb-8">
       {/* Header */}
-      <section className="space-y-3 border-b border-slate-800 pb-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 font-mono text-xs font-medium text-blue-300">
-          <MessageSquareCode className="h-3.5 w-3.5 text-blue-400" />
+      <section className="space-y-3 border-b border-[var(--border-hairline)] pb-6">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-medium text-[var(--accent-text)]">
+          <MessageSquareCode className="h-3.5 w-3.5 text-[var(--accent-text)]" />
           <span>{t("interviewLab.badge")}</span>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
           {t("interviewLab.title")}
         </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
           {t("interviewLab.subtitle")}
         </p>
       </section>
@@ -97,23 +107,23 @@ export default function InterviewPlatform() {
       {/* Grounded Progress Summary */}
       <section
         aria-labelledby="interview-progress-heading"
-        className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5"
+        className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2
               id="interview-progress-heading"
-              className="text-base font-semibold text-white"
+              className="text-base font-semibold text-[var(--text-primary)]"
             >
               {t("interviewLab.progress.title")}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
               {stats.hasActivity
                 ? t("interviewLab.progress.activeHint")
                 : t("interviewLab.progress.emptyHint")}
             </p>
           </div>
-          <span className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-[11px] text-slate-300">
+          <span className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)]">
             {user
               ? t("interviewLab.progress.storageUser")
               : t("interviewLab.progress.storageGuest")}
@@ -121,60 +131,103 @@ export default function InterviewPlatform() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
-            <div className="text-xs text-slate-400">
+          <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3">
+            <div className="text-xs text-[var(--text-secondary)]">
               {t("interviewLab.progress.questionsReviewed")}
             </div>
-            <div className="mt-1 font-mono text-xl font-bold text-white">
+            <div className="mt-1 font-mono text-xl font-bold text-[var(--text-primary)]">
               {stats.questionsReviewed}{" "}
-              <span className="text-sm font-normal text-slate-500">
+              <span className="text-sm font-normal text-[var(--text-muted)]">
                 / {stats.totalQuestions}
               </span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
-            <div className="text-xs text-slate-400">
+          <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3">
+            <div className="text-xs text-[var(--text-secondary)]">
               {t("interviewLab.progress.mocksCompleted")}
             </div>
-            <div className="mt-1 font-mono text-xl font-bold text-blue-300">
+            <div className="mt-1 font-mono text-xl font-bold text-blue-700 dark:text-blue-300">
               {stats.mocksCompleted}
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
-            <div className="text-xs text-slate-400">
+          <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3">
+            <div className="text-xs text-[var(--text-secondary)]">
               {t("interviewLab.progress.codingSolved")}
             </div>
-            <div className="mt-1 font-mono text-xl font-bold text-emerald-400">
+            <div className="mt-1 font-mono text-xl font-bold text-emerald-600">
               {stats.codingSolved}{" "}
-              <span className="text-sm font-normal text-slate-500">
+              <span className="text-sm font-normal text-[var(--text-muted)]">
                 / {stats.totalProblems}
               </span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
-            <div className="text-xs text-slate-400">
+          <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3">
+            <div className="text-xs text-[var(--text-secondary)]">
               {t("interviewLab.progress.topicsCompleted")}
             </div>
-            <div className="mt-1 font-mono text-xl font-bold text-white">
+            <div className="mt-1 font-mono text-xl font-bold text-[var(--text-primary)]">
               {stats.tracksCompleted}{" "}
-              <span className="text-sm font-normal text-slate-500">
+              <span className="text-sm font-normal text-[var(--text-muted)]">
                 / {stats.totalTracks}
               </span>
             </div>
           </div>
 
-          <div className="col-span-2 rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 lg:col-span-1">
-            <div className="text-xs text-slate-400">
+          <div className="col-span-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3 lg:col-span-1">
+            <div className="text-xs text-[var(--text-secondary)]">
               {t("interviewLab.progress.lastVisited")}
             </div>
-            <div className="mt-1 truncate font-mono text-xs font-semibold text-slate-200">
+            <div className="mt-1 truncate font-mono text-xs font-semibold text-[var(--text-primary)]">
               {progress.lastVisitedTrack
                 ? t(`interviewLab.tracks.${progress.lastVisitedTrack}.title`)
                 : t("interviewLab.progress.noneVisited")}
             </div>
+          </div>
+        </div>
+
+        {/* Recommended Next Activity */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3">
+          <div className="space-y-0.5">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+              {t("interviewLab.progress.recommendedNext")}
+            </div>
+            <p className="text-xs font-medium text-[var(--text-primary)]">
+              {stats.nextTrackId
+                ? t(`interviewLab.tracks.${stats.nextTrackId}.title`)
+                : t("interviewLab.progress.allTracksReviewed")}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {stats.nextTrackId ? (
+              <button
+                type="button"
+                onClick={() => openTrackQuestions(stats.nextTrackId!)}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 font-mono text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
+              >
+                <span>{t("interviewLab.trackActions.practiceQuestions")}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setActiveTab("mockInterview")}
+                className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 font-mono text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
+              >
+                <Play className="h-3.5 w-3.5" />
+                <span>{t("interviewLab.tabs.mockInterview")}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setActiveTab("codingSets")}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 font-mono text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
+            >
+              <Code2 className="h-3.5 w-3.5" />
+              <span>{t("interviewLab.tabs.codingSets")}</span>
+            </button>
           </div>
         </div>
       </section>
@@ -182,7 +235,7 @@ export default function InterviewPlatform() {
       {/* Navigation Tabs */}
       <div
         role="tablist"
-        className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-900 p-1"
+        className="flex flex-wrap gap-1 border-b border-[var(--border-hairline)]"
       >
         {(
           [
@@ -200,10 +253,10 @@ export default function InterviewPlatform() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(id)}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 font-mono text-xs font-semibold transition ${
+              className={`relative inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-medium transition-colors ${
                 active
-                  ? "bg-blue-600 text-white shadow"
-                  : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                  ? "font-semibold text-[var(--text-primary)] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[var(--accent)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -228,12 +281,12 @@ export default function InterviewPlatform() {
             return (
               <article
                 key={track.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-blue-500/40"
+                className="flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 transition hover:border-[var(--accent-border)]"
               >
                 <div>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 font-mono text-[11px] font-bold text-blue-300">
+                      <span className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--accent-text)]">
                         0{idx + 1}
                       </span>
                       <span
@@ -248,8 +301,8 @@ export default function InterviewPlatform() {
                       onClick={() => toggleTrackCompleted(track.id)}
                       className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[11px] transition ${
                         isDone
-                          ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
-                          : "border-slate-700 bg-slate-950 text-slate-400 hover:text-white"
+                          ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-700"
+                          : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                       }`}
                     >
                       <CheckCircle2 className="h-3 w-3" />
@@ -261,23 +314,23 @@ export default function InterviewPlatform() {
                     </button>
                   </div>
 
-                  <h2 className="text-base font-semibold text-white">
+                  <h2 className="text-base font-semibold text-[var(--text-primary)]">
                     {t(`interviewLab.tracks.${track.id}.title`)}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                     {t(`interviewLab.tracks.${track.id}.description`)}
                   </p>
-                  <div className="mt-3 font-mono text-[11px] text-slate-500">
+                  <div className="mt-3 font-mono text-[11px] text-[var(--text-muted)]">
                     {reviewedInTrack} / {trackQuestions.length}{" "}
                     {t("interviewLab.progress.questionsReviewed").toLowerCase()}
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3.5">
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-3.5">
                   <button
                     type="button"
                     onClick={() => openTrackQuestions(track.id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-500/15 px-3 py-1.5 font-mono text-xs font-medium text-blue-200 transition hover:bg-blue-500/25"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--accent-text)] transition hover:bg-[var(--accent-hover)]/25"
                   >
                     <BookOpen className="h-3.5 w-3.5" />
                     <span>{t("interviewLab.trackActions.practiceQuestions")}</span>
@@ -286,7 +339,7 @@ export default function InterviewPlatform() {
                   {track.resourceHref && (
                     <Link
                       href={track.resourceHref}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-300 transition hover:border-slate-600 hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]"
                     >
                       <span>{t("interviewLab.trackActions.openResource")}</span>
                       <ArrowRight className="h-3 w-3" />

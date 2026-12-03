@@ -253,21 +253,21 @@ export default function DashboardClient({
   return (
     <div className="space-y-8 pb-10">
       {/* Header & Continue Learning */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-6">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-500/30 bg-blue-600/20 text-blue-300">
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)]">
             <UserIcon className="h-6 w-6" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold text-white sm:text-3xl">
+              <h1 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
                 {t("dashboardLab.greeting", { name: displayName })}
               </h1>
-              <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+              <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
                 {role}
               </span>
             </div>
-            <p className="mt-0.5 font-mono text-xs text-slate-400">
+            <p className="mt-0.5 font-mono text-xs text-[var(--text-secondary)]">
               {userEmail}
             </p>
           </div>
@@ -276,7 +276,7 @@ export default function DashboardClient({
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href={continueHref}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 font-mono text-xs font-semibold text-white transition hover:bg-blue-500"
+            className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2 font-mono text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
           >
             <Play className="h-3.5 w-3.5 fill-current" />
             <span>{t("dashboardLab.continueLearning")}</span>
@@ -285,7 +285,7 @@ export default function DashboardClient({
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2 font-mono text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20"
+            className="inline-flex items-center gap-2 rounded-md border border-rose-500/30 bg-rose-500/10 px-4 py-2 font-mono text-xs font-semibold text-rose-700 transition hover:bg-rose-500/20 dark:text-rose-300"
           >
             <LogOut className="h-4 w-4" />
             <span>{t("dashboardLab.signOut")}</span>
@@ -295,36 +295,36 @@ export default function DashboardClient({
 
       {/* Overview Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-emerald-500/20 bg-slate-900/60 p-5">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+        <div className="rounded-lg border border-emerald-500/20 bg-[var(--bg-surface)] p-5">
+          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             <span>{t("dashboardLab.stats.codingSolved")}</span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-emerald-400">
+          <div className="mt-2 font-mono text-2xl font-bold text-emerald-600">
             {practiceSummary.solved}{" "}
-            <span className="text-sm font-normal text-slate-500">
+            <span className="text-sm font-normal text-[var(--text-muted)]">
               / {practiceSummary.total}
             </span>
           </div>
-          <div className="mt-1 font-mono text-[11px] text-slate-400">
+          <div className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
             {t("dashboardLab.stats.attemptsCount", {
               count: practiceSummary.attempts,
             })}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-blue-500/20 bg-slate-900/60 p-5">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <Layers className="h-4 w-4 text-blue-400" />
+        <div className="rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)] p-5">
+          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+            <Layers className="h-4 w-4 text-[var(--accent-text)]" />
             <span>{t("dashboardLab.stats.systemDesign")}</span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-blue-300">
+          <div className="mt-2 font-mono text-2xl font-bold text-teal-700 dark:text-teal-300">
             {sdSummary.totalDone}{" "}
-            <span className="text-sm font-normal text-slate-500">
+            <span className="text-sm font-normal text-[var(--text-muted)]">
               / {sdSummary.totalAvailable}
             </span>
           </div>
-          <div className="mt-1 font-mono text-[11px] text-slate-400">
+          <div className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
             {t("dashboardLab.stats.lessonsAndCases", {
               lessons: sdSummary.lessonsDone,
               cases: sdSummary.casesDone,
@@ -332,64 +332,64 @@ export default function DashboardClient({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-indigo-500/20 bg-slate-900/60 p-5">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <MessageSquareCode className="h-4 w-4 text-indigo-400" />
+        <div className="rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)] p-5">
+          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+            <MessageSquareCode className="h-4 w-4 text-[var(--accent-text)]" />
             <span>{t("dashboardLab.stats.interview")}</span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-indigo-300">
+          <div className="mt-2 font-mono text-2xl font-bold text-violet-700 dark:text-violet-300">
             {interviewSummary.reviewed}{" "}
-            <span className="text-sm font-normal text-slate-500">
+            <span className="text-sm font-normal text-[var(--text-muted)]">
               / {interviewSummary.total}
             </span>
           </div>
-          <div className="mt-1 font-mono text-[11px] text-slate-400">
+          <div className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">
             {t("dashboardLab.stats.mocksCount", {
               count: interviewSummary.mocks,
             })}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-5">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <Sparkles className="h-4 w-4 text-cyan-400" />
+        <div className="rounded-lg border border-cyan-500/20 bg-[var(--bg-surface)] p-5">
+          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+            <Sparkles className="h-4 w-4 text-sky-700" />
             <span>{t("dashboardLab.stats.savedAi")}</span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-cyan-300">
+          <div className="mt-2 font-mono text-2xl font-bold text-sky-700">
             {savedProblems.length}
           </div>
         </div>
       </div>
 
       {/* Security Notice */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-xs text-slate-400">
+      <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-secondary)]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-cyan-400" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-sky-700" />
           <span>{t("dashboardLab.rlsNotice")}</span>
         </div>
       </div>
 
       {/* 5 Module Progress Cards */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-white">
+        <h2 className="text-lg font-bold text-[var(--text-primary)]">
           {t("dashboardLab.modulesTitle")}
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {/* DSA */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+          <div className="flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <GitBranch className="h-5 w-5 text-blue-400" />
-                <span className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                <GitBranch className="h-5 w-5 text-[var(--accent-text)]" />
+                <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
                   {dsaSummary.completed > 0
                     ? t("dashboardLab.modules.dsa.statusActive")
                     : t("dashboardLab.modules.dsa.statusNew")}
                 </span>
               </div>
-              <h3 className="text-base font-semibold text-white">
+              <h3 className="text-base font-semibold text-[var(--text-primary)]">
                 {t("dashboardLab.modules.dsa.title")}
               </h3>
-              <p className="mt-1 font-mono text-xs text-slate-400">
+              <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
                 {t("dashboardLab.modules.dsa.metric", {
                   done: dsaSummary.completed,
                   total: dsaSummary.total,
@@ -398,7 +398,7 @@ export default function DashboardClient({
             </div>
             <Link
               href="/dsa"
-              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-blue-400 hover:text-blue-300"
+              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)]"
             >
               <span>{t("dashboardLab.modules.dsa.cta")}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -406,20 +406,20 @@ export default function DashboardClient({
           </div>
 
           {/* Practice */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+          <div className="flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <Code2 className="h-5 w-5 text-emerald-400" />
-                <span className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                <Code2 className="h-5 w-5 text-emerald-600" />
+                <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
                   {practiceSummary.attempts > 0
                     ? t("dashboardLab.modules.practice.statusActive")
                     : t("dashboardLab.modules.practice.statusNew")}
                 </span>
               </div>
-              <h3 className="text-base font-semibold text-white">
+              <h3 className="text-base font-semibold text-[var(--text-primary)]">
                 {t("dashboardLab.modules.practice.title")}
               </h3>
-              <p className="mt-1 font-mono text-xs text-slate-400">
+              <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
                 {t("dashboardLab.modules.practice.metric", {
                   solved: practiceSummary.solved,
                   total: practiceSummary.total,
@@ -428,7 +428,7 @@ export default function DashboardClient({
             </div>
             <Link
               href="/practice"
-              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-blue-400 hover:text-blue-300"
+              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)]"
             >
               <span>{t("dashboardLab.modules.practice.cta")}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -436,24 +436,24 @@ export default function DashboardClient({
           </div>
 
           {/* Code Viz */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+          <div className="flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <Terminal className="h-5 w-5 text-cyan-400" />
-                <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-300">
+                <Terminal className="h-5 w-5 text-sky-700" />
+                <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-sky-700">
                   {t("dashboardLab.modules.codeViz.statusTool")}
                 </span>
               </div>
-              <h3 className="text-base font-semibold text-white">
+              <h3 className="text-base font-semibold text-[var(--text-primary)]">
                 {t("dashboardLab.modules.codeViz.title")}
               </h3>
-              <p className="mt-1 font-mono text-xs text-slate-400">
+              <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
                 {t("dashboardLab.modules.codeViz.metric")}
               </p>
             </div>
             <Link
               href="/code-viz"
-              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-blue-400 hover:text-blue-300"
+              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)]"
             >
               <span>{t("dashboardLab.modules.codeViz.cta")}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -461,20 +461,20 @@ export default function DashboardClient({
           </div>
 
           {/* System Design */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+          <div className="flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <Layers className="h-5 w-5 text-blue-400" />
-                <span className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                <Layers className="h-5 w-5 text-[var(--accent-text)]" />
+                <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
                   {sdSummary.totalDone > 0
                     ? t("dashboardLab.modules.systemDesign.statusActive")
                     : t("dashboardLab.modules.systemDesign.statusNew")}
                 </span>
               </div>
-              <h3 className="text-base font-semibold text-white">
+              <h3 className="text-base font-semibold text-[var(--text-primary)]">
                 {t("dashboardLab.modules.systemDesign.title")}
               </h3>
-              <p className="mt-1 font-mono text-xs text-slate-400">
+              <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
                 {t("dashboardLab.modules.systemDesign.metric", {
                   done: sdSummary.totalDone,
                   total: sdSummary.totalAvailable,
@@ -483,7 +483,7 @@ export default function DashboardClient({
             </div>
             <Link
               href="/system-design"
-              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-blue-400 hover:text-blue-300"
+              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)]"
             >
               <span>{t("dashboardLab.modules.systemDesign.cta")}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -491,20 +491,20 @@ export default function DashboardClient({
           </div>
 
           {/* Interview */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+          <div className="flex flex-col justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
             <div>
               <div className="mb-3 flex items-center justify-between">
-                <MessageSquareCode className="h-5 w-5 text-indigo-400" />
-                <span className="rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                <MessageSquareCode className="h-5 w-5 text-[var(--accent-text)]" />
+                <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
                   {interviewSummary.reviewed > 0 || interviewSummary.mocks > 0
                     ? t("dashboardLab.modules.interview.statusActive")
                     : t("dashboardLab.modules.interview.statusNew")}
                 </span>
               </div>
-              <h3 className="text-base font-semibold text-white">
+              <h3 className="text-base font-semibold text-[var(--text-primary)]">
                 {t("dashboardLab.modules.interview.title")}
               </h3>
-              <p className="mt-1 font-mono text-xs text-slate-400">
+              <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
                 {t("dashboardLab.modules.interview.metric", {
                   reviewed: interviewSummary.reviewed,
                   total: interviewSummary.total,
@@ -513,7 +513,7 @@ export default function DashboardClient({
             </div>
             <Link
               href="/interview"
-              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-blue-400 hover:text-blue-300"
+              className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)]"
             >
               <span>{t("dashboardLab.modules.interview.cta")}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -525,10 +525,10 @@ export default function DashboardClient({
       {/* Recommendations & Recent Activity */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Recommendations */}
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <section className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
           <div className="mb-4 flex items-center gap-2">
-            <Compass className="h-4 w-4 text-blue-400" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-200">
+            <Compass className="h-4 w-4 text-[var(--accent-text)]" />
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               {t("dashboardLab.recommendations.title")}
             </h2>
           </div>
@@ -537,59 +537,59 @@ export default function DashboardClient({
             {practiceSummary.nextUnsolved && (
               <Link
                 href={`/practice/${practiceSummary.nextUnsolved.slug}`}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-xs transition hover:border-blue-500/40"
+                className="flex items-center justify-between gap-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3 text-xs transition hover:border-[var(--accent-border)]"
               >
                 <div>
-                  <div className="font-mono text-[11px] text-slate-400">
+                  <div className="font-mono text-[11px] text-[var(--text-secondary)]">
                     {t("dashboardLab.recommendations.nextPractice")}
                   </div>
-                  <div className="mt-0.5 font-medium text-slate-100">
+                  <div className="mt-0.5 font-medium text-[var(--text-primary)]">
                     #{practiceSummary.nextUnsolved.id}{" "}
                     {practiceSummary.nextUnsolved.title[lang]}
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-blue-400" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
               </Link>
             )}
 
             {sdSummary.nextLesson && (
               <Link
                 href="/system-design"
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-xs transition hover:border-blue-500/40"
+                className="flex items-center justify-between gap-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3 text-xs transition hover:border-[var(--accent-border)]"
               >
                 <div>
-                  <div className="font-mono text-[11px] text-slate-400">
+                  <div className="font-mono text-[11px] text-[var(--text-secondary)]">
                     {t("dashboardLab.recommendations.nextSystemDesign")}
                   </div>
-                  <div className="mt-0.5 font-medium text-slate-100">
+                  <div className="mt-0.5 font-medium text-[var(--text-primary)]">
                     {t(`systemDesignLab.topics.${sdSummary.nextLesson}.title`)}
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-blue-400" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
               </Link>
             )}
 
             {interviewSummary.nextQuestion && (
               <Link
                 href="/interview"
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-xs transition hover:border-blue-500/40"
+                className="flex items-center justify-between gap-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3 text-xs transition hover:border-[var(--accent-border)]"
               >
                 <div>
-                  <div className="font-mono text-[11px] text-slate-400">
+                  <div className="font-mono text-[11px] text-[var(--text-secondary)]">
                     {t("dashboardLab.recommendations.nextInterview")}
                   </div>
-                  <div className="mt-0.5 font-medium text-slate-100">
+                  <div className="mt-0.5 font-medium text-[var(--text-primary)]">
                     {interviewSummary.nextQuestion.title[lang]}
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-blue-400" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
               </Link>
             )}
 
             {!practiceSummary.nextUnsolved &&
               !sdSummary.nextLesson &&
               !interviewSummary.nextQuestion && (
-                <p className="text-xs text-emerald-300">
+                <p className="text-xs text-emerald-700">
                   {t("dashboardLab.recommendations.allComplete")}
                 </p>
               )}
@@ -597,13 +597,13 @@ export default function DashboardClient({
         </section>
 
         {/* Recent Activity */}
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-200">
+        <section className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--text-primary)]">
             {t("dashboardLab.activity.title")}
           </h2>
 
           {activityFeed.length === 0 ? (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--text-secondary)]">
               {t("dashboardLab.activity.empty")}
             </p>
           ) : (
@@ -612,17 +612,17 @@ export default function DashboardClient({
                 <Link
                   key={item.id}
                   href={item.href}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-xs transition hover:border-slate-700"
+                  className="flex items-center justify-between gap-3 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-4 py-3 text-xs transition hover:border-[var(--border-hairline)]"
                 >
                   <div className="min-w-0">
-                    <div className="font-mono text-[11px] text-blue-300">
+                    <div className="font-mono text-[11px] text-rose-700">
                       {item.label}
                     </div>
-                    <div className="mt-0.5 truncate font-medium text-slate-200">
+                    <div className="mt-0.5 truncate font-medium text-[var(--text-primary)]">
                       {item.detail}
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] text-slate-500">
+                  <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted)]">
                     {new Date(item.dateStr).toLocaleDateString()}
                   </span>
                 </Link>

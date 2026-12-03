@@ -36,9 +36,9 @@ export default function ModuleIntroPage({
   return (
     <div className="w-full max-w-4xl mx-auto py-4 sm:py-8 flex flex-col gap-6">
       {/* Header Card */}
-      <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8 flex flex-col gap-4">
+      <section className="rounded-lg border border-[#242933] bg-[#14171c]/50 p-6 sm:p-8 flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-mono uppercase tracking-wider text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 px-3 py-1 rounded-lg">
+          <span className="text-xs font-mono uppercase tracking-wider text-rose-300 bg-[#e11d48]/10 border border-[#e11d48]/30 px-3 py-1 rounded-lg">
             {t(`intro.${moduleKey}.badge`)}
           </span>
 
@@ -46,13 +46,13 @@ export default function ModuleIntroPage({
             className={`inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-lg border ${
               statusType === "preview"
                 ? "bg-sky-500/10 text-sky-300 border-sky-500/30"
-                : "bg-zinc-800 text-slate-300 border-zinc-700"
+                : "bg-zinc-800 text-zinc-300 border-[#242933]"
             }`}
           >
             {statusType === "preview" ? (
               <Compass className="w-3.5 h-3.5" />
             ) : (
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <Clock className="w-3.5 h-3.5 text-zinc-400" />
             )}
             <span>{statusLabel}</span>
           </span>
@@ -62,25 +62,25 @@ export default function ModuleIntroPage({
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             {t(`intro.${moduleKey}.title`)}
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
             {t(`intro.${moduleKey}.subtitle`)}
           </p>
         </div>
       </section>
 
       {/* Availability Notice */}
-      <section className="rounded-xl border border-zinc-800 bg-slate-900/70 px-5 py-4 flex flex-col gap-1.5">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+      <section className="rounded-md border border-[#242933] bg-[#14171c] px-5 py-4 flex flex-col gap-1.5">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
           {t("intro.statusNoticeLabel")}
         </span>
-        <p className="text-sm text-slate-200 leading-relaxed">
+        <p className="text-sm text-zinc-200 leading-relaxed">
           {t(`intro.${moduleKey}.availability`)}
         </p>
       </section>
 
       {/* Planned Scope */}
-      <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 flex flex-col gap-4">
-        <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400">
+      <section className="rounded-lg border border-[#242933] bg-[#14171c] p-6 flex flex-col gap-4">
+        <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">
           {t("intro.plannedScopeTitle")}
         </h2>
 
@@ -89,9 +89,9 @@ export default function ModuleIntroPage({
             capabilities.map((item, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-3 text-sm text-slate-200 leading-relaxed"
+                className="flex items-start gap-3 text-sm text-zinc-200 leading-relaxed"
               >
-                <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#e11d48] shrink-0 mt-0.5" />
                 <span>{item}</span>
               </li>
             ))}
@@ -102,7 +102,7 @@ export default function ModuleIntroPage({
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <Link
           href="/dsa"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-mono font-semibold transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#e11d48] hover:bg-[#be123c] text-white text-xs sm:text-sm font-mono font-semibold transition-colors"
         >
           <span>{t("intro.ctaDsa")}</span>
           <ArrowRight className="w-4 h-4" />
@@ -110,7 +110,7 @@ export default function ModuleIntroPage({
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-slate-300 hover:text-white text-xs sm:text-sm font-mono transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[#242933] bg-[#14171c] hover:bg-zinc-800 text-zinc-300 hover:text-white text-xs sm:text-sm font-mono transition-colors"
         >
           <span>{t("intro.ctaHome")}</span>
         </Link>

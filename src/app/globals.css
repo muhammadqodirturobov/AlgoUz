@@ -2,22 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Custom CSS Variables ───────────────────────────────────────── */
-:root {
-  --color-bg: theme("colors.slate.950");
-  --color-surface: theme("colors.slate.900");
-  --color-border: theme("colors.slate.800");
-  --color-accent: theme("colors.indigo.500");
+/* ── Hybrid Theme & Semantic Palette Variables ──────────────────── */
+:root,
+.theme-light {
+  --bg-canvas: #fafaf8;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f4f4f2;
+  --bg-sunken: #f1f2ef;
+  --border-hairline: #e4e4e0;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --accent-border: rgba(5, 150, 105, 0.3);
+  --accent-text: #047857;
+
+  /* 6 Semantic Visualization & UI Roles (Light) */
+  --sem-emerald: #059669;
+  --sem-emerald-soft: rgba(5, 150, 105, 0.1);
+  --sem-blue: #2563eb;
+  --sem-blue-soft: rgba(37, 99, 235, 0.1);
+  --sem-violet: #7c3aed;
+  --sem-violet-soft: rgba(124, 58, 237, 0.1);
+  --sem-amber: #d97706;
+  --sem-amber-soft: rgba(217, 119, 6, 0.12);
+  --sem-coral: #e11d48;
+  --sem-coral-soft: rgba(225, 29, 72, 0.1);
+  --sem-teal: #0d9488;
+  --sem-teal-soft: rgba(13, 148, 136, 0.1);
+
+  color-scheme: light;
+}
+
+.theme-dark {
+  --bg-canvas: #0d1015;
+  --bg-surface: #141920;
+  --bg-surface-hover: #1a212b;
+  --bg-sunken: #090c10;
+  --border-hairline: #252c37;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a7b3;
+  --text-muted: #71717a;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-border: rgba(16, 185, 129, 0.35);
+  --accent-text: #34d399;
+
+  /* 6 Semantic Visualization & UI Roles (Dark) */
+  --sem-emerald: #10b981;
+  --sem-emerald-soft: rgba(16, 185, 129, 0.15);
+  --sem-blue: #60a5fa;
+  --sem-blue-soft: rgba(96, 165, 250, 0.14);
+  --sem-violet: #a78bfa;
+  --sem-violet-soft: rgba(167, 139, 250, 0.14);
+  --sem-amber: #fbbf24;
+  --sem-amber-soft: rgba(251, 191, 36, 0.14);
+  --sem-coral: #fb7185;
+  --sem-coral-soft: rgba(251, 113, 133, 0.14);
+  --sem-teal: #2dd4bf;
+  --sem-teal-soft: rgba(45, 212, 191, 0.14);
+
+  color-scheme: dark;
 }
 
 /* ── Base Layer ─────────────────────────────────────────────────── */
 @layer base {
   html {
     @apply scroll-smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
 
   body {
-    @apply bg-slate-950 text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    @apply selection:bg-emerald-500/20 selection:text-emerald-900;
+  }
+
+  .theme-dark {
+    @apply selection:bg-emerald-500/25 selection:text-emerald-100;
   }
 
   /* Subtle scrollbar */
@@ -28,7 +94,8 @@
     @apply bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-slate-700 hover:bg-slate-600;
+    background-color: rgba(113, 113, 122, 0.35);
+    @apply rounded-full hover:bg-zinc-500/60;
   }
 }
 
@@ -39,7 +106,7 @@
     to   { opacity: 1; }
   }
   @keyframes slide-in-from-top {
-    from { transform: translateY(-6px); }
+    from { transform: translateY(-4px); }
     to   { transform: translateY(0); }
   }
 

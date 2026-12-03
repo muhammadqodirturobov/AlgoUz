@@ -172,6 +172,52 @@ export function writeScopedInterviewProgress(
   writeJson(getInterviewProgressKey(userId), state, storage);
 }
 
+export const DSA_LESSONS_PROGRESS_KEY = "algouz_dsa_lessons_v1";
+
+export interface DsaLessonsProgressState {
+  completedSlugs: string[];
+  lastLessonSlug: string | null;
+}
+
+export const EMPTY_DSA_LESSONS_PROGRESS: DsaLessonsProgressState = {
+  completedSlugs: [],
+  lastLessonSlug: null,
+};
+
+export function getDsaLessonsProgressKey(userId: string | null): string {
+  if (userId === null) return `${DSA_LESSONS_PROGRESS_KEY}:guest`;
+  if (!isValidUserId(userId)) {
+    throw new Error(`Invalid authenticated user ID: ${String(userId)}`);
+  }
+  return `${DSA_LESSONS_PROGRESS_KEY}:user:${userId}`;
+}
+
+export function readScopedDsaLessonsProgress(
+  userId: string | null,
+  storage = defaultStorage()
+): DsaLessonsProgressState {
+  const parsed = readJson<Partial<DsaLessonsProgressState>>(
+    getDsaLessonsProgressKey(userId),
+    {},
+    storage
+  );
+  return {
+    completedSlugs: Array.isArray(parsed.completedSlugs)
+      ? parsed.completedSlugs.filter((s): s is string => typeof s === "string")
+      : [],
+    lastLessonSlug:
+      typeof parsed.lastLessonSlug === "string" ? parsed.lastLessonSlug : null,
+  };
+}
+
+export function writeScopedDsaLessonsProgress(
+  userId: string | null,
+  state: DsaLessonsProgressState,
+  storage = defaultStorage()
+): void {
+  writeJson(getDsaLessonsProgressKey(userId), state, storage);
+}
+
 function readJson<T>(key: string, fallback: T, storage = defaultStorage()): T {
   if (!storage) return fallback;
   try {

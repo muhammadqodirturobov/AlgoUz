@@ -12,20 +12,20 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        mono: [
+          "var(--font-jetbrains-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
+        ],
       },
       colors: {
-        // Extend slate with even deeper bg tokens
-        slate: {
-          950: "#0b0f1a",
+        brand: {
+          500: "#10b981",
+          600: "#059669",
+          700: "#047857",
         },
-      },
-      borderRadius: {
-        "2xl": "1rem",
-        "3xl": "1.5rem",
-      },
-      boxShadow: {
-        "glow-indigo": "0 0 20px 0 rgba(99, 102, 241, 0.25)",
       },
       animation: {
         "spin-slow": "spin 3s linear infinite",

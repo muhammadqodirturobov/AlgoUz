@@ -179,10 +179,10 @@ function getCellStyle(
       animClass: "animate-visit",
     };
   if (walls.has(k))
-    return { colours: "bg-slate-950 border-slate-800", animClass: "" };
+    return { colours: "bg-[#0d1015] border-[#252c37]", animClass: "" };
 
   return {
-    colours: "bg-slate-800 border-slate-700 hover:bg-slate-700",
+    colours: "bg-[#242933] border-[#252c37] hover:bg-slate-700",
     animClass: "",
   };
 }
@@ -364,14 +364,14 @@ export default function PathfindingVisualizer() {
   const bannerBorder =
     status === "done"    ? "border-emerald-700/40 bg-emerald-950/40" :
     status === "no-path" ? "border-red-700/40 bg-red-950/40" :
-    status === "running" ? "border-indigo-700/40 bg-indigo-950/30" :
-                           "border-slate-700 bg-slate-900/70";
+    status === "running" ? "border-[#10b981]/35 bg-[#10b981]/10" :
+                           "border-[#252c37] bg-[#141920]";
 
   const bannerIcon =
     status === "done"    ? "text-emerald-400" :
     status === "no-path" ? "text-red-400" :
-    status === "running" ? "text-indigo-400" :
-                           "text-slate-400";
+    status === "running" ? "text-[#10b981]" :
+                           "text-zinc-400";
 
   return (
     <div className="w-full max-w-5xl mx-auto flex flex-col gap-5">
@@ -382,7 +382,7 @@ export default function PathfindingVisualizer() {
         <button
           onClick={handleVisualize}
           disabled={status === "running"}
-          className="flex items-center gap-2 px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-indigo-900/30 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+          className="flex items-center gap-2 px-5 py-2 rounded-lg bg-[#10b981] hover:bg-[#059669] text-white text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg  focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
         >
           <Play className="w-4 h-4" />
           {t("pathfinding.visualizeDijkstra")}
@@ -392,7 +392,7 @@ export default function PathfindingVisualizer() {
         <button
           onClick={handleMaze}
           disabled={status === "running"}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 text-sm hover:text-white hover:border-slate-600 transition-colors disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#252c37] bg-[#141920] text-zinc-300 text-sm hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
         >
           <Shuffle className="w-4 h-4" />
           {t("pathfinding.randomMaze")}
@@ -401,7 +401,7 @@ export default function PathfindingVisualizer() {
         {/* Clear path */}
         <button
           onClick={handleClearPath}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 text-sm hover:text-white hover:border-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#252c37] bg-[#141920] text-zinc-300 text-sm hover:text-white hover:border-zinc-600 transition-colors focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
         >
           <Trash2 className="w-4 h-4" />
           {t("pathfinding.clearPath")}
@@ -410,7 +410,7 @@ export default function PathfindingVisualizer() {
         {/* Reset grid */}
         <button
           onClick={handleReset}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 text-sm hover:text-white hover:border-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#252c37] bg-[#141920] text-zinc-300 text-sm hover:text-white hover:border-zinc-600 transition-colors focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
         >
           <RotateCcw className="w-4 h-4" />
           {t("pathfinding.resetGrid")}
@@ -418,11 +418,11 @@ export default function PathfindingVisualizer() {
       </div>
 
       {/* ── Legend ───────────────────────────────────────────────────────── */}
-      <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-slate-500">
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-zinc-500">
         {[
           { bg: "bg-emerald-500",  label: t("pathfinding.legendStart") },
           { bg: "bg-red-500",      label: t("pathfinding.legendTarget") },
-          { bg: "bg-slate-950 border border-slate-700", label: t("pathfinding.legendWall") },
+          { bg: "bg-[#0d1015] border border-[#252c37]", label: t("pathfinding.legendWall") },
           { bg: "bg-cyan-600",     label: t("pathfinding.legendVisited") },
           { bg: "bg-yellow-400",   label: t("pathfinding.legendShortestPath") },
         ].map(({ bg, label }) => (
@@ -431,14 +431,14 @@ export default function PathfindingVisualizer() {
             {label}
           </span>
         ))}
-        <span className="ml-auto text-slate-600 italic">
+        <span className="ml-auto text-zinc-600 italic">
           {t("pathfinding.drawHint")}
         </span>
       </div>
 
       {/* ── Grid ─────────────────────────────────────────────────────────── */}
       <div
-        className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/50 p-2 cursor-crosshair"
+        className="overflow-x-auto rounded-md border border-[#252c37] bg-[#141920] p-2 cursor-crosshair"
         onMouseLeave={() => { isDrawing.current = false; }}
       >
         <div
@@ -469,10 +469,10 @@ export default function PathfindingVisualizer() {
 
       {/* ── Bilingual explanation banner ──────────────────────────────────── */}
       <div
-        className={`min-h-[56px] flex items-start gap-3 px-4 py-3 rounded-xl border transition-colors duration-300 ${bannerBorder}`}
+        className={`min-h-[56px] flex items-start gap-3 px-4 py-3 rounded-md border transition-colors duration-300 ${bannerBorder}`}
       >
         <ChevronRight className={`w-4 h-4 mt-0.5 shrink-0 ${bannerIcon}`} />
-        <p className="text-sm text-slate-200 leading-relaxed">
+        <p className="text-sm text-zinc-200 leading-relaxed">
           {explanationText}
         </p>
       </div>

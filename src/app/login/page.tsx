@@ -32,7 +32,7 @@ export default async function LoginPage({
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-slate-950 px-4 py-12">
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[var(--bg-canvas)] px-4 py-12">
       <LoginForm
         nextPath={nextPath}
         initialError={

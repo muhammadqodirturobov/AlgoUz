@@ -16,7 +16,7 @@ const BAR_COLORS: Record<string, { bg: string; border: string }> = {
   pivot:     { bg: "bg-purple-500",  border: "border-purple-400" },
   overwrite: { bg: "bg-sky-400",     border: "border-sky-300" },
   done:      { bg: "bg-emerald-500", border: "border-emerald-400" },
-  default:   { bg: "bg-indigo-500",  border: "border-indigo-400" },
+  default:   { bg: "bg-[#10b981]",  border: "border-[#10b981]" },
 };
 
 function getBarColor(

@@ -7,12 +7,12 @@ const KIND_COLORS: Record<
   DiagramNode["kind"],
   { fill: string; stroke: string; text: string }
 > = {
-  client: { fill: "#0f172a", stroke: "#3b82f6", text: "#93c5fd" },
-  lb: { fill: "#0f172a", stroke: "#06b6d4", text: "#67e8f9" },
-  server: { fill: "#0f172a", stroke: "#6366f1", text: "#c7d2fe" },
-  cache: { fill: "#0f172a", stroke: "#10b981", text: "#6ee7b7" },
-  db: { fill: "#0f172a", stroke: "#f59e0b", text: "#fcd34d" },
-  queue: { fill: "#0f172a", stroke: "#a855f7", text: "#d8b4fe" },
+  client: { fill: "#141920", stroke: "#3b82f6", text: "#bae6fd" },
+  lb: { fill: "#141920", stroke: "#8b5cf6", text: "#ddd6fe" },
+  server: { fill: "#141920", stroke: "#14b8a6", text: "#99f6e4" },
+  cache: { fill: "#141920", stroke: "#10b981", text: "#a7f3d0" },
+  db: { fill: "#141920", stroke: "#f59e0b", text: "#fde68a" },
+  queue: { fill: "#141920", stroke: "#fb7185", text: "#fecdd3" },
 };
 
 export default function ArchitectureDiagramSvg({
@@ -31,9 +31,9 @@ export default function ArchitectureDiagramSvg({
   const boxH = 40;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+    <div className="rounded-md border border-[#242933] bg-[#090b0e] p-4">
       {title && (
-        <div className="mb-3 font-mono text-xs font-semibold text-slate-300">
+        <div className="mb-3 font-mono text-xs font-semibold text-zinc-300">
           {title}
         </div>
       )}
@@ -53,7 +53,7 @@ export default function ArchitectureDiagramSvg({
               refY="4"
               orient="auto"
             >
-              <path d="M0,1 L7,4 L0,7 Z" fill="#64748b" />
+              <path d="M0,1 L7,4 L0,7 Z" fill="#71717a" />
             </marker>
           </defs>
 
@@ -66,7 +66,16 @@ export default function ArchitectureDiagramSvg({
             const x2 = to.x;
             const y2 = to.y + boxH / 2;
             const mx = (x1 + x2) / 2;
-            const my = (y1 + y2) / 2 - 6;
+            const isUpward = y2 < y1;
+            const isDownward = y2 > y1;
+            const my = isUpward
+              ? (y1 + y2) / 2 - 10
+              : isDownward
+              ? (y1 + y2) / 2 + 16
+              : (y1 + y2) / 2 - 8;
+
+            const labelText = edge.label ?? "";
+            const pillW = Math.max(40, labelText.length * 6.2 + 10);
 
             return (
               <g key={`${edge.from}-${edge.to}-${idx}`}>
@@ -75,21 +84,33 @@ export default function ArchitectureDiagramSvg({
                   y1={y1}
                   x2={x2}
                   y2={y2}
-                  stroke="#475569"
-                  strokeWidth="1.75"
+                  stroke="#52525b"
+                  strokeWidth="1.5"
                   markerEnd="url(#sd-arrow)"
                 />
                 {edge.label && (
-                  <text
-                    x={mx}
-                    y={my}
-                    textAnchor="middle"
-                    fill="#94a3b8"
-                    fontSize="10"
-                    fontFamily="monospace"
-                  >
-                    {edge.label}
-                  </text>
+                  <g>
+                    <rect
+                      x={mx - pillW / 2}
+                      y={my - 10}
+                      width={pillW}
+                      height={14}
+                      rx="3"
+                      fill="#090b0e"
+                      stroke="#242933"
+                      strokeWidth="0.75"
+                    />
+                    <text
+                      x={mx}
+                      y={my}
+                      textAnchor="middle"
+                      fill="#a1a1aa"
+                      fontSize="9.5"
+                      fontFamily="monospace"
+                    >
+                      {edge.label}
+                    </text>
+                  </g>
                 )}
               </g>
             );
@@ -102,7 +123,7 @@ export default function ArchitectureDiagramSvg({
                 <rect
                   width={boxW}
                   height={boxH}
-                  rx="8"
+                  rx="6"
                   fill={c.fill}
                   stroke={c.stroke}
                   strokeWidth="1.5"

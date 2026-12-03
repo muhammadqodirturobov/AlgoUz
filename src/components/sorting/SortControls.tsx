@@ -40,14 +40,14 @@ export default function SortControls({
   const isDone = playState === "done";
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-3 border-t border-slate-800">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-3 border-t border-[#252c37]">
       {/* Left — playback controls */}
       <div className="flex items-center gap-2">
         {/* Shuffle */}
         <button
           onClick={onShuffle}
           title="New random array"
-          className="p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-400 hover:text-white hover:border-slate-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+          className="p-2 rounded-lg border border-[#252c37] bg-[#141920] text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
         >
           <Shuffle className="w-4 h-4" />
         </button>
@@ -57,7 +57,7 @@ export default function SortControls({
           onClick={onReset}
           title="Reset"
           disabled={playState === "idle"}
-          className="p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-400 hover:text-white hover:border-slate-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+          className="p-2 rounded-lg border border-[#252c37] bg-[#141920] text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
         >
           <RotateCcw className="w-4 h-4" />
         </button>
@@ -67,7 +67,7 @@ export default function SortControls({
           onClick={onStep}
           title="Step forward"
           disabled={isPlaying || isDone}
-          className="p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-400 hover:text-white hover:border-slate-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+          className="p-2 rounded-lg border border-[#252c37] bg-[#141920] text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
         >
           <SkipForward className="w-4 h-4" />
         </button>
@@ -76,7 +76,7 @@ export default function SortControls({
         <button
           onClick={isPlaying ? onPause : onPlay}
           disabled={isDone}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#10b981] hover:bg-[#059669] text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
         >
           {isPlaying ? (
             <><Pause className="w-4 h-4" /> Pause</>
@@ -87,7 +87,7 @@ export default function SortControls({
 
         {/* Step counter */}
         {stepCount > 0 && (
-          <span className="text-xs text-slate-500 tabular-nums">
+          <span className="text-xs text-zinc-500 tabular-nums">
             {stepCount} steps
           </span>
         )}
@@ -97,8 +97,8 @@ export default function SortControls({
       <div className="flex items-center gap-5 flex-wrap">
         {/* Speed */}
         <div className="flex items-center gap-2">
-          <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-          <span className="text-xs text-slate-400 w-8">Speed</span>
+          <ChevronRight className="w-3.5 h-3.5 text-zinc-500" />
+          <span className="text-xs text-zinc-400 w-8">Speed</span>
           <input
             type="range"
             min={1}
@@ -106,16 +106,16 @@ export default function SortControls({
             step={1}
             value={speed}
             onChange={(e) => onSpeedChange(Number(e.target.value))}
-            className="w-24 accent-indigo-500 cursor-pointer"
+            className="w-24 accent-[#10b981] cursor-pointer"
           />
-          <span className="text-xs text-indigo-400 w-8 tabular-nums">
+          <span className="text-xs text-[#10b981] w-8 tabular-nums">
             {SPEED_LABELS[speed]}
           </span>
         </div>
 
         {/* Array size */}
         <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-400 w-16">Array size</span>
+          <span className="text-xs text-zinc-400 w-16">Array size</span>
           <input
             type="range"
             min={10}
@@ -124,9 +124,9 @@ export default function SortControls({
             value={arraySize}
             onChange={(e) => onArraySizeChange(Number(e.target.value))}
             disabled={playState !== "idle"}
-            className="w-24 accent-indigo-500 cursor-pointer disabled:opacity-40"
+            className="w-24 accent-[#10b981] cursor-pointer disabled:opacity-40"
           />
-          <span className="text-xs text-indigo-400 w-6 tabular-nums">
+          <span className="text-xs text-[#10b981] w-6 tabular-nums">
             {arraySize}
           </span>
         </div>

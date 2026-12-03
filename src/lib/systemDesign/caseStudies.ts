@@ -88,11 +88,11 @@ export const SYSTEM_DESIGN_CASE_STUDIES: Record<string, SystemDesignCaseStudy> =
         en: "URL Shortener Architecture",
       },
       nodes: [
-        { id: "c", label: { uz: "Mijoz", ru: "Клиент", en: "Client" }, x: 30, y: 80, kind: "client" },
-        { id: "lb", label: { uz: "Load Balancer", ru: "Балансировщик", en: "Load Balancer" }, x: 170, y: 80, kind: "lb" },
-        { id: "api", label: { uz: "API Server", ru: "API-сервер", en: "API Server" }, x: 320, y: 80, kind: "server" },
-        { id: "cache", label: { uz: "Redis Kesh", ru: "Redis Кэш", en: "Redis Cache" }, x: 470, y: 30, kind: "cache" },
-        { id: "db", label: { uz: "SQL / KV Baza", ru: "SQL / KV БД", en: "SQL / KV DB" }, x: 470, y: 130, kind: "db" },
+        { id: "c", label: { uz: "Mijoz", ru: "Клиент", en: "Client" }, x: 16, y: 80, kind: "client" },
+        { id: "lb", label: { uz: "Load Balancer", ru: "Балансировщик", en: "Load Balancer" }, x: 152, y: 80, kind: "lb" },
+        { id: "api", label: { uz: "API Server", ru: "API-сервер", en: "API Server" }, x: 288, y: 80, kind: "server" },
+        { id: "cache", label: { uz: "Redis Kesh", ru: "Redis Кэш", en: "Redis Cache" }, x: 486, y: 26, kind: "cache" },
+        { id: "db", label: { uz: "SQL / KV Baza", ru: "SQL / KV БД", en: "SQL / KV DB" }, x: 486, y: 134, kind: "db" },
       ],
       edges: [
         { from: "c", to: "lb" },

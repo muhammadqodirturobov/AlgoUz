@@ -26,7 +26,15 @@ import {
   writeScopedSavedProblems,
   writeScopedSystemDesignProgress,
   writeScopedInterviewProgress,
+  getDsaLessonsProgressKey,
+  readScopedDsaLessonsProgress,
+  writeScopedDsaLessonsProgress,
 } from "../src/lib/storageIsolation.ts";
+import {
+  DSA_GUIDED_LESSONS,
+  getAdjacentDsaLessons,
+  getDsaLesson,
+} from "../src/lib/dsa/lessons.ts";
 import { INTERVIEW_QUESTIONS } from "../src/lib/interview/questions.ts";
 import { CODING_INTERVIEW_SETS } from "../src/lib/interview/tracks.ts";
 import { getProblemBySlug } from "../src/lib/practice/problems.ts";
@@ -245,4 +253,46 @@ test("Interview progress isolation and question/coding-set integrity", () => {
       assert.ok(getProblemBySlug(slug), `Missing practice problem for slug: ${slug}`);
     }
   }
+});
+
+test("Guided DSA 6-lesson progression and account-scoped lesson completion persistence", () => {
+  assert.equal(DSA_GUIDED_LESSONS.length, 6);
+  for (let i = 0; i < DSA_GUIDED_LESSONS.length; i++) {
+    const lesson = DSA_GUIDED_LESSONS[i];
+    assert.equal(lesson.order, i + 1);
+    assert.ok(getDsaLesson(lesson.slug));
+    assert.ok(getProblemBySlug(lesson.slug));
+    for (const pre of lesson.prerequisites) {
+      assert.ok(getDsaLesson(pre), `Unknown prerequisite ${pre}`);
+    }
+  }
+
+  const firstAdj = getAdjacentDsaLessons("two-sum-indices");
+  assert.equal(firstAdj.prev, null);
+  assert.equal(firstAdj.next?.slug, "binary-search-index");
+
+  const lastAdj = getAdjacentDsaLessons("climbing-stairs-ways");
+  assert.equal(lastAdj.prev?.slug, "merge-overlapping-intervals");
+  assert.equal(lastAdj.next, null);
+
+  // Scoped storage isolation across User A, Guest, and User B
+  const storage = createMemoryStorage();
+  const userA = "user-aaa-111";
+  const userB = "user-bbb-222";
+
+  writeScopedDsaLessonsProgress(
+    userA,
+    {
+      completedSlugs: ["two-sum-indices", "binary-search-index"],
+      lastLessonSlug: "binary-search-index",
+    },
+    storage
+  );
+
+  assert.deepEqual(readScopedDsaLessonsProgress(null, storage).completedSlugs, []);
+  assert.deepEqual(readScopedDsaLessonsProgress(userB, storage).completedSlugs, []);
+  const loadedA = readScopedDsaLessonsProgress(userA, storage);
+  assert.deepEqual(loadedA.completedSlugs, ["two-sum-indices", "binary-search-index"]);
+  assert.equal(loadedA.lastLessonSlug, "binary-search-index");
+  assert.throws(() => getDsaLessonsProgressKey("   "), /Invalid authenticated user ID/);
 });

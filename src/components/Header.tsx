@@ -269,21 +269,21 @@ export default function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-zinc-800 bg-slate-950/90 backdrop-blur-md">
-        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 max-w-[1536px] mx-auto">
+      <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 select-none shrink-0">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 shadow-lg shadow-indigo-900/40">
-              <Cpu className="w-4 h-4 text-white" strokeWidth={2.5} />
+          <Link href="/" className="flex shrink-0 select-none items-center gap-2.5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--accent)]">
+              <Cpu className="h-4 w-4 text-white" strokeWidth={2.25} />
             </div>
             <div className="leading-none">
-              <span className="text-lg font-bold tracking-tight text-white">
+              <span className="text-base font-bold tracking-tight text-[var(--text-primary)]">
                 Algo
               </span>
-              <span className="text-lg font-bold tracking-tight text-indigo-400">
+              <span className="text-base font-bold tracking-tight text-[var(--accent)]">
                 UZ
               </span>
-              <p className="text-[10px] text-slate-500 font-medium mt-0.5 hidden sm:block">
+              <p className="mt-0.5 hidden text-[10px] font-medium text-[var(--text-muted)] sm:block">
                 {t.tagline}
               </p>
             </div>
@@ -292,7 +292,7 @@ export default function Header({
           {/* Desktop Primary Navigation (7 routes, inline at xl+) */}
           <nav
             aria-label={tc("nav.ariaLabel")}
-            className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0"
+            className="hidden h-full shrink-0 items-center gap-1 xl:flex"
           >
             {NAV_ROUTES.map(({ href, labelKey }) => {
               const isActive =
@@ -301,10 +301,10 @@ export default function Header({
                 <Link
                   key={href}
                   href={href}
-                  className={`px-2 2xl:px-3 py-1.5 rounded-lg text-xs font-mono font-medium whitespace-nowrap transition-colors duration-150 ${
+                  className={`relative flex h-full items-center whitespace-nowrap px-2.5 text-xs font-medium transition-colors duration-150 2xl:px-3 ${
                     isActive
-                      ? "bg-indigo-600/20 text-indigo-300 border border-indigo-500/40"
-                      : "text-slate-400 hover:text-white hover:bg-zinc-900 border border-transparent"
+                      ? "font-semibold text-[var(--text-primary)] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[var(--accent)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {tc(labelKey)}
@@ -314,25 +314,25 @@ export default function Header({
           </nav>
 
           {/* Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Category Dropdown (hidden on narrow mobile to prevent header overflow) */}
-          <div className="relative hidden md:block shrink-0" ref={dropdownRef}>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Category Dropdown */}
+          <div className="relative hidden shrink-0 md:block" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen((o) => !o)}
               aria-haspopup="listbox"
               aria-expanded={dropdownOpen}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs sm:text-sm text-slate-300 hover:border-indigo-500 hover:text-white transition-all duration-150 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-2.5 text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
             >
-              <span className="hidden 2xl:inline text-slate-500 text-xs font-medium mr-0.5">
+              <span className="mr-0.5 hidden text-xs font-medium text-[var(--text-muted)] 2xl:inline">
                 {t.categories}:
               </span>
-              <span className="max-w-[115px] 2xl:max-w-[140px] truncate">
+              <span className="max-w-[115px] truncate 2xl:max-w-[140px]">
                 {selectedCategory
                   ? t.cats[selectedCategory]
                   : t.selectCategory}
               </span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                className={`h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform duration-150 ${
                   dropdownOpen ? "rotate-180" : ""
                 }`}
               />
@@ -341,7 +341,7 @@ export default function Header({
             {dropdownOpen && (
               <div
                 role="listbox"
-                className="absolute right-0 mt-1.5 w-56 rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/60 py-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                className="animate-in fade-in slide-in-from-top-2 duration-150 absolute right-0 z-50 mt-1.5 w-56 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-1 shadow-lg"
               >
                 {CATEGORY_KEYS.map((cat) => (
                   <button
@@ -349,10 +349,10 @@ export default function Header({
                     role="option"
                     aria-selected={selectedCategory === cat}
                     onClick={() => handleSelect(cat)}
-                    className={`w-full text-left px-4 py-2 text-xs sm:text-sm transition-colors duration-100 ${
+                    className={`w-full px-3.5 py-2 text-left text-xs transition-colors ${
                       selectedCategory === cat
-                        ? "bg-indigo-600/20 text-indigo-300 font-medium"
-                        : "text-slate-300 hover:bg-zinc-800 hover:text-white"
+                        ? "bg-[var(--accent-soft)] font-medium text-[var(--accent-text)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {t.cats[cat]}
@@ -369,12 +369,12 @@ export default function Header({
               aria-haspopup="listbox"
               aria-expanded={langDropdownOpen}
               title={t.switchLanguageTitle}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 text-xs sm:text-sm text-slate-300 hover:border-indigo-500 hover:text-white transition-all duration-150 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-2.5 text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
             >
-              <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
               <span className="font-medium">{t.languages[lang]}</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                className={`h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform duration-150 ${
                   langDropdownOpen ? "rotate-180" : ""
                 }`}
               />
@@ -383,7 +383,7 @@ export default function Header({
             {langDropdownOpen && (
               <div
                 role="listbox"
-                className="absolute right-0 mt-1.5 w-36 rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl shadow-black/60 py-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                className="animate-in fade-in slide-in-from-top-2 duration-150 absolute right-0 z-50 mt-1.5 w-36 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-1 shadow-lg"
               >
                 {SUPPORTED_LANGS.map((code: Lang) => (
                   <button
@@ -394,14 +394,14 @@ export default function Header({
                       setLang(code);
                       setLangDropdownOpen(false);
                     }}
-                    className={`w-full text-left px-3.5 py-2 text-xs sm:text-sm flex items-center justify-between transition-colors duration-100 ${
+                    className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-xs transition-colors ${
                       lang === code
-                        ? "bg-indigo-600/20 text-indigo-300 font-medium"
-                        : "text-slate-300 hover:bg-zinc-800 hover:text-white"
+                        ? "bg-[var(--accent-soft)] font-medium text-[var(--accent-text)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     <span>{t.languages[code]}</span>
-                    <span className="text-[10px] font-mono uppercase text-slate-500">
+                    <span className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
                       {code}
                     </span>
                   </button>
@@ -414,10 +414,10 @@ export default function Header({
           {user ? (
             <button
               onClick={() => setAuthModalOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs sm:text-sm font-mono text-emerald-300 transition-all shadow-sm whitespace-nowrap shrink-0"
+              className="flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 font-mono text-xs text-[var(--accent-text)] transition-colors hover:opacity-90"
             >
-              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <span className="max-w-[120px] truncate">
+              <div className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
+              <span className="max-w-[110px] truncate">
                 {user.email?.split("@")[0] || t.auth.student}
               </span>
             </button>
@@ -427,10 +427,10 @@ export default function Header({
                 setAuthMsg(null);
                 setAuthModalOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/50 text-xs sm:text-sm font-medium text-indigo-200 hover:text-white transition-all duration-150 shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
             >
-              <UserIcon className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-              <span className="font-mono text-xs whitespace-nowrap">{t.auth.signIn}</span>
+              <UserIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+              <span className="whitespace-nowrap">{t.auth.signIn}</span>
             </button>
           )}
           {/* Mobile & Tablet Navigation Toggle */}
@@ -441,12 +441,12 @@ export default function Header({
             aria-label={
               mobileMenuOpen ? tc("nav.closeMenu") : tc("nav.openMenu")
             }
-            className="xl:hidden p-2 rounded-lg border border-zinc-700 bg-zinc-900 text-slate-300 hover:border-indigo-500 hover:text-white transition-colors shrink-0"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] xl:hidden"
           >
             {mobileMenuOpen ? (
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             ) : (
-              <Menu className="w-4 h-4" />
+              <Menu className="h-4 w-4" />
             )}
           </button>
         </div>
@@ -456,7 +456,7 @@ export default function Header({
         {mobileMenuOpen && (
           <nav
             aria-label={tc("nav.ariaLabel")}
-            className="xl:hidden border-t border-zinc-800 bg-slate-950 px-4 py-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5"
+            className="grid grid-cols-2 gap-1.5 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:grid-cols-4 xl:hidden"
           >
             {NAV_ROUTES.map(({ href, labelKey }) => {
               const isActive =
@@ -466,10 +466,10 @@ export default function Header({
                   key={href}
                   href={href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2 rounded-lg text-xs font-mono font-medium text-center transition-colors ${
+                  className={`rounded-md border px-3 py-2 text-center text-xs font-medium transition-colors ${
                     isActive
-                      ? "bg-indigo-600/20 text-indigo-300 border border-indigo-500/40"
-                      : "text-slate-300 hover:text-white bg-zinc-900/60 border border-zinc-800"
+                      ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-sunken)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {tc(labelKey)}
@@ -482,23 +482,23 @@ export default function Header({
 
       {/* ── Student Account / Supabase Auth Modal ───────────────────────── */}
       {authModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="relative w-full max-w-md rounded-2xl bg-zinc-950 border border-zinc-800 p-6 shadow-2xl flex flex-col gap-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="relative flex w-full max-w-md flex-col gap-5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-2xl">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white shadow-md">
-                  <UserIcon className="w-4 h-4" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--accent)] text-white">
+                  <UserIcon className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
                     {user
                       ? tc("authModal.profileTitle")
                       : authMode === "signin"
                       ? tc("authModal.signInTitle")
                       : tc("authModal.signUpTitle")}
                   </h3>
-                  <p className="text-[11px] font-mono text-indigo-300">
+                  <p className="font-mono text-[11px] text-[var(--text-secondary)]">
                     {tc("authModal.subtitle")}
                   </p>
                 </div>
@@ -506,37 +506,37 @@ export default function Header({
 
               <button
                 onClick={() => setAuthModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                className="rounded-md p-1 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
               >
-                <X className="w-4 h-4" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Authenticated View */}
             {user ? (
               <div className="flex flex-col gap-4">
-                <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 flex flex-col gap-1.5">
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
+                <div className="flex flex-col gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-4">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
                     {tc("authModal.activeAccount")}
                   </span>
-                  <span className="text-sm font-mono font-bold text-white break-all">
+                  <span className="break-all font-mono text-sm font-bold text-[var(--text-primary)]">
                     {user.email}
                   </span>
-                  <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5 mt-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
                     {tc("authModal.cloudSyncActive")}
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                <p className="font-sans text-xs leading-relaxed text-[var(--text-secondary)]">
                   {tc("authModal.cloudSyncDesc")}
                 </p>
 
                 <button
                   onClick={handleSignOut}
-                  className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 font-mono text-xs font-semibold transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-md border border-rose-500/40 bg-rose-500/10 py-2.5 font-mono text-xs font-semibold text-rose-600 dark:text-rose-300 transition-colors hover:bg-rose-500/20"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="h-4 w-4" />
                   <span>{tc("auth.signOut")}</span>
                 </button>
               </div>
@@ -544,17 +544,17 @@ export default function Header({
               /* Unauthenticated View: Sign In / Sign Up */
               <div className="flex flex-col gap-4">
                 {/* Mode Selector Tabs */}
-                <div className="grid grid-cols-2 p-1 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono">
+                <div className="grid grid-cols-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-1 font-mono text-xs">
                   <button
                     type="button"
                     onClick={() => {
                       setAuthMode("signin");
                       setAuthMsg(null);
                     }}
-                    className={`py-1.5 rounded-lg transition-all ${
+                    className={`rounded py-1.5 transition-colors ${
                       authMode === "signin"
-                        ? "bg-indigo-600 text-white font-bold shadow"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-[var(--accent)] font-semibold text-white"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {tc("authModal.signInTab")}
@@ -565,10 +565,10 @@ export default function Header({
                       setAuthMode("signup");
                       setAuthMsg(null);
                     }}
-                    className={`py-1.5 rounded-lg transition-all ${
+                    className={`rounded py-1.5 transition-colors ${
                       authMode === "signup"
-                        ? "bg-indigo-600 text-white font-bold shadow"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-[var(--accent)] font-semibold text-white"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {tc("authModal.signUpTab")}
@@ -579,9 +579,9 @@ export default function Header({
                 <button
                   onClick={handleGoogleOAuth}
                   type="button"
-                  className="flex items-center justify-center gap-2.5 w-full py-2.5 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-slate-200 hover:text-white transition-all shadow-sm"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
                 >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4" viewBox="0 0 24 24">
                     <path
                       fill="#4285F4"
                       d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
@@ -604,8 +604,8 @@ export default function Header({
 
                 {/* Divider */}
                 <div className="relative flex items-center justify-center">
-                  <div className="border-t border-zinc-800 w-full" />
-                  <span className="bg-zinc-950 px-2 text-[10px] font-mono uppercase text-slate-500 absolute">
+                  <div className="w-full border-t border-[var(--border-hairline)]" />
+                  <span className="absolute bg-[var(--bg-surface)] px-2 font-mono text-[10px] uppercase text-[var(--text-muted)]">
                     {tc("authModal.orWithEmail")}
                   </span>
                 </div>
@@ -616,33 +616,33 @@ export default function Header({
                   className="flex flex-col gap-3"
                 >
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
+                    <Mail className="absolute left-3 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={tc("authModal.emailPlaceholder")}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                      className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] py-2 pl-9 pr-3 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
                     />
                   </div>
 
                   <div className="relative">
-                    <KeyRound className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
+                    <KeyRound className="absolute left-3 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
                     <input
                       type="password"
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                      className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] py-2 pl-9 pr-3 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={authLoading}
-                    className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-mono font-semibold text-white transition-all shadow-lg shadow-indigo-900/30 disabled:opacity-50"
+                    className="w-full rounded-md bg-[var(--accent)] py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
                   >
                     {authLoading ? (
                       <span>...</span>
@@ -658,7 +658,7 @@ export default function Header({
                       type="button"
                       onClick={handleResendVerification}
                       disabled={authLoading}
-                      className="w-full py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-mono text-indigo-300 transition-colors disabled:opacity-50"
+                      className="w-full rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] py-2 font-mono text-xs text-[var(--accent-text)] transition-colors hover:opacity-90 disabled:opacity-50"
                     >
                       {tc("authModal.resendVerification")}
                     </button>
@@ -667,16 +667,16 @@ export default function Header({
 
                 {authMsg && (
                   <div
-                    className={`flex items-start gap-2 p-2.5 rounded-xl text-xs font-mono border animate-in fade-in ${
+                    className={`animate-in fade-in flex items-start gap-2 rounded-md border p-2.5 font-mono text-xs ${
                       authMsg.type === "success"
-                        ? "bg-emerald-950/60 border-emerald-500/40 text-emerald-300"
-                        : "bg-rose-950/60 border-rose-500/40 text-rose-300"
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                        : "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300"
                     }`}
                   >
                     {authMsg.type === "success" ? (
-                      <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                     ) : (
-                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
                     )}
                     <span className="leading-snug">{authMsg.text}</span>
                   </div>

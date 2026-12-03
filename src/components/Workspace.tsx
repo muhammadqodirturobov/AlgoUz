@@ -26,7 +26,7 @@ export default function Workspace({ selectedCategory }: WorkspaceProps) {
         <SortingVisualizer />
       ) : selectedCategory ? (
         /* Generic placeholder for future categories */
-        <div className="w-full max-w-4xl h-[480px] rounded-2xl border border-slate-800 bg-slate-900/50 flex flex-col items-center justify-center gap-4 relative overflow-hidden">
+        <div className="w-full max-w-4xl h-[480px] rounded-lg border border-[#252c37] bg-[#141920] flex flex-col items-center justify-center gap-4 relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.04]"
             style={{
@@ -36,7 +36,7 @@ export default function Workspace({ selectedCategory }: WorkspaceProps) {
             }}
           />
           <div className="relative flex flex-col items-center gap-3 text-center px-4">
-            <p className="text-slate-500 text-sm">
+            <p className="text-zinc-500 text-sm">
               <span className="text-white font-semibold">{t.cats[selectedCategory]}</span>
               {" "}visualizer — coming soon.
             </p>
@@ -46,16 +46,16 @@ export default function Workspace({ selectedCategory }: WorkspaceProps) {
         /* Empty state */
         <div className="flex flex-col items-center gap-6 text-center select-none mt-16">
           <div className="relative">
-            <div className="w-24 h-24 rounded-full bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center">
-              <Sparkles className="w-10 h-10 text-indigo-500/60" />
+            <div className="w-24 h-24 rounded-full bg-[#10b981]/10 border border-[#10b981]/25 flex items-center justify-center">
+              <Sparkles className="w-10 h-10 text-[#10b981]/70" />
             </div>
-            <div className="absolute inset-0 rounded-full bg-indigo-500/5 blur-2xl scale-150" />
+            <div className="absolute inset-0 rounded-full bg-[#10b981]/5 blur-2xl scale-150" />
           </div>
           <div className="space-y-2">
             <h1 className="text-3xl font-bold tracking-tight text-white">
               {t.workspace.title}
             </h1>
-            <p className="text-slate-500 max-w-sm text-sm leading-relaxed">
+            <p className="text-zinc-500 max-w-sm text-sm leading-relaxed">
               {t.workspace.subtitle}
             </p>
           </div>

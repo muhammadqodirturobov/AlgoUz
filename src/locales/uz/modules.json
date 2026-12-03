@@ -365,6 +365,93 @@
       "securityNoticeTitle": "Brauzerda lokal tekshiruv",
       "securityNoticeBody": "Barcha testlar (namuna va qo'shimcha lokal testlar) Pyodide Web Worker orqali brauzeringizda lokal bajariladi (5 soniya vaqt limiti). Bu yechim server tarafidagi xavfsiz hakam emas va natijalar faqat ushbu qurilmada saqlanadi."
     },
+    "flagship": {
+      "tabs": {
+        "problem": "Masala",
+        "learnAnimate": "O'rganish va Animatsiya",
+        "aiTutor": "AI O'qituvchi"
+      },
+      "modeToggle": {
+        "learning": "O'rganish rejimi",
+        "solving": "Yechish rejimi"
+      },
+      "ioTitle": "Kirish va chiqish izohi",
+      "visualExampleTarget": "Maqsad",
+      "draftSaved": "Qoralama saqlandi",
+      "loadIntoEditor": "Muharrirga yuklash",
+      "askTutorDebug": "AI bilan xatoni topish",
+      "animation": {
+        "prev": "Oldingi qadam",
+        "next": "Keyingi qadam",
+        "play": "Ijro",
+        "pause": "To'xtatish",
+        "reset": "Qayta boshlash",
+        "customInput": "O'z qiymatim",
+        "applyInput": "Qo'llash",
+        "stepCounter": "Qadam {{current}} / {{total}}",
+        "inputArrayLabel": "Kirish massivi (nums)",
+        "waitingPointer": "Keyingi qadamga o'ting — ko'rsatkich i = 0 dan boshlaydi.",
+        "complementFound": "seen da topildi! (indeks {{idx}})",
+        "complementMissing": "{{need}} hali seen da yo'q",
+        "answerFound": "Javob topildi!",
+        "hashMapTitle": "Hash-jadval (seen)",
+        "entriesCount": "{{count}} ta yozuv",
+        "mapKey": "Kalit (qiymat)",
+        "mapValue": "Indeks",
+        "variablesTitle": "O'zgaruvchilar va xotira",
+        "codeSyncTitle": "Sinxronlangan Python kodi",
+        "explanationTitle": "Qadam izohi",
+        "stages": {
+          "sortedArray": "Saralangan massiv (nums)",
+          "found": "Topildi",
+          "notFound": "Topilmadi",
+          "inputStream": "Kirish satri (s)",
+          "valid": "To'g'ri",
+          "invalid": "Noto'g'ri",
+          "stackLifo": "Stek (LIFO)",
+          "linkedListNodes": "Bog'langan ro'yxat va ko'rsatkichlar",
+          "sortedIntervals": "Saralangan oraliqlar",
+          "mergedOutput": "Birlashtirilgan natija",
+          "dpTable": "DP jadvali"
+        }
+      },
+      "learning": {
+        "intuitionTitle": "Asosiy g'oya va intuitsiya",
+        "hintsTitle": "Bosqichma-bosqich maslahatlar",
+        "revealNextHint": "Keyingi maslahatni ochish ({{next}}/{{total}})",
+        "allHintsRevealed": "Barcha maslahatlar ochildi.",
+        "approachesTitle": "Yechim yondashuvlari",
+        "bruteTab": "Oddiy usul (Brute Force)",
+        "optimalTab": "Optimal yondashuv",
+        "timeLabel": "Vaqt",
+        "spaceLabel": "Xotira",
+        "copy": "Nusxalash",
+        "copied": "Nusxalandi",
+        "mistakesTitle": "Ko'p uchraydigan xatolar",
+        "relatedTitle": "Bog'liq masalalar"
+      },
+      "tutor": {
+        "title": "Kontekstli AI O'qituvchi",
+        "subtitle": "Masala sharti va yozayotgan kodingiz asosida bosqichma-bosqich yordam oling.",
+        "clear": "Tozalash",
+        "emptyState": "Yuqoridagi tezkor tugmalardan birini bosing yoki quyida savol yozing.",
+        "youLabel": "Siz",
+        "tutorLabel": "AlgoUZ AI O'qituvchi",
+        "thinking": "Kodingiz va masala tahlil qilinmoqda...",
+        "errorFallback": "AI o'qituvchiga ulanishda xatolik yuz berdi. Qayta urinib ko'ring.",
+        "inputPlaceholder": "Yechim yoki murakkablik haqida savol bering...",
+        "send": "Yuborish",
+        "actions": {
+          "hint": "Maslahat ber ({{level}}/3)",
+          "approach": "Yondashuvni tushuntir",
+          "explainStep": "Joriy qadamni tushuntir",
+          "explainCode": "Kodimni tushuntir",
+          "findBug": "Xatoni top",
+          "compareOptimal": "Optimal bilan solishtir",
+          "complexity": "Vaqt va xotira murakkabligi"
+        }
+      }
+    },
     "legacySync": {
       "prompt": "Oldingi brauzer xotirasida saqlangan mashq natijalari topildi. Ularni joriy hisobingizga o'tkazasizmi?",
       "claim": "Hisobimga o'tkazish",
@@ -506,6 +593,8 @@
     "status": {
       "completed": "Yakunlangan",
       "in_progress": "Jarayonda",
+      "current": "Joriy dars",
+      "upcoming": "Keyingi",
       "not_started": "Boshlanmagan",
       "planned": "Tez kunda"
     },
@@ -519,6 +608,46 @@
       "eyebrow": "Interaktiv laboratoriya",
       "title": "Algoritm vizualizatorlari va AI tahlilchi",
       "subtitle": "Saralash, eng qisqa yo'l topish, gradient tushish va AI masala tahlilidan to'g'ridan-to'g'ri foydalaning."
+    },
+    "guidedPath": {
+      "eyebrow": "Yo'naltirilgan o'quv yo'li",
+      "title": "6 ta asosiy algoritm darsi",
+      "subtitle": "Har bir dars tushuncha, illyustratsiya, interaktiv simulyatsiya va Python amaliyotini birlashtiradi.",
+      "startBtn": "Kursni boshlash",
+      "continueBtn": "Keyingi darsni ochish",
+      "reviewBtn": "Kursni takrorlash",
+      "openLesson": "Darsni ochish",
+      "practiceBtn": "Mashq",
+      "whatYouLearnTitle": "Bu kursda nimalarni o'rganasiz",
+      "outcomes": {
+        "item1": "Hash-jadval orqali O(1) qidiruv",
+        "item2": "Ikkilik qidiruv va oraliqlarni birlashtirish",
+        "item3": "LIFO stek va bog'langan ro'yxat ko'rsatkichlari",
+        "item4": "Dinamik dasturlash (DP) jadvalini tuzish"
+      },
+      "lessonCounter": "{{order}} / {{total}}-dars",
+      "objectiveLabel": "O'quv maqsadi",
+      "whyItMattersLabel": "Nima uchun muhim",
+      "prerequisitesLabel": "Oldindan talab qilinadi",
+      "noPrerequisites": "Boshlang'ich dars (oldindan shart yo'q)",
+      "step1Title": "1. Tushuncha va illyustratsiya",
+      "step1Subtitle": "Algoritmning asosiy g'oyasi va kirish/chiqish mantiqini vizual ko'ring.",
+      "step2Title": "2. Interaktiv texnik simulyatsiya",
+      "step2Subtitle": "Ko'k — ko'rsatkichlar, sariq — joriy amal, feruza — tuzilma, binafsha — xotira, yashil — natija.",
+      "step3Title": "3. Kod tahlili, maslahatlar va murakkablik",
+      "step3Subtitle": "Bosqichma-bosqich maslahatlar, brute force vs optimal yechim va ko'p uchraydigan xatolar.",
+      "step3ToggleShow": "Maslahatlar va tahlilni ochish",
+      "step3ToggleHide": "Maslahatlar va tahlilni yopish",
+      "step4Title": "4. Amaliy mashq va AI O'qituvchi",
+      "openPractice": "Python muharririda yechish",
+      "toggleTutor": "AI O'qituvchidan yordam olish",
+      "markComplete": "Darsni tugallangan deb belgilash",
+      "completedBtn": "Dars tugallandi",
+      "prevLesson": "Oldingi dars",
+      "nextLesson": "Keyingi dars",
+      "returnToCourse": "Kursga qaytish",
+      "backToHub": "DSA Markaziga qaytish",
+      "guidedLessonLink": "Yo'naltirilgan dars"
     },
     "stages": {
       "foundations": {
@@ -673,6 +802,8 @@
     "status": {
       "lesson": "Dars",
       "case_study": "Keys",
+      "current": "Joriy dars",
+      "upcoming": "Keyingi",
       "planned": "Tez kunda",
       "completed": "Yakunlangan"
     },
@@ -683,15 +814,23 @@
       "minutes": "~{{min}} daq",
       "markCompleted": "Yakunlangan deb belgilash",
       "completedBtn": "Yakunlangan",
-      "backToRoadmap": "Xaritaga qaytish"
+      "backToRoadmap": "Kurs xaritasi",
+      "prevLesson": "Oldingi",
+      "nextLesson": "Keyingi"
     },
     "lesson": {
+      "lessonCounter": "{{order}} / {{total}}-dars",
       "objectives": "O'quv maqsadlari",
+      "whyItMatters": "Muhandislikda nima uchun muhim",
+      "prerequisites": "Oldindan talab qilinadi",
+      "noPrerequisites": "Boshlang'ich dars (oldindan shart yo'q)",
       "technicalExample": "Texnik misol",
       "diagram": "Arxitektura sxemasi",
       "advantages": "Afzalliklari",
       "disadvantages": "Kamchiliklari / Murosalar",
       "realWorld": "Amaliy qo'llanilishi",
+      "relatedCaseStudy": "Bog'liq keys",
+      "openInBuilder": "Konstruktorda sinab ko'rish",
       "quizTitle": "Bilimni tekshirish",
       "correct": "To'g'ri!",
       "incorrect": "Qayta o'ylab ko'ring:"
@@ -743,7 +882,17 @@
       "noConnections": "Hali ulanishlar yo'q. Bog'lash rejimidan foydalaning.",
       "traceOutput": "So'rov harakati",
       "traceEmpty": "Avval Mijoz (Client) dan boshlanadigan ulanishlar tuzing, so'ng 'So'rov yo'lini ko'rish' tugmasini bosing.",
-      "mobileHint": "Mobil qurilmada komponentlarni qo'shing, quyidagi ro'yxat orqali bog'lang va so'rov yo'lini tekshiring."
+      "mobileHint": "Mobil qurilmada komponentlarni qo'shing, quyidagi ro'yxat orqali bog'lang va so'rov yo'lini tekshiring.",
+      "removeEdge": "Ulanishni o'chirish",
+      "feedbackTitle": "Arxitektura tahlili",
+      "feedback": {
+        "noClient": "Kirish nuqtasi sifatida Mijoz (Client) komponentini qo'shing.",
+        "singleServer": "Bitta API server yuklama ostida yagona nosozlik nuqtasi (SPOF) bo'lishi mumkin — Load Balancer qo'shishni o'ylab ko'ring.",
+        "lbBalanced": "Load Balancer trafikni bir nechta API server o'rtasida taqsimlayapti.",
+        "noCache": "Ma'lumotlar bazasi oldida Kesh (Redis) yo'q — tez-tez o'qiladigan so'rovlar to'g'ridan-to'g'ri bazaga tushadi.",
+        "cachedReads": "Kesh (Redis) bazadagi o'qish yuklamasini kamaytirish uchun ulangan.",
+        "disconnected": "Ba'zi komponentlar Mijozdan boshlangan so'rov yo'liga ulanmagan."
+      }
     },
     "stages": {
       "fundamentals": {
@@ -825,7 +974,9 @@
       "lastVisited": "Oxirgi yo'nalish",
       "noneVisited": "Hali yo'q",
       "storageUser": "Hisobingiz bo'yicha lokal saqlanadi",
-      "storageGuest": "Mehmon rejimida lokal saqlanadi"
+      "storageGuest": "Mehmon rejimida lokal saqlanadi",
+      "recommendedNext": "Tavsiya etilgan keyingi qadam",
+      "allTracksReviewed": "Barcha yo'nalishlar ko'rib chiqildi — sinov suhbatini boshlang!"
     },
     "difficulty": {
       "easy": "Oson",
@@ -853,18 +1004,25 @@
       "searchPlaceholder": "Savol yoki kalit so'z bo'yicha qidirish...",
       "allTracks": "Barcha yo'nalishlar",
       "allDifficulties": "Barcha darajalar",
+      "allStatuses": "Barcha holatlar",
+      "unreviewedOnly": "Ko'rilmaganlar",
       "empty": "Qidiruv shartlariga mos savol topilmadi.",
       "expectedAnswer": "Kutilgan javob",
       "keyConcepts": "Suhbatda kutiladigan asosiy tushunchalar",
       "commonMistakes": "Ko'p uchraydigan xatolar",
       "followUps": "Qo'shimcha savollar",
       "openResource": "Amaliyot / Vizualizatorga o'tish",
+      "nextQuestion": "Keyingi savol",
       "markReviewed": "Ko'rib chiqildi deb belgilash",
       "reviewed": "Ko'rib chiqilgan"
     },
     "mock": {
       "setupTitle": "Sinov suhbatini sozlash",
       "setupNote": "Eslatma: Javoblaringiz server/AI tomonidan baholanmaydi — kutilgan javobni ochib o'zingizni baholaysiz.",
+      "step1Hint": "Avval fikringizni qoralama qilib yozing",
+      "step2Hint": "Kutilgan javob va xatolarni ochib solishtiring",
+      "step3Hint": "O'zingizni baholang va zaif mavzularni takrorlang",
+      "exitBtn": "Sozlamalarga qaytish",
       "categoriesLabel": "Yo'nalishlarni tanlang (bo'sh qolsa hammasi):",
       "countLabel": "Savollar soni",
       "timerLabel": "Har bir savol uchun taymer",

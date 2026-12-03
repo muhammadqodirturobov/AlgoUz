@@ -392,20 +392,20 @@ export default function ProblemExplainer() {
   return (
     <div suppressHydrationWarning className="w-full flex flex-col gap-8">
       {/* ── Top Header Banner ────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800 shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-lg bg-[#141920]/70 border border-[#252c37] shadow-xl">
         <div className="flex items-center gap-3.5">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 shadow-lg shadow-indigo-900/30">
+          <div className="flex items-center justify-center w-10 h-10 rounded-md bg-gradient-to-tr from-[#10b981] to-rose-700 shadow-lg ">
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <div>
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
               <span>{t("aiSolver.headerTitle")}</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#10b981]/20 text-rose-300 border border-[#10b981]/30 flex items-center gap-1">
                 <Bot className="w-3 h-3 text-cyan-400" />
                 GEMINI 2.5 FLASH
               </span>
             </h2>
-            <p className="text-xs text-slate-400 font-sans">
+            <p className="text-xs text-zinc-400 font-sans">
               {t("aiSolver.headerSubtitle")}
             </p>
           </div>
@@ -425,11 +425,11 @@ export default function ProblemExplainer() {
           {savedHistory.length > 0 && (
             <button
               onClick={() => setShowHistory((h) => !h)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-800 text-xs font-mono text-slate-300 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#252c37] bg-zinc-800 text-xs font-mono text-zinc-300 hover:text-white transition-colors"
             >
-              <History className="w-3.5 h-3.5 text-indigo-400" />
+              <History className="w-3.5 h-3.5 text-[#10b981]" />
               <span>{t("aiSolver.historyBtn")}</span>
-              <span className="w-4 h-4 rounded-full bg-indigo-600 text-[10px] text-white flex items-center justify-center font-bold">
+              <span className="w-4 h-4 rounded-full bg-[#10b981] text-[10px] text-white flex items-center justify-center font-bold">
                 {savedHistory.length}
               </span>
             </button>
@@ -439,7 +439,7 @@ export default function ProblemExplainer() {
 
       {/* ── Explicit Legacy Saved Problems Ownership Banner ───────────────── */}
       {user && hasLegacySaved && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
           <span>{t("aiSolver.legacySync.prompt")}</span>
           <div className="flex items-center gap-2">
             <button
@@ -452,7 +452,7 @@ export default function ProblemExplainer() {
             <button
               type="button"
               onClick={handleDiscardLegacySaved}
-              className="rounded-lg border border-zinc-700 bg-zinc-900/70 px-3 py-1.5 text-zinc-300 transition hover:bg-zinc-800"
+              className="rounded-lg border border-[#252c37] bg-[#141920]/70 px-3 py-1.5 text-zinc-300 transition hover:bg-zinc-800"
             >
               {t("aiSolver.legacySync.dismiss")}
             </button>
@@ -462,15 +462,15 @@ export default function ProblemExplainer() {
 
       {/* ── Saved History Drawer (Collapsible) ─────────────────────────── */}
       {showHistory && savedHistory.length > 0 && (
-        <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 shadow-2xl flex flex-col gap-3 animate-in fade-in duration-150">
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-            <span className="text-xs font-mono font-semibold uppercase text-slate-300 flex items-center gap-2">
-              <History className="w-4 h-4 text-indigo-400" />
+        <div className="p-4 rounded-lg bg-[#090c10] border border-[#252c37] shadow-2xl flex flex-col gap-3 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between border-b border-[#252c37] pb-2">
+            <span className="text-xs font-mono font-semibold uppercase text-zinc-300 flex items-center gap-2">
+              <History className="w-4 h-4 text-[#10b981]" />
               {t("aiSolver.historyDrawerTitle")}
             </span>
             <button
               onClick={() => setShowHistory(false)}
-              className="text-xs font-mono text-slate-400 hover:text-white"
+              className="text-xs font-mono text-zinc-400 hover:text-white"
             >
               {t("aiSolver.close")}
             </button>
@@ -481,13 +481,13 @@ export default function ProblemExplainer() {
               <div
                 key={item.id}
                 onClick={() => handleLoadSavedItem(item)}
-                className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-indigo-500/50 cursor-pointer flex items-start justify-between group transition-all"
+                className="p-3 rounded-md bg-[#141920] border border-[#252c37] hover:border-[#10b981]/50 cursor-pointer flex items-start justify-between group transition-all"
               >
                 <div className="flex flex-col gap-1 overflow-hidden pr-2">
                   <span className="text-xs font-mono font-semibold text-white truncate">
                     {item.title}
                   </span>
-                  <span className="text-[10px] font-mono text-indigo-400">
+                  <span className="text-[10px] font-mono text-[#10b981]">
                     {item.analysis.detectedAlgorithm ||
                       item.analysis.algorithmName ||
                       "Algorithm"}
@@ -496,7 +496,7 @@ export default function ProblemExplainer() {
                 <button
                   onClick={(e) => handleDeleteSavedItem(item.id, e)}
                   title="Delete"
-                  className="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 transition-opacity"
+                  className="opacity-0 group-hover:opacity-100 p-1 text-zinc-500 hover:text-rose-400 transition-opacity"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -511,18 +511,18 @@ export default function ProblemExplainer() {
         {/* Left Form (lg:col-span-6) */}
         <form
           onSubmit={handleAnalyze}
-          className="lg:col-span-6 flex flex-col gap-4 p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800 shadow-lg"
+          className="lg:col-span-6 flex flex-col gap-4 p-5 rounded-lg bg-[#141920]/50 border border-[#252c37] shadow-lg"
         >
           {/* Mode Switcher Tabs */}
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <div className="inline-flex rounded-xl bg-zinc-950 border border-zinc-800 p-1">
+          <div className="flex items-center justify-between border-b border-[#252c37] pb-3">
+            <div className="inline-flex rounded-md bg-[#090c10] border border-[#252c37] p-1">
               <button
                 type="button"
                 onClick={() => setMode("problem")}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
                   mode === "problem"
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-900/40"
-                    : "text-slate-400 hover:text-white hover:bg-zinc-800"
+                    ? "bg-[#10b981] text-white shadow-md "
+                    : "text-zinc-400 hover:text-white hover:bg-zinc-800"
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -534,8 +534,8 @@ export default function ProblemExplainer() {
                 onClick={() => setMode("code")}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-all ${
                   mode === "code"
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-900/40"
-                    : "text-slate-400 hover:text-white hover:bg-zinc-800"
+                    ? "bg-[#10b981] text-white shadow-md "
+                    : "text-zinc-400 hover:text-white hover:bg-zinc-800"
                 }`}
               >
                 <Code2 className="w-3.5 h-3.5" />
@@ -548,14 +548,14 @@ export default function ProblemExplainer() {
               <button
                 type="button"
                 onClick={() => handleApplyPreset("kadane")}
-                className="px-2 py-0.5 rounded text-[10px] font-mono border border-zinc-700 bg-zinc-800 text-slate-300 hover:text-white hover:border-zinc-500 transition-colors"
+                className="px-2 py-0.5 rounded text-[10px] font-mono border border-[#252c37] bg-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
               >
                 Kadane
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyPreset("twoSum")}
-                className="px-2 py-0.5 rounded text-[10px] font-mono border border-zinc-700 bg-zinc-800 text-slate-300 hover:text-white hover:border-zinc-500 transition-colors"
+                className="px-2 py-0.5 rounded text-[10px] font-mono border border-[#252c37] bg-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
               >
                 Two Sum
               </button>
@@ -564,7 +564,7 @@ export default function ProblemExplainer() {
 
           {/* Problem Title Input */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-mono font-semibold text-slate-300">
+            <label className="text-xs font-mono font-semibold text-zinc-300">
               {t("aiSolver.labelTitle")}
             </label>
             <input
@@ -575,19 +575,19 @@ export default function ProblemExplainer() {
                 setTitle(e.target.value);
               }}
               placeholder={t("aiSolver.placeholderTitle")}
-              className="px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="px-3.5 py-2.5 rounded-md bg-[#090c10] border border-[#252c37] text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
             />
           </div>
 
           {/* Description or Code Textarea */}
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-mono font-semibold text-slate-300">
+              <label className="text-xs font-mono font-semibold text-zinc-300">
                 {mode === "problem"
                   ? t("aiSolver.labelDescProblem")
                   : t("aiSolver.labelDescCode")}
               </label>
-              <span className="text-[10px] font-mono text-slate-500">
+              <span className="text-[10px] font-mono text-zinc-500">
                 {mode === "code" ? t("aiSolver.formatCode") : t("aiSolver.formatText")}
               </span>
             </div>
@@ -603,13 +603,13 @@ export default function ProblemExplainer() {
                   ? t("aiSolver.placeholderDescProblem")
                   : t("aiSolver.placeholderDescCode")
               }
-              className="px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-y leading-relaxed"
+              className="px-3.5 py-2.5 rounded-md bg-[#090c10] border border-[#252c37] text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 resize-y leading-relaxed"
             />
           </div>
 
           {/* Optional Testcase Input */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-mono font-semibold text-slate-300">
+            <label className="text-xs font-mono font-semibold text-zinc-300">
               {t("aiSolver.labelTestcase")}
             </label>
             <input
@@ -620,12 +620,12 @@ export default function ProblemExplainer() {
                 setTestCase(e.target.value);
               }}
               placeholder={t("aiSolver.placeholderTestcase")}
-              className="px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="px-3.5 py-2 rounded-md bg-[#090c10] border border-[#252c37] text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
             />
           </div>
 
           {errorMsg && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs font-mono text-rose-300">
+            <div className="flex items-center gap-2 p-3 rounded-md bg-rose-950/50 border border-rose-500/40 text-xs font-mono text-rose-300">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -635,7 +635,7 @@ export default function ProblemExplainer() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex items-center justify-center gap-2 mt-1 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-mono font-semibold text-xs transition-all shadow-lg shadow-indigo-900/40 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center justify-center gap-2 mt-1 px-5 py-3 rounded-md bg-gradient-to-r from-[#10b981] to-[#059669] hover:from-[#059669] hover:to-[#047857] text-white font-mono font-semibold text-xs transition-all shadow-lg  disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <>
@@ -653,11 +653,11 @@ export default function ProblemExplainer() {
 
         {/* Right Info / Quick Guide (lg:col-span-6) */}
         <div className="lg:col-span-6 flex flex-col gap-4">
-          <div className="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800 shadow-lg flex flex-col gap-3.5">
+          <div className="p-5 rounded-lg bg-[#141920]/50 border border-[#252c37] shadow-lg flex flex-col gap-3.5">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-indigo-400">
+              <div className="flex items-center gap-2 text-[#10b981]">
                 <Cpu className="w-4 h-4" />
-                <h3 className="text-xs font-mono font-semibold uppercase text-slate-200">
+                <h3 className="text-xs font-mono font-semibold uppercase text-zinc-200">
                   {t("aiSolver.guideTitle")}
                 </h3>
               </div>
@@ -666,24 +666,24 @@ export default function ProblemExplainer() {
               </span>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed font-sans">
+            <p className="text-xs text-zinc-300 leading-relaxed font-sans">
               {t("aiSolver.guideDesc")}
             </p>
 
             <div className="grid grid-cols-2 gap-2.5 pt-2">
-              <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col gap-1">
+              <div className="p-3 rounded-md bg-[#090c10] border border-[#252c37] flex flex-col gap-1">
                 <span className="text-[10px] font-mono text-cyan-400 uppercase font-semibold">
                   {t("aiSolver.featureScrubberTitle")}
                 </span>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-zinc-400">
                   {t("aiSolver.featureScrubberDesc")}
                 </span>
               </div>
-              <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col gap-1">
+              <div className="p-3 rounded-md bg-[#090c10] border border-[#252c37] flex flex-col gap-1">
                 <span className="text-[10px] font-mono text-amber-400 uppercase font-semibold">
                   {t("aiSolver.featureDualTitle")}
                 </span>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-zinc-400">
                   {t("aiSolver.featureDualDesc")}
                 </span>
               </div>
@@ -691,9 +691,9 @@ export default function ProblemExplainer() {
           </div>
 
           {/* Quick Tip */}
-          <div className="p-4 rounded-xl border border-dashed border-zinc-800 bg-zinc-950/60 flex items-start gap-3">
-            <HelpCircle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-            <p className="text-xs text-slate-400 font-mono leading-relaxed">
+          <div className="p-4 rounded-md border border-dashed border-[#252c37] bg-[#090c10]/60 flex items-start gap-3">
+            <HelpCircle className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
+            <p className="text-xs text-zinc-400 font-mono leading-relaxed">
               {t("aiSolver.tip")}
             </p>
           </div>
@@ -704,11 +704,11 @@ export default function ProblemExplainer() {
       {result && (
         <div className="flex flex-col gap-6 animate-in fade-in duration-300">
           {/* Algorithm Badge & Summary Card */}
-          <div className="p-6 rounded-2xl bg-gradient-to-r from-zinc-900 to-indigo-950/40 border border-zinc-800 shadow-xl flex flex-col gap-3">
+          <div className="p-6 rounded-lg bg-gradient-to-r from-zinc-900 to-[#191d24] border border-[#252c37] shadow-xl flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-cyan-400" />
-                <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">
                   {t("aiSolver.identifiedAlgo")}
                 </span>
                 <span className="text-sm font-bold font-mono text-cyan-300">
@@ -725,7 +725,7 @@ export default function ProblemExplainer() {
                     {t("aiSolver.geminiBadge")}
                   </span>
                 ) : (
-                  <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-indigo-600/30 text-indigo-300 border border-indigo-500/40">
+                  <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-[#10b981]/30 text-rose-300 border border-[#10b981]/40">
                     {t("aiSolver.offlineBadge")}
                   </span>
                 )}
@@ -733,7 +733,7 @@ export default function ProblemExplainer() {
                 {/* Save Explanation Button */}
                 <button
                   onClick={handleSaveProblem}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-slate-200 transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#252c37] bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-200 transition-colors"
                 >
                   {isSaved ? (
                     <>
@@ -752,7 +752,7 @@ export default function ProblemExplainer() {
               </div>
             </div>
 
-            <p className="text-sm text-slate-200 leading-relaxed font-sans">
+            <p className="text-sm text-zinc-200 leading-relaxed font-sans">
               {pickLocalized(
                 lang,
                 {
@@ -765,7 +765,7 @@ export default function ProblemExplainer() {
             </p>
 
             {(result.note || result.noteUz || result.noteRu || result.noteEn) && (
-              <p className="text-[11px] font-mono text-slate-500 italic">
+              <p className="text-[11px] font-mono text-zinc-500 italic">
                 {pickLocalized(
                   lang,
                   {
@@ -780,11 +780,11 @@ export default function ProblemExplainer() {
           </div>
 
           {/* Multi-Stage Interactive Execution Timeline with Slider */}
-          <div className="flex flex-col gap-4 p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-xl">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+          <div className="flex flex-col gap-4 p-5 rounded-lg bg-[#141920] border border-[#252c37] shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#252c37] pb-3">
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-amber-400" />
-                <span className="text-xs font-mono font-semibold uppercase text-slate-200">
+                <span className="text-xs font-mono font-semibold uppercase text-zinc-200">
                   {t("aiSolver.timelineTitle")}
                 </span>
               </div>
@@ -793,7 +793,7 @@ export default function ProblemExplainer() {
                 <button
                   onClick={() => setActiveStepIdx((p) => Math.max(0, p - 1))}
                   disabled={activeStepIdx === 0}
-                  className="p-1.5 rounded-lg border border-zinc-700 bg-zinc-800 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
+                  className="p-1.5 rounded-lg border border-[#252c37] bg-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -805,7 +805,7 @@ export default function ProblemExplainer() {
                     setActiveStepIdx((p) => Math.min(totalSteps - 1, p + 1))
                   }
                   disabled={activeStepIdx === totalSteps - 1}
-                  className="p-1.5 rounded-lg border border-zinc-700 bg-zinc-800 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
+                  className="p-1.5 rounded-lg border border-[#252c37] bg-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -815,7 +815,7 @@ export default function ProblemExplainer() {
             {/* Interactive Progress Slider Bar */}
             {totalSteps > 1 && (
               <div className="flex flex-col gap-1.5 px-1 py-1">
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
                   <span>{t("aiSolver.startStep")}</span>
                   <span className="text-amber-400 font-semibold">
                     {t("aiSolver.progressLabel", {
@@ -845,12 +845,12 @@ export default function ProblemExplainer() {
                   <button
                     key={idx}
                     onClick={() => setActiveStepIdx(idx)}
-                    className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono transition-all whitespace-nowrap ${
+                    className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-mono transition-all whitespace-nowrap ${
                       isActive
                         ? "bg-amber-500 text-zinc-950 font-bold shadow-lg shadow-amber-500/20"
                         : isPassed
-                        ? "bg-zinc-800 text-slate-300 hover:text-white border border-zinc-700"
-                        : "bg-zinc-950 text-slate-500 hover:text-slate-300 border border-zinc-900"
+                        ? "bg-zinc-800 text-zinc-300 hover:text-white border border-[#252c37]"
+                        : "bg-[#090c10] text-zinc-500 hover:text-zinc-300 border border-zinc-900"
                     }`}
                   >
                     <span>{t("aiSolver.stepLabel", { num: st.stepNumber })}</span>
@@ -861,7 +861,7 @@ export default function ProblemExplainer() {
 
             {/* Active Step Details */}
             {currentStep && (
-              <div className="flex flex-col gap-3 p-4 rounded-xl bg-zinc-950/80 border border-zinc-800">
+              <div className="flex flex-col gap-3 p-4 rounded-md bg-[#090c10] border border-[#252c37]">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-mono font-bold text-white flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-400" />
@@ -877,9 +877,9 @@ export default function ProblemExplainer() {
                       )}
                     </span>
                   </h4>
-                  <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400">
+                  <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-400">
                     {currentHighlightLine !== undefined && (
-                      <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                      <span className="px-2 py-0.5 rounded bg-[#10b981]/20 text-rose-300 border border-[#10b981]/30">
                         {t("aiSolver.lineLabel", { line: currentHighlightLine })}
                       </span>
                     )}
@@ -892,7 +892,7 @@ export default function ProblemExplainer() {
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
+                <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed font-sans">
                   {pickLocalized(
                     lang,
                     {
@@ -906,8 +906,8 @@ export default function ProblemExplainer() {
 
                 {/* State Snapshot Card */}
                 {currentStep.stateSnapshot && (
-                  <div className="p-3 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs text-cyan-300 flex items-center gap-2">
-                    <span className="text-[10px] uppercase text-slate-500 font-semibold shrink-0">
+                  <div className="p-3 rounded-lg bg-[#141920] border border-[#252c37] font-mono text-xs text-cyan-300 flex items-center gap-2">
+                    <span className="text-[10px] uppercase text-zinc-500 font-semibold shrink-0">
                       {t("aiSolver.stateSnapshot")}
                     </span>
                     <span className="truncate">{currentStep.stateSnapshot}</span>
@@ -920,18 +920,18 @@ export default function ProblemExplainer() {
           {/* ── Side-by-side Complexity & Synchronized Reference Code ───────── */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Complexity Breakdown (lg:col-span-5) */}
-            <div className="lg:col-span-5 flex flex-col gap-4 p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 shadow-xl">
-              <div className="flex items-center gap-2 border-b border-zinc-800 pb-3">
+            <div className="lg:col-span-5 flex flex-col gap-4 p-5 rounded-lg bg-[#141920] border border-[#252c37] shadow-xl">
+              <div className="flex items-center gap-2 border-b border-[#252c37] pb-3">
                 <Activity className="w-4 h-4 text-cyan-400" />
-                <h3 className="text-xs font-mono font-semibold uppercase text-slate-200">
+                <h3 className="text-xs font-mono font-semibold uppercase text-zinc-200">
                   {t("aiSolver.complexityTitle")}
                 </h3>
               </div>
 
               {/* Metric Badges */}
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col gap-0.5">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase">
+                <div className="p-3 rounded-md bg-[#090c10] border border-[#252c37] flex flex-col gap-0.5">
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase">
                     {t("aiSolver.timeComplexity")}
                   </span>
                   <span className="text-sm font-bold font-mono text-rose-400">
@@ -940,8 +940,8 @@ export default function ProblemExplainer() {
                       "O(N)"}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col gap-0.5">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase">
+                <div className="p-3 rounded-md bg-[#090c10] border border-[#252c37] flex flex-col gap-0.5">
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase">
                     {t("aiSolver.spaceComplexity")}
                   </span>
                   <span className="text-sm font-bold font-mono text-cyan-400">
@@ -952,7 +952,7 @@ export default function ProblemExplainer() {
                 </div>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed font-sans">
+              <p className="text-xs text-zinc-300 leading-relaxed font-sans">
                 {pickLocalized(
                   lang,
                   {
@@ -974,11 +974,11 @@ export default function ProblemExplainer() {
               {(result.complexity?.edgeCasesUz ||
                 result.complexity?.edgeCasesRu ||
                 result.complexity?.edgeCasesEn) && (
-                <div className="flex flex-col gap-1.5 pt-2 border-t border-zinc-800">
-                  <span className="text-[11px] font-mono font-semibold text-slate-400 uppercase">
+                <div className="flex flex-col gap-1.5 pt-2 border-t border-[#252c37]">
+                  <span className="text-[11px] font-mono font-semibold text-zinc-400 uppercase">
                     {t("aiSolver.edgeCases")}
                   </span>
-                  <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 font-sans">
+                  <ul className="list-disc list-inside space-y-1 text-xs text-zinc-300 font-sans">
                     {pickLocalized(
                       lang,
                       {
@@ -998,26 +998,26 @@ export default function ProblemExplainer() {
             </div>
 
             {/* Synchronized Reference Implementation (lg:col-span-7) */}
-            <div className="lg:col-span-7 flex flex-col rounded-2xl bg-zinc-950 border border-zinc-800 shadow-xl overflow-hidden">
+            <div className="lg:col-span-7 flex flex-col rounded-lg bg-[#090c10] border border-[#252c37] shadow-xl overflow-hidden">
               {/* Code Header Bar */}
-              <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-900/90 border-b border-zinc-800">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#141920]/90 border-b border-[#252c37]">
                 <div className="flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-indigo-400" />
-                  <span className="text-xs font-mono text-slate-300 font-semibold">
+                  <Code2 className="w-4 h-4 text-[#10b981]" />
+                  <span className="text-xs font-mono text-zinc-300 font-semibold">
                     {t("aiSolver.referenceTitle")}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2">
                   {/* Language switch */}
-                  <div className="inline-flex rounded-lg bg-zinc-950 border border-zinc-800 p-0.5">
+                  <div className="inline-flex rounded-lg bg-[#090c10] border border-[#252c37] p-0.5">
                     <button
                       type="button"
                       onClick={() => setActiveCodeTab("python")}
                       className={`px-2.5 py-1 rounded text-[10px] font-mono font-medium transition-all ${
                         activeCodeTab === "python"
-                          ? "bg-indigo-600 text-white shadow-sm"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-[#10b981] text-white shadow-sm"
+                          : "text-zinc-400 hover:text-white"
                       }`}
                     >
                       Python
@@ -1027,8 +1027,8 @@ export default function ProblemExplainer() {
                       onClick={() => setActiveCodeTab("cpp")}
                       className={`px-2.5 py-1 rounded text-[10px] font-mono font-medium transition-all ${
                         activeCodeTab === "cpp"
-                          ? "bg-indigo-600 text-white shadow-sm"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-[#10b981] text-white shadow-sm"
+                          : "text-zinc-400 hover:text-white"
                       }`}
                     >
                       C++
@@ -1039,7 +1039,7 @@ export default function ProblemExplainer() {
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-zinc-700 bg-zinc-800 text-[11px] font-mono text-slate-300 hover:text-white hover:border-zinc-500 transition-colors"
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#252c37] bg-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
                   >
                     {isCopied ? (
                       <>
@@ -1068,14 +1068,14 @@ export default function ProblemExplainer() {
                         key={lineIdx}
                         className={`flex items-start px-2 py-0.5 rounded transition-colors ${
                           isCurrentLine
-                            ? "bg-indigo-500/25 border-l-2 border-indigo-400 text-indigo-200 font-semibold"
-                            : "text-slate-300 hover:bg-zinc-900/50"
+                            ? "bg-[#10b981]/25 border-l-2 border-[#10b981] text-rose-200 font-semibold"
+                            : "text-zinc-300 hover:bg-[#141920]/50"
                         }`}
                       >
                         <span
                           className={`w-7 shrink-0 text-right pr-3 select-none text-[11px] ${
                             isCurrentLine
-                              ? "text-indigo-400 font-bold"
+                              ? "text-[#10b981] font-bold"
                               : "text-zinc-600"
                           }`}
                         >

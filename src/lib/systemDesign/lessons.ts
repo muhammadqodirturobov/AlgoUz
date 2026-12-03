@@ -24,7 +24,12 @@ export interface QuizQuestion {
 
 export interface SystemDesignLesson {
   id: string;
+  order: number;
   title: LocalizedText;
+  prerequisites: string[];
+  whyItMatters: LocalizedText;
+  relatedCaseStudyId: "url-shortener" | "chat-application" | "social-media-feed";
+  builderPreset: "basic" | "cached" | "scaled";
   objectives: { uz: string[]; ru: string[]; en: string[] };
   sections: Array<{
     heading: LocalizedText;
@@ -51,11 +56,20 @@ export interface SystemDesignLesson {
 export const SYSTEM_DESIGN_LESSONS: Record<string, SystemDesignLesson> = {
   "what-is-system-design": {
     id: "what-is-system-design",
+    order: 1,
     title: {
       uz: "Tizim arxitekturasi (System Design) nima?",
       ru: "Что такое проектирование систем (System Design)?",
       en: "What Is System Design?",
     },
+    prerequisites: [],
+    whyItMatters: {
+      uz: "Kod yozishdan oldin talablar, yuklama (QPS) va asosiy murosalarni to'g'ri qo'yish qimmat qayta yozishlardan saqlaydi.",
+      ru: "Грамотная постановка требований, оценка QPS и компромиссов до написания кода защищает от дорогой переделки архитектуры.",
+      en: "Clarifying requirements, traffic scale, and trade-offs before coding prevents costly rewrites as products grow.",
+    },
+    relatedCaseStudyId: "url-shortener",
+    builderPreset: "cached",
     objectives: {
       uz: [
         "Funksional va nofunksional talablarni ajrata olish",
@@ -213,11 +227,20 @@ Peak QPS (3x) ≈ 70 req/s`,
 
   "client-server-architecture": {
     id: "client-server-architecture",
+    order: 2,
     title: {
       uz: "Mijoz-Server (Client-Server) arxitekturasi",
       ru: "Архитектура Клиент–Сервер",
       en: "Client-Server Architecture",
     },
+    prerequisites: ["what-is-system-design"],
+    whyItMatters: {
+      uz: "Xavfsizlik, avtorizatsiya va biznes mantiqni serverda ajratish ilovani bir nechta mijozlarda (web, mobil) xavfsiz ishlatish imkonini beradi.",
+      ru: "Разделение ответственности и вынос авторизации на сервер позволяют безопасно обслуживать веб- и мобильных клиентов из единого API.",
+      en: "Separating client presentation from stateless server logic keeps authorization secure and supports web and mobile clients from one API.",
+    },
+    relatedCaseStudyId: "chat-application",
+    builderPreset: "basic",
     objectives: {
       uz: [
         "Mijoz va server mas'uliyatlarini ajratish",
@@ -338,11 +361,20 @@ Content-Type: application/json
 
   "latency-and-throughput": {
     id: "latency-and-throughput",
+    order: 3,
     title: {
       uz: "Kechikish (Latency) va O'tkazuvchanlik (Throughput)",
       ru: "Задержка (Latency) и пропускная способность (Throughput)",
       en: "Latency and Throughput",
     },
+    prerequisites: ["client-server-architecture"],
+    whyItMatters: {
+      uz: "p95/p99 kechikishni va o'tkazuvchanlikni o'lchash tizimdagi sekin tugunlarni (bottleneck) aniq topishga yordam beradi.",
+      ru: "Отслеживание p95/p99 и пропускной способности помогает находить реальные узкие места до того, как пользователи столкнутся с тормозами.",
+      en: "Tracking p95/p99 latency alongside throughput pinpoints real bottlenecks before users experience slowdowns.",
+    },
+    relatedCaseStudyId: "url-shortener",
+    builderPreset: "cached",
     objectives: {
       uz: [
         "Latency va Throughput o'rtasidagi farqni tushunish",
@@ -460,11 +492,20 @@ L (avg in-flight requests) = 200 × 0.05 = 10 concurrent requests`,
 
   scalability: {
     id: "scalability",
+    order: 4,
     title: {
       uz: "Kengayuvchanlik (Scalability)",
       ru: "Масштабируемость (Scalability)",
       en: "Scalability",
     },
+    prerequisites: ["latency-and-throughput"],
+    whyItMatters: {
+      uz: "Foydalanuvchilar 10x–100x oshganda tizimni to'xtatmasdan gorizontal kengaytirish stateless arxitektura va keshlashga tayanadi.",
+      ru: "Рост нагрузки в 10–100 раз без простоя возможен только при правильном сочетании stateless-сервисов и масштабирования хранилищ.",
+      en: "Handling 10x–100x traffic growth without downtime depends on stateless horizontal scaling and careful database scaling.",
+    },
+    relatedCaseStudyId: "social-media-feed",
+    builderPreset: "scaled",
     objectives: {
       uz: [
         "Vertikal (scale up) va gorizontal (scale out) kengayishni solishtirish",
@@ -571,11 +612,20 @@ Horizontal: 4 x (8 vCPU, 32 GB) + Load Balancer
 
   "load-balancing": {
     id: "load-balancing",
+    order: 5,
     title: {
       uz: "Yuklama taqsimlash (Load Balancing)",
       ru: "Балансировка нагрузки (Load Balancing)",
       en: "Load Balancing",
     },
+    prerequisites: ["scalability"],
+    whyItMatters: {
+      uz: "Bir nechta server orasida trafikni aqlli taqsimlash va nosoz tugunni avtomatik chetlatish 99.9%+ mavjudlikni ta'minlaydi.",
+      ru: "Умное распределение трафика и health checks автоматически выводят сбойные серверы из пула, обеспечивая высокую доступность.",
+      en: "Distributing traffic across healthy instances with automated health checks is essential for 99.9%+ availability.",
+    },
+    relatedCaseStudyId: "social-media-feed",
+    builderPreset: "scaled",
     objectives: {
       uz: [
         "Load Balancer vazifasi va sog'liq tekshiruvlarini (health checks) tushunish",

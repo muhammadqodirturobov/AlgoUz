@@ -132,7 +132,7 @@ export default function CodeExecutionVisualizer() {
       ? "bg-amber-500/10 text-amber-300 border-amber-500/30"
       : runtimeState === "terminated" || runtimeState === "error"
       ? "bg-rose-500/10 text-rose-300 border-rose-500/30"
-      : "bg-zinc-800 text-slate-300 border-zinc-700";
+      : "bg-zinc-800 text-zinc-300 border-[#252c37]";
 
   const activeExampleMeta = BEGINNER_EXAMPLES.find(
     (ex) => ex.id === selectedExample
@@ -141,29 +141,24 @@ export default function CodeExecutionVisualizer() {
   return (
     <div className="w-full flex flex-col gap-6">
       {/* ── Top Header & Controls Bar ────────────────────────────────────── */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800">
-        <div className="flex items-start sm:items-center gap-3.5">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/40 shrink-0">
-            <Cpu className="w-5 h-5 text-indigo-400" />
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#252c37] pb-5">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">
+              {t("codeVizLab.title")}
+            </h1>
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#10b981]/12 text-emerald-300 border border-[#10b981]/30">
+              {t("codeVizLab.badge")}
+            </span>
+            <span
+              className={`text-[11px] font-mono px-2 py-0.5 rounded border ${runtimeBadgeColor}`}
+            >
+              {t(`codeVizLab.runtime.${runtimeState}`)}
+            </span>
           </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-base sm:text-lg font-bold text-white">
-                {t("codeVizLab.title")}
-              </h1>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                {t("codeVizLab.badge")}
-              </span>
-              <span
-                className={`text-[10px] font-mono px-2 py-0.5 rounded border ${runtimeBadgeColor}`}
-              >
-                {t(`codeVizLab.runtime.${runtimeState}`)}
-              </span>
-            </div>
-            <p className="text-xs text-slate-400 mt-0.5">
-              {t("codeVizLab.subtitle")}
-            </p>
-          </div>
+          <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+            {t("codeVizLab.subtitle")}
+          </p>
         </div>
 
         {/* Example Selector & Run Button */}
@@ -171,7 +166,7 @@ export default function CodeExecutionVisualizer() {
           <div className="flex items-center gap-2">
             <label
               htmlFor="codeviz-example-select"
-              className="text-xs font-mono text-slate-400"
+              className="text-xs font-mono text-zinc-400"
             >
               {t("codeVizLab.examplesLabel")}
             </label>
@@ -181,7 +176,7 @@ export default function CodeExecutionVisualizer() {
               onChange={(e) =>
                 handleSelectExample(e.target.value as ExampleId)
               }
-              className="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-xs font-mono text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 cursor-pointer"
+              className="px-3 py-2 rounded-md bg-[#090c10] border border-[#252c37] text-xs font-mono text-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 cursor-pointer"
             >
               {BEGINNER_EXAMPLES.map((ex) => (
                 <option key={ex.id} value={ex.id}>
@@ -195,7 +190,7 @@ export default function CodeExecutionVisualizer() {
             type="button"
             onClick={handleRunTrace}
             disabled={isBusy}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-4 py-2 rounded-md bg-[#10b981] hover:bg-[#059669] text-white text-xs font-mono font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Play className="w-3.5 h-3.5" />
             <span>
@@ -211,7 +206,7 @@ export default function CodeExecutionVisualizer() {
 
       {/* Selected Example Description */}
       {activeExampleMeta && (
-        <div className="px-4 py-2.5 rounded-xl border border-zinc-800/80 bg-zinc-900/40 text-xs text-slate-300 font-mono">
+        <div className="px-4 py-2.5 rounded-md border border-[#252c37]/80 bg-[#141920] text-xs text-zinc-300 font-mono">
           {t(`codeVizLab.examples.${activeExampleMeta.id}.description`)}
         </div>
       )}
@@ -221,16 +216,16 @@ export default function CodeExecutionVisualizer() {
         {/* LEFT COLUMN: Editor, Controls, Console (lg:col-span-7) */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {/* Code Editor Panel */}
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-900/90 border-b border-zinc-800">
+          <div className="rounded-lg border border-[#252c37] bg-[#090c10] overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#141920]/90 border-b border-[#252c37]">
               <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-indigo-400" />
-                <span className="text-xs font-mono text-slate-300 font-semibold">
+                <Code2 className="w-4 h-4 text-[#10b981]" />
+                <span className="text-xs font-mono text-zinc-300 font-semibold">
                   {t("codeVizLab.editorTitle")}
                 </span>
               </div>
               {activeLine !== null && (
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#10b981]/20 text-emerald-300 border border-[#10b981]/30">
                   {t("codeVizLab.activeLineBadge", { line: activeLine })}
                 </span>
               )}
@@ -261,14 +256,14 @@ export default function CodeExecutionVisualizer() {
 
           {/* Status & Warning Banners */}
           {initError && (
-            <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-rose-500/40 bg-rose-950/40 text-xs font-mono text-rose-200">
+            <div className="flex items-start gap-2.5 p-3.5 rounded-md border border-rose-500/40 bg-rose-950/40 text-xs font-mono text-rose-200">
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
               <span>{initError}</span>
             </div>
           )}
 
           {traceResult.status === "timeout" && (
-            <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-amber-500/40 bg-amber-950/40 text-xs text-amber-200">
+            <div className="flex items-start gap-2.5 p-3.5 rounded-md border border-amber-500/40 bg-amber-950/40 text-xs text-amber-200">
               <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 <p className="font-mono font-semibold">
@@ -282,7 +277,7 @@ export default function CodeExecutionVisualizer() {
           )}
 
           {traceResult.status === "truncated" && (
-            <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-amber-500/40 bg-amber-950/40 text-xs text-amber-200">
+            <div className="flex items-start gap-2.5 p-3.5 rounded-md border border-amber-500/40 bg-amber-950/40 text-xs text-amber-200">
               <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
                 <p className="font-mono font-semibold">
@@ -302,7 +297,7 @@ export default function CodeExecutionVisualizer() {
           {(traceResult.status === "syntax_error" ||
             traceResult.status === "runtime_error") &&
             traceResult.error && (
-              <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-rose-500/40 bg-rose-950/40 text-xs font-mono text-rose-200">
+              <div className="flex items-start gap-2.5 p-3.5 rounded-md border border-rose-500/40 bg-rose-950/40 text-xs font-mono text-rose-200">
                 <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
                   <p className="font-semibold">
@@ -322,14 +317,14 @@ export default function CodeExecutionVisualizer() {
             )}
 
           {/* Output Console (stdout) */}
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden">
-            <div className="flex items-center gap-2 px-4 py-2.5 bg-zinc-900/80 border-b border-zinc-800">
+          <div className="rounded-lg border border-[#252c37] bg-[#090c10] overflow-hidden">
+            <div className="flex items-center gap-2 px-4 py-2.5 bg-[#141920] border-b border-[#252c37]">
               <Terminal className="w-4 h-4 text-cyan-400" />
-              <span className="text-xs font-mono font-semibold uppercase text-slate-300">
+              <span className="text-xs font-mono font-semibold uppercase text-zinc-300">
                 {t("codeVizLab.console.title")}
               </span>
             </div>
-            <pre className="p-4 font-mono text-xs text-slate-200 min-h-[96px] max-h-[180px] overflow-y-auto whitespace-pre-wrap">
+            <pre className="p-4 font-mono text-xs text-zinc-200 min-h-[96px] max-h-[180px] overflow-y-auto whitespace-pre-wrap">
               {currentStep?.stdout
                 ? currentStep.stdout
                 : t("codeVizLab.console.emptyOutput")}

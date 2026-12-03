@@ -16,23 +16,23 @@ export default function CallStackPanel({ frames }: CallStackPanelProps) {
   const orderedFrames = [...frames].reverse();
 
   return (
-    <section className="flex flex-col gap-3 p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800">
-      <div className="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+    <section className="flex flex-col gap-3 p-4 rounded-lg bg-[#141920] border border-[#252c37]">
+      <div className="flex items-center justify-between border-b border-[#252c37] pb-2.5">
         <div className="flex items-center gap-2">
-          <Layers className="w-4 h-4 text-indigo-400" />
-          <h3 className="text-xs font-mono font-semibold uppercase text-slate-200">
+          <Layers className="w-4 h-4 text-[#10b981]" />
+          <h3 className="text-xs font-mono font-semibold uppercase text-zinc-200">
             {t("codeVizLab.callStack.title")}
           </h3>
         </div>
         {frames.length > 0 && (
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-slate-300 border border-zinc-700">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-[#252c37]">
             {frames.length}
           </span>
         )}
       </div>
 
       {orderedFrames.length === 0 ? (
-        <p className="text-xs font-mono text-slate-500 py-3">
+        <p className="text-xs font-mono text-zinc-500 py-3">
           {t("codeVizLab.callStack.empty")}
         </p>
       ) : (
@@ -47,12 +47,12 @@ export default function CallStackPanel({ frames }: CallStackPanelProps) {
             return (
               <div
                 key={frame.frameId}
-                className={`rounded-xl border p-3 flex flex-col gap-2 ${
+                className={`rounded-md border p-3 flex flex-col gap-2 ${
                   frame.isUnwinding
                     ? "bg-rose-950/30 border-rose-500/40"
                     : isTop
-                    ? "bg-indigo-950/30 border-indigo-500/40"
-                    : "bg-zinc-950/80 border-zinc-800"
+                    ? "bg-[#10b981]/10 border-[#10b981]/40"
+                    : "bg-[#090c10] border-[#252c37]"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -66,11 +66,11 @@ export default function CallStackPanel({ frames }: CallStackPanelProps) {
                       </span>
                     )}
                     {isTop && !frame.isUnwinding && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#10b981]/20 text-emerald-300 border border-[#10b981]/30">
                         {t("codeVizLab.callStack.topFrame")}
                       </span>
                     )}
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[10px] font-mono text-zinc-400">
                       {t("codeVizLab.activeLineBadge", { line: frame.line })}
                     </span>
                   </div>
@@ -78,7 +78,7 @@ export default function CallStackPanel({ frames }: CallStackPanelProps) {
 
                 {/* Local Variables */}
                 {frame.locals.length === 0 ? (
-                  <span className="text-[11px] font-mono text-slate-500">
+                  <span className="text-[11px] font-mono text-zinc-500">
                     {t("codeVizLab.callStack.noLocals")}
                   </span>
                 ) : (
@@ -86,13 +86,13 @@ export default function CallStackPanel({ frames }: CallStackPanelProps) {
                     {frame.locals.map((v) => (
                       <div
                         key={v.name}
-                        className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80 font-mono text-xs"
+                        className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#141920]/90 border border-[#252c37]/80 font-mono text-xs"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="text-cyan-300 font-semibold truncate">
                             {v.name}
                           </span>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[10px] text-zinc-500">
                             {v.type}
                           </span>
                         </div>
@@ -104,7 +104,7 @@ export default function CallStackPanel({ frames }: CallStackPanelProps) {
                               })}
                             </span>
                           )}
-                          <span className="text-slate-200 truncate">
+                          <span className="text-zinc-200 truncate">
                             {v.value}
                           </span>
                         </div>

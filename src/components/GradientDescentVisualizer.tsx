@@ -305,8 +305,8 @@ export default function GradientDescentVisualizer() {
       ctx.lineTo(curvePoints[i][0], curvePoints[i][1]);
     }
     const strokeGrad = ctx.createLinearGradient(0, 0, width, 0);
-    strokeGrad.addColorStop(0, "#06b6d4"); // cyan-500
-    strokeGrad.addColorStop(0.5, "#6366f1"); // indigo-500
+    strokeGrad.addColorStop(0, "#f59e0b"); // amber-500
+    strokeGrad.addColorStop(0.5, "#10b981"); // crimson-500
     strokeGrad.addColorStop(1, "#38bdf8"); // sky-400
     ctx.strokeStyle = strokeGrad;
     ctx.lineWidth = 3;
@@ -374,9 +374,9 @@ export default function GradientDescentVisualizer() {
       22
     );
     glowGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-    glowGrad.addColorStop(0.25, "rgba(6, 182, 212, 0.85)"); // cyan-400
-    glowGrad.addColorStop(0.65, "rgba(99, 102, 241, 0.45)"); // indigo-500
-    glowGrad.addColorStop(1, "rgba(99, 102, 241, 0)");
+    glowGrad.addColorStop(0.25, "rgba(16, 185, 129, 0.85)"); // crimson-500
+    glowGrad.addColorStop(0.65, "rgba(16, 185, 129, 0.35)"); // crimson glow
+    glowGrad.addColorStop(1, "rgba(16, 185, 129, 0)");
 
     ctx.fillStyle = glowGrad;
     ctx.beginPath();
@@ -424,20 +424,20 @@ export default function GradientDescentVisualizer() {
       {/* ── Top Bar: Function Selection & Badges ──────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
             {t("ml.functionLabel")}
           </span>
-          <div className="inline-flex rounded-xl bg-slate-900 border border-slate-800 p-1">
+          <div className="inline-flex rounded-md bg-[#141920] border border-[#252c37] p-1">
             {(["convex", "non-convex"] as FunctionType[]).map((id) => {
               const active = funcId === id;
               return (
                 <button
                   key={id}
                   onClick={() => handleSelectFunction(id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 ${
                     active
-                      ? "bg-indigo-600 text-white shadow-md shadow-indigo-900/40"
-                      : "text-slate-400 hover:text-white hover:bg-slate-800"
+                      ? "bg-[#10b981] text-white shadow-md "
+                      : "text-zinc-400 hover:text-white hover:bg-[#242933]"
                   }`}
                 >
                   {id === "convex" ? t("ml.convexName") : t("ml.nonConvexName")}
@@ -448,7 +448,7 @@ export default function GradientDescentVisualizer() {
         </div>
 
         {/* Function Formula Tag */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 font-mono text-xs text-indigo-300">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#141920] border border-[#252c37] font-mono text-xs text-rose-300">
           <Activity className="w-3.5 h-3.5 text-cyan-400" />
           <span>{fnConfig.formula}</span>
         </div>
@@ -456,8 +456,8 @@ export default function GradientDescentVisualizer() {
 
       {/* ── Metrics Readout Dashboard ────────────────────────────────────── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col">
-          <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+        <div className="px-4 py-3 rounded-md bg-[#141920] border border-[#252c37] flex flex-col">
+          <span className="text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
             {t("ml.stepNum")}
           </span>
           <span className="text-lg font-bold font-mono text-white tabular-nums">
@@ -465,8 +465,8 @@ export default function GradientDescentVisualizer() {
           </span>
         </div>
 
-        <div className="px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col">
-          <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+        <div className="px-4 py-3 rounded-md bg-[#141920] border border-[#252c37] flex flex-col">
+          <span className="text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
             {t("ml.weight")}
           </span>
           <span className="text-lg font-bold font-mono text-cyan-400 tabular-nums">
@@ -474,17 +474,17 @@ export default function GradientDescentVisualizer() {
           </span>
         </div>
 
-        <div className="px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col">
-          <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+        <div className="px-4 py-3 rounded-md bg-[#141920] border border-[#252c37] flex flex-col">
+          <span className="text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
             {t("ml.lossCost")}
           </span>
-          <span className="text-lg font-bold font-mono text-indigo-300 tabular-nums">
+          <span className="text-lg font-bold font-mono text-rose-300 tabular-nums">
             {isNaN(currentLoss) ? "∞" : currentLoss.toFixed(3)}
           </span>
         </div>
 
-        <div className="px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col">
-          <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
+        <div className="px-4 py-3 rounded-md bg-[#141920] border border-[#252c37] flex flex-col">
+          <span className="text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
             {t("ml.gradient")}
           </span>
           <div className="flex items-center gap-1.5">
@@ -503,18 +503,18 @@ export default function GradientDescentVisualizer() {
       </div>
 
       {/* ── Canvas Visualization Area ───────────────────────────────────── */}
-      <div className="relative w-full rounded-2xl border border-slate-800 bg-slate-900/70 p-3 shadow-xl overflow-hidden flex flex-col items-center">
+      <div className="relative w-full rounded-lg border border-[#252c37] bg-[#141920] p-3 shadow-xl overflow-hidden flex flex-col items-center">
         <canvas
           ref={canvasRef}
           width={860}
           height={360}
-          className="w-full h-[320px] sm:h-[360px] rounded-xl block"
+          className="w-full h-[320px] sm:h-[360px] rounded-md block"
         />
 
         {/* Status Alert Overlay if Diverged or Converged */}
         {diverged && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm">
-            <div className="flex items-center gap-3 px-6 py-4 rounded-2xl bg-red-950/80 border border-red-500/50 shadow-2xl">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#090c10] backdrop-blur-sm">
+            <div className="flex items-center gap-3 px-6 py-4 rounded-lg bg-red-950/80 border border-red-500/50 shadow-2xl">
               <AlertTriangle className="w-6 h-6 text-red-400" />
               <div>
                 <p className="text-sm font-bold text-red-200">
@@ -529,7 +529,7 @@ export default function GradientDescentVisualizer() {
         )}
 
         {isConverged && history.length > 2 && (
-          <div className="absolute top-6 right-6 flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 backdrop-blur-md animate-in fade-in">
+          <div className="absolute top-6 right-6 flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 backdrop-blur-md animate-in fade-in">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
             <span className="text-xs font-semibold text-emerald-300">
               {t("ml.convergedBadge")}
@@ -539,11 +539,11 @@ export default function GradientDescentVisualizer() {
       </div>
 
       {/* ── Interactive Controls & Sliders ──────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 p-5 rounded-2xl bg-slate-900/50 border border-slate-800">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 p-5 rounded-lg bg-[#141920] border border-[#252c37]">
         {/* Learning Rate Slider */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-300">
+            <span className="font-semibold text-zinc-300">
               {t("ml.learningRate")}
             </span>
             <span
@@ -552,7 +552,7 @@ export default function GradientDescentVisualizer() {
                   ? "text-red-400"
                   : learningRate > 0.4
                   ? "text-amber-400"
-                  : "text-indigo-400"
+                  : "text-[#10b981]"
               }`}
             >
               {learningRate.toFixed(2)}
@@ -565,9 +565,9 @@ export default function GradientDescentVisualizer() {
             step={0.01}
             value={learningRate}
             onChange={(e) => setLearningRate(parseFloat(e.target.value))}
-            className="accent-indigo-500 cursor-pointer"
+            className="accent-[#10b981] cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+          <div className="flex justify-between text-[10px] text-zinc-500 font-mono">
             <span>{t("ml.lrSlow")}</span>
             <span>{t("ml.lrOvershoot")}</span>
           </div>
@@ -576,7 +576,7 @@ export default function GradientDescentVisualizer() {
         {/* Momentum Slider */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-300">
+            <span className="font-semibold text-zinc-300">
               {t("ml.momentum")}
             </span>
             <span className="font-mono font-bold text-cyan-400">
@@ -592,7 +592,7 @@ export default function GradientDescentVisualizer() {
             onChange={(e) => setMomentum(parseFloat(e.target.value))}
             className="accent-cyan-500 cursor-pointer"
           />
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+          <div className="flex justify-between text-[10px] text-zinc-500 font-mono">
             <span>{t("ml.momNone")}</span>
             <span>{t("ml.momHigh")}</span>
           </div>
@@ -601,7 +601,7 @@ export default function GradientDescentVisualizer() {
         {/* Starting Point (x0) Slider */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-300">
+            <span className="font-semibold text-zinc-300">
               {t("ml.initialPos")}
             </span>
             <span className="font-mono font-bold text-amber-400">
@@ -622,7 +622,7 @@ export default function GradientDescentVisualizer() {
             }}
             className="accent-amber-500 cursor-pointer disabled:opacity-40"
           />
-          <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+          <div className="flex justify-between text-[10px] text-zinc-500 font-mono">
             <span>-4.0</span>
             <span>+4.0</span>
           </div>
@@ -630,16 +630,16 @@ export default function GradientDescentVisualizer() {
       </div>
 
       {/* ── Action Buttons Bar ──────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#252c37] pt-4">
         <div className="flex items-center gap-2.5">
           {/* Play/Pause */}
           <button
             onClick={() => setIsRunning((r) => !r)}
             disabled={diverged}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 ${
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-md font-semibold text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 ${
               isRunning
                 ? "bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-900/30"
-                : "bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-900/40"
+                : "bg-[#10b981] hover:bg-[#059669] text-white shadow-lg "
             } disabled:opacity-40 disabled:cursor-not-allowed`}
           >
             {isRunning ? (
@@ -659,7 +659,7 @@ export default function GradientDescentVisualizer() {
           <button
             onClick={stepOptimization}
             disabled={isRunning || diverged}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-[#252c37] bg-[#141920] hover:bg-[#242933] text-zinc-300 hover:text-white text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
           >
             <SkipForward className="w-4 h-4" />
             {t("ml.step")}
@@ -668,7 +668,7 @@ export default function GradientDescentVisualizer() {
           {/* Reset Ball Button */}
           <button
             onClick={() => handleReset()}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-[#252c37] bg-[#141920] hover:bg-[#242933] text-zinc-300 hover:text-white text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
           >
             <RotateCcw className="w-4 h-4" />
             {t("ml.resetBall")}
@@ -676,7 +676,7 @@ export default function GradientDescentVisualizer() {
         </div>
 
         {/* Legend */}
-        <div className="flex items-center gap-4 text-xs text-slate-400">
+        <div className="flex items-center gap-4 text-xs text-zinc-400">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
             <span>{t("ml.currentWeight")}</span>
@@ -691,14 +691,14 @@ export default function GradientDescentVisualizer() {
       {/* ── Educational Explanation Banner ──────────────────────────────── */}
       <div
         suppressHydrationWarning
-        className="flex items-start gap-3.5 px-5 py-4 rounded-2xl border border-slate-700 bg-slate-900/80 shadow-lg"
+        className="flex items-start gap-3.5 px-5 py-4 rounded-lg border border-[#252c37] bg-[#141920] shadow-lg"
       >
-        <Sparkles className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
+        <Sparkles className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <p className="text-sm text-slate-200 leading-relaxed font-medium">
+          <p className="text-sm text-zinc-200 leading-relaxed font-medium">
             {t("ml.bannerMain")}
           </p>
-          <p className="text-xs text-slate-400 leading-normal">
+          <p className="text-xs text-zinc-400 leading-normal">
             {t("ml.bannerSub")}
           </p>
         </div>

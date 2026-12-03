@@ -507,7 +507,7 @@ function barColour(idx: number, step: Step, isDone: boolean): string {
     return "bg-rose-500 border-rose-400 text-rose-200 shadow-rose-500/30";
   if (step.comparingIndices.includes(idx))
     return "bg-amber-400 border-amber-300 text-amber-950 shadow-amber-400/30";
-  return "bg-indigo-600 border-indigo-500 text-indigo-200";
+  return "bg-[#10b981] border-[#10b981] text-rose-200";
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -673,24 +673,24 @@ export default function SortingVisualizer() {
       className="w-full flex flex-col gap-6"
     >
       {/* ── Top Header Bar: Algorithm Selector & Code Panel Toggle ──────── */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#252c37] pb-4">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800">
-            <Cpu className="w-4 h-4 text-indigo-400" />
-            <span className="text-xs font-mono font-semibold uppercase text-slate-300">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#141920] border border-[#252c37]">
+            <Cpu className="w-4 h-4 text-[#10b981]" />
+            <span className="text-xs font-mono font-semibold uppercase text-zinc-300">
               {t("sorting.labTitle")}
             </span>
           </div>
 
-          <div className="inline-flex rounded-xl bg-zinc-900 border border-zinc-800 p-1">
+          <div className="inline-flex rounded-md bg-[#141920] border border-[#252c37] p-1">
             {(["bubble", "merge"] as AlgoId[]).map((id) => (
               <button
                 key={id}
                 onClick={() => handleAlgoChange(id)}
-                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 ${
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 ${
                   algo === id
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-900/40"
-                    : "text-slate-400 hover:text-white hover:bg-zinc-800"
+                    ? "bg-[#10b981] text-white shadow-md "
+                    : "text-zinc-400 hover:text-white hover:bg-zinc-800"
                 }`}
               >
                 {id === "bubble" ? t("sorting.bubbleSort") : t("sorting.mergeSort")}
@@ -704,20 +704,20 @@ export default function SortingVisualizer() {
           onClick={() => setIsCodePanelOpen((o) => !o)}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg border text-xs font-mono font-medium transition-all ${
             isCodePanelOpen
-              ? "bg-zinc-900 border-zinc-700 text-indigo-300 hover:text-white"
-              : "bg-indigo-600/20 border-indigo-500/50 text-indigo-200 hover:bg-indigo-600/30"
+              ? "bg-[#141920] border-[#252c37] text-rose-300 hover:text-white"
+              : "bg-[#10b981]/12 border-[#10b981]/50 text-rose-200 hover:bg-[#10b981]/30"
           }`}
         >
-          <Code2 className="w-3.5 h-3.5 text-indigo-400" />
+          <Code2 className="w-3.5 h-3.5 text-[#10b981]" />
           <span>
             {isCodePanelOpen
               ? t("sorting.hideCodePanel")
               : t("sorting.showCodePanel")}
           </span>
           {isCodePanelOpen ? (
-            <ChevronUp className="w-3.5 h-3.5 text-slate-400" />
+            <ChevronUp className="w-3.5 h-3.5 text-zinc-400" />
           ) : (
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+            <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
           )}
         </button>
       </div>
@@ -734,8 +734,8 @@ export default function SortingVisualizer() {
         >
           {/* 1. Monospaced Telemetry Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+            <div className="px-3.5 py-2.5 rounded-md bg-[#141920]/90 border border-[#252c37] flex flex-col">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
                 {t("sorting.comparisons")}
               </span>
               <span className="text-lg font-bold font-mono text-amber-400 tabular-nums">
@@ -743,8 +743,8 @@ export default function SortingVisualizer() {
               </span>
             </div>
 
-            <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+            <div className="px-3.5 py-2.5 rounded-md bg-[#141920]/90 border border-[#252c37] flex flex-col">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
                 {algo === "bubble"
                   ? t("sorting.swaps")
                   : t("sorting.arrayWrites")}
@@ -754,8 +754,8 @@ export default function SortingVisualizer() {
               </span>
             </div>
 
-            <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+            <div className="px-3.5 py-2.5 rounded-md bg-[#141920]/90 border border-[#252c37] flex flex-col">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
                 {t("sorting.arraySize")}
               </span>
               <span className="text-lg font-bold font-mono text-cyan-400 tabular-nums">
@@ -763,11 +763,11 @@ export default function SortingVisualizer() {
               </span>
             </div>
 
-            <div className="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-col">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+            <div className="px-3.5 py-2.5 rounded-md bg-[#141920]/90 border border-[#252c37] flex flex-col">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
                 {t("sorting.activeStep")}
               </span>
-              <span className="text-lg font-bold font-mono text-indigo-300 tabular-nums">
+              <span className="text-lg font-bold font-mono text-rose-300 tabular-nums">
                 {stepIdx + 1} / {steps.length}
               </span>
             </div>
@@ -776,7 +776,7 @@ export default function SortingVisualizer() {
           {/* 2. Interactive Canvas */}
           <div
             suppressHydrationWarning
-            className="relative w-full rounded-2xl border border-zinc-800 bg-slate-900/70 p-4 shadow-xl overflow-hidden"
+            className="relative w-full rounded-lg border border-[#252c37] bg-[#141920] p-4 shadow-xl overflow-hidden"
             style={{ height: "340px" }}
             role="img"
             aria-label={t("sorting.canvasAria")}
@@ -825,8 +825,8 @@ export default function SortingVisualizer() {
 
             {/* Done Overlay */}
             {isDone && (
-              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px]">
-                <div className="flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-emerald-950/80 border border-emerald-500/40 shadow-2xl animate-in fade-in">
+              <div className="absolute inset-0 flex items-center justify-center bg-[#0d1015]/65 backdrop-blur-[2px]">
+                <div className="flex items-center gap-3 px-6 py-3.5 rounded-lg bg-emerald-950/80 border border-emerald-500/40 shadow-2xl animate-in fade-in">
                   <span className="text-emerald-400 font-bold text-xl">✓</span>
                   <div>
                     <p className="text-sm font-bold text-emerald-300">
@@ -845,10 +845,10 @@ export default function SortingVisualizer() {
           </div>
 
           {/* 3. Color Legend */}
-          <div className="flex flex-wrap items-center justify-between gap-y-2 text-[11px] text-slate-400 px-1">
+          <div className="flex flex-wrap items-center justify-between gap-y-2 text-[11px] text-zinc-400 px-1">
             <div className="flex flex-wrap gap-4">
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-indigo-600" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#10b981]" />
                 <span>{t("sorting.unsorted")}</span>
               </span>
               <span className="flex items-center gap-1.5">
@@ -869,25 +869,25 @@ export default function SortingVisualizer() {
           {/* 4. Real-time Localized Explanation Banner */}
           <div
             suppressHydrationWarning
-            className="flex items-start gap-3 px-4 py-3 rounded-xl border border-zinc-800 bg-zinc-900/80"
+            className="flex items-start gap-3 px-4 py-3 rounded-md border border-[#252c37] bg-[#141920]"
           >
-            <ChevronRight className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+            <ChevronRight className="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" />
             <p
               suppressHydrationWarning
-              className="text-xs sm:text-sm text-slate-200 leading-snug font-mono"
+              className="text-xs sm:text-sm text-zinc-200 leading-snug font-mono"
             >
               {t(`sorting.${currentStep.messageKey}`, currentStep.messageParams ?? {})}
             </p>
           </div>
 
           {/* 5. Playback Controls Toolbar */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-lg bg-[#141920] border border-[#252c37]">
             {/* Playback Buttons */}
             <div className="flex items-center gap-2">
               <button
                 onClick={() => handlePresetSelect("random")}
                 title={t("sorting.newRandomArray")}
-                className="p-2.5 rounded-xl border border-zinc-700 bg-zinc-800/80 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors"
+                className="p-2.5 rounded-md border border-[#252c37] bg-zinc-800/80 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors"
               >
                 <Shuffle className="w-4 h-4" />
               </button>
@@ -896,7 +896,7 @@ export default function SortingVisualizer() {
                 onClick={handleReset}
                 disabled={isFirst && !isPlaying}
                 title={t("sorting.reset")}
-                className="p-2.5 rounded-xl border border-zinc-700 bg-zinc-800/80 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
+                className="p-2.5 rounded-md border border-[#252c37] bg-zinc-800/80 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -905,14 +905,14 @@ export default function SortingVisualizer() {
                 onClick={handlePrev}
                 disabled={isFirst || isPlaying}
                 title={t("sorting.prevStep")}
-                className="p-2.5 rounded-xl border border-zinc-700 bg-zinc-800/80 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
+                className="p-2.5 rounded-md border border-[#252c37] bg-zinc-800/80 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
               >
                 <SkipBack className="w-4 h-4" />
               </button>
 
               <button
                 onClick={handlePlayPause}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-semibold transition-all shadow-lg shadow-indigo-900/40"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#10b981] hover:bg-[#059669] text-white text-xs font-mono font-semibold transition-all shadow-lg "
               >
                 {isPlaying ? (
                   <>
@@ -936,7 +936,7 @@ export default function SortingVisualizer() {
                 onClick={handleNext}
                 disabled={isDone || isPlaying}
                 title={t("sorting.nextStep")}
-                className="p-2.5 rounded-xl border border-zinc-700 bg-zinc-800/80 text-slate-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
+                className="p-2.5 rounded-md border border-[#252c37] bg-zinc-800/80 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors disabled:opacity-40"
               >
                 <SkipForward className="w-4 h-4" />
               </button>
@@ -944,7 +944,7 @@ export default function SortingVisualizer() {
 
             {/* Speed Slider */}
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-slate-400">
+              <span className="text-xs font-mono text-zinc-400">
                 {t("sorting.speed")}
               </span>
               <input
@@ -954,25 +954,25 @@ export default function SortingVisualizer() {
                 step={1}
                 value={speedIdx}
                 onChange={(e) => setSpeedIdx(Number(e.target.value))}
-                className="w-24 sm:w-28 accent-indigo-500 cursor-pointer"
+                className="w-24 sm:w-28 accent-[#10b981] cursor-pointer"
               />
-              <span className="text-xs font-mono font-bold text-indigo-400 w-8 tabular-nums">
+              <span className="text-xs font-mono font-bold text-[#10b981] w-8 tabular-nums">
                 {SPEED_OPTIONS[speedIdx].label}
               </span>
             </div>
           </div>
 
           {/* 6. Custom Data Injection Toolbar */}
-          <div className="flex flex-col gap-3 p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800">
+          <div className="flex flex-col gap-3 p-4 rounded-lg bg-[#141920] border border-[#252c37]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-mono font-semibold uppercase text-slate-400 flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-indigo-400" />
+              <span className="text-xs font-mono font-semibold uppercase text-zinc-400 flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-[#10b981]" />
                 {t("sorting.dataInjectionTitle")}
               </span>
 
               {/* Presets dropdown */}
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-mono text-slate-400">
+                <span className="text-[11px] font-mono text-zinc-400">
                   {t("sorting.presetsLabel")}
                 </span>
                 <select
@@ -982,7 +982,7 @@ export default function SortingVisualizer() {
                       e.target.value as "random" | "reversed" | "nearly" | "few"
                     )
                   }
-                  className="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-950 border border-zinc-700 text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#090c10] border border-[#252c37] text-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 cursor-pointer"
                 >
                   <option value="random">{t("sorting.presetRandom")}</option>
                   <option value="reversed">{t("sorting.presetReversed")}</option>
@@ -1002,11 +1002,11 @@ export default function SortingVisualizer() {
                 value={customInput}
                 onChange={(e) => setCustomInput(e.target.value)}
                 placeholder={t("sorting.customPlaceholder")}
-                className="flex-1 px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="flex-1 px-3.5 py-2 rounded-md bg-[#090c10] border border-[#252c37] text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50"
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-mono font-medium text-slate-200 hover:text-white transition-colors"
+                className="px-4 py-2 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-[#252c37] text-xs font-mono font-medium text-zinc-200 hover:text-white transition-colors"
               >
                 {t("sorting.apply")}
               </button>
@@ -1022,30 +1022,30 @@ export default function SortingVisualizer() {
         {isCodePanelOpen && (
           <div className="lg:col-span-5 xl:col-span-5 flex flex-col gap-4 animate-in fade-in duration-200">
             {/* Code Execution Viewer Terminal */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl flex flex-col">
+            <div className="rounded-lg border border-[#252c37] bg-[#090c10] overflow-hidden shadow-2xl flex flex-col">
               {/* Terminal Title Bar */}
-              <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-900/90 border-b border-zinc-800">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#141920]/90 border-b border-[#252c37]">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400 ml-2">
+                  <span className="text-[11px] font-mono text-zinc-400 ml-2">
                     {codeTemplate.name}
                   </span>
                 </div>
 
                 {/* Language Switcher Tabs */}
-                <div className="inline-flex rounded-lg bg-zinc-950 border border-zinc-800 p-0.5">
+                <div className="inline-flex rounded-lg bg-[#090c10] border border-[#252c37] p-0.5">
                   {(["python", "cpp", "pseudo"] as CodeLanguage[]).map((langId) => (
                     <button
                       key={langId}
                       onClick={() => setActiveLang(langId)}
                       className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-medium transition-all ${
                         activeLang === langId
-                          ? "bg-indigo-600 text-white shadow-sm"
-                          : "text-slate-400 hover:text-white hover:bg-zinc-800"
+                          ? "bg-[#10b981] text-white shadow-sm"
+                          : "text-zinc-400 hover:text-white hover:bg-zinc-800"
                       }`}
                     >
                       {langId === "cpp"
@@ -1059,7 +1059,7 @@ export default function SortingVisualizer() {
               </div>
 
               {/* Code Line Listing with Real-Time Active Line Highlight */}
-              <div className="p-3 font-mono text-xs overflow-x-auto select-none bg-zinc-950/90 max-h-[360px] overflow-y-auto">
+              <div className="p-3 font-mono text-xs overflow-x-auto select-none bg-[#090c10]/90 max-h-[360px] overflow-y-auto">
                 {codeTemplate.lines.map((codeText, index) => {
                   const lineNum = index + 1;
                   const isCurrentExecuting = lineNum === activeHighlightedLine;
@@ -1069,12 +1069,12 @@ export default function SortingVisualizer() {
                       key={lineNum}
                       className={`flex items-center py-0.5 px-2 rounded transition-colors duration-100 ${
                         isCurrentExecuting
-                          ? "bg-indigo-950/80 border-l-2 border-indigo-400 text-indigo-200 font-semibold shadow-inner"
-                          : "text-slate-400 hover:text-slate-200"
+                          ? "bg-[#10b981]/15 border-l-2 border-[#10b981] text-rose-200 font-semibold shadow-inner"
+                          : "text-zinc-400 hover:text-zinc-200"
                       }`}
                     >
                       {/* Line Number & Execution Pointer */}
-                      <span className="w-6 shrink-0 text-slate-600 text-[10px] select-none text-right pr-2">
+                      <span className="w-6 shrink-0 text-zinc-600 text-[10px] select-none text-right pr-2">
                         {isCurrentExecuting ? "▶" : lineNum}
                       </span>
                       {/* Code Content */}
@@ -1088,23 +1088,23 @@ export default function SortingVisualizer() {
             </div>
 
             {/* Big-O Complexity Card */}
-            <div className="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800 flex flex-col gap-4 shadow-lg">
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <div className="p-5 rounded-lg bg-[#141920]/70 border border-[#252c37] flex flex-col gap-4 shadow-lg">
+              <div className="flex items-center justify-between border-b border-[#252c37] pb-3">
                 <div className="flex items-center gap-2">
                   <Activity className="w-4 h-4 text-cyan-400" />
-                  <span className="text-xs font-mono font-semibold uppercase text-slate-200">
+                  <span className="text-xs font-mono font-semibold uppercase text-zinc-200">
                     {t("sorting.complexityTitle")}
                   </span>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-indigo-300 border border-zinc-700">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-rose-300 border border-[#252c37]">
                   {algo.toUpperCase()}
                 </span>
               </div>
 
               {/* 4 Metric Badges Grid */}
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase">
+                <div className="p-2.5 rounded-md bg-[#090c10] border border-[#252c37] flex flex-col">
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase">
                     {t("sorting.worstCase")}
                   </span>
                   <span className="text-sm font-bold font-mono text-rose-400">
@@ -1112,8 +1112,8 @@ export default function SortingVisualizer() {
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase">
+                <div className="p-2.5 rounded-md bg-[#090c10] border border-[#252c37] flex flex-col">
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase">
                     {t("sorting.averageCase")}
                   </span>
                   <span className="text-sm font-bold font-mono text-amber-400">
@@ -1121,8 +1121,8 @@ export default function SortingVisualizer() {
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase">
+                <div className="p-2.5 rounded-md bg-[#090c10] border border-[#252c37] flex flex-col">
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase">
                     {t("sorting.bestCase")}
                   </span>
                   <span className="text-sm font-bold font-mono text-emerald-400">
@@ -1130,8 +1130,8 @@ export default function SortingVisualizer() {
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col">
-                  <span className="text-[10px] font-mono text-slate-500 uppercase">
+                <div className="p-2.5 rounded-md bg-[#090c10] border border-[#252c37] flex flex-col">
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase">
                     {t("sorting.auxSpace")}
                   </span>
                   <span className="text-sm font-bold font-mono text-cyan-400">
@@ -1141,7 +1141,7 @@ export default function SortingVisualizer() {
               </div>
 
               {/* Stability & Theoretical summary */}
-              <div className="flex items-center justify-between text-xs font-mono pt-1 text-slate-400 border-t border-zinc-800">
+              <div className="flex items-center justify-between text-xs font-mono pt-1 text-zinc-400 border-t border-[#252c37]">
                 <span>{t("sorting.stabilityLabel")}</span>
                 <span className="font-semibold text-emerald-400">
                   {complexity.stable
@@ -1150,7 +1150,7 @@ export default function SortingVisualizer() {
                 </span>
               </div>
 
-              <p className="text-xs text-slate-400 leading-relaxed font-sans">
+              <p className="text-xs text-zinc-400 leading-relaxed font-sans">
                 {t(complexity.descKey)}
               </p>
             </div>

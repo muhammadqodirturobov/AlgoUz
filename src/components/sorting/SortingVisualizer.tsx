@@ -128,10 +128,10 @@ export default function SortingVisualizer() {
             <button
               key={algo.id}
               onClick={() => handleAlgoChange(algo)}
-              className={`px-3.5 py-1.5 rounded-lg text-sm font-medium border transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 ${
+              className={`px-3.5 py-1.5 rounded-lg text-sm font-medium border transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 ${
                 isActive
-                  ? "bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-900/30"
-                  : "bg-slate-900 border-slate-700 text-slate-400 hover:text-white hover:border-slate-600"
+                  ? "bg-[#10b981] border-[#10b981] text-white shadow-lg "
+                  : "bg-[#141920] border-[#252c37] text-zinc-400 hover:text-white hover:border-zinc-600"
               }`}
             >
               {lang === "uz" ? algo.labelUz : algo.labelEn}
@@ -141,21 +141,21 @@ export default function SortingVisualizer() {
       </div>
 
       {/* ── Info Bar ───────────────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 px-3.5 py-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-slate-400">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 px-3.5 py-2.5 rounded-lg bg-[#141920] border border-[#252c37] text-xs text-zinc-400">
         <span className="flex items-center gap-1.5">
-          <Info className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+          <Info className="w-3.5 h-3.5 text-[#10b981] shrink-0" />
           <span className="font-semibold text-white">
             {lang === "uz" ? selectedAlgo.labelUz : selectedAlgo.labelEn}
           </span>
         </span>
-        <span>Time: <span className="text-indigo-300 font-mono">{selectedAlgo.timeComplexity}</span></span>
-        <span>Space: <span className="text-indigo-300 font-mono">{selectedAlgo.spaceComplexity}</span></span>
+        <span>Time: <span className="text-rose-300 font-mono">{selectedAlgo.timeComplexity}</span></span>
+        <span>Space: <span className="text-rose-300 font-mono">{selectedAlgo.spaceComplexity}</span></span>
         <span>Stable: <span className={selectedAlgo.stable ? "text-emerald-400" : "text-red-400"}>{selectedAlgo.stable ? "Yes" : "No"}</span></span>
       </div>
 
       {/* ── Bar Canvas ─────────────────────────────────────────────────── */}
       <div
-        className="relative w-full rounded-xl border border-slate-800 bg-slate-900/50 overflow-hidden"
+        className="relative w-full rounded-md border border-[#252c37] bg-[#141920] overflow-hidden"
         style={{ height: "340px" }}
       >
         {/* Decorative grid */}
@@ -172,8 +172,8 @@ export default function SortingVisualizer() {
 
         {/* Done overlay */}
         {isDone && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm">
-            <div className="flex items-center gap-2.5 px-5 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#090c10] backdrop-blur-sm">
+            <div className="flex items-center gap-2.5 px-5 py-3 rounded-md bg-emerald-500/10 border border-emerald-500/30">
               <CheckCircle2 className="w-5 h-5 text-emerald-400" />
               <span className="text-emerald-300 font-semibold text-sm">
                 {lang === "uz"
@@ -186,9 +186,9 @@ export default function SortingVisualizer() {
       </div>
 
       {/* ── Legend ─────────────────────────────────────────────────────── */}
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
         {[
-          { color: "bg-indigo-500",  label: "Unsorted" },
+          { color: "bg-[#10b981]",  label: "Unsorted" },
           { color: "bg-yellow-400",  label: "Comparing" },
           { color: "bg-red-500",     label: "Swapping" },
           { color: "bg-sky-400",     label: "Writing" },

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { DSA_GUIDED_LESSONS } from "@/lib/dsa/lessons";
 import { PRACTICE_PROBLEMS } from "@/lib/practice/problems";
 import { SITE_URL } from "@/lib/seo";
 
@@ -22,6 +23,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1.0 : 0.8,
   }));
 
+  const dsaLessonEntries: MetadataRoute.Sitemap = DSA_GUIDED_LESSONS.map(
+    (lesson) => ({
+      url: `${SITE_URL}/dsa/lessons/${lesson.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    })
+  );
+
   const practiceEntries: MetadataRoute.Sitemap = PRACTICE_PROBLEMS.map((p) => ({
     url: `${SITE_URL}/practice/${p.slug}`,
     lastModified: now,
@@ -29,5 +39,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...baseEntries, ...practiceEntries];
+  return [...baseEntries, ...dsaLessonEntries, ...practiceEntries];
 }

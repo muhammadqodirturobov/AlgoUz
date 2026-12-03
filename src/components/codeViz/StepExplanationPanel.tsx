@@ -16,9 +16,9 @@ export default function StepExplanationPanel({
 
   if (!step) {
     return (
-      <div className="flex items-start gap-3 px-4 py-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/60">
-        <ChevronRight className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+      <div className="flex items-start gap-3 px-4 py-3.5 rounded-lg border border-[#252c37] bg-[#141920]">
+        <ChevronRight className="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" />
+        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
           {t("codeVizLab.stepExpl.idlePrompt")}
         </p>
       </div>
@@ -30,7 +30,7 @@ export default function StepExplanationPanel({
 
   let eventLabel = t("codeVizLab.stepExpl.eventLine");
   let badgeClass =
-    "bg-indigo-500/15 text-indigo-300 border-indigo-500/30";
+    "bg-[#10b981]/12 text-rose-300 border-[#10b981]/30";
   let description = t("codeVizLab.stepExpl.descLine", {
     func: funcName,
     line: step.line,
@@ -62,9 +62,9 @@ export default function StepExplanationPanel({
   }
 
   return (
-    <div className="flex flex-col gap-2 px-4 py-3.5 rounded-2xl border border-zinc-800 bg-zinc-900/70">
+    <div className="flex flex-col gap-2 px-4 py-3.5 rounded-lg border border-[#252c37] bg-[#141920]/70">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
           {t("codeVizLab.stepExpl.title")}
         </span>
         <span
@@ -75,8 +75,8 @@ export default function StepExplanationPanel({
       </div>
 
       <div className="flex items-start gap-2.5">
-        <ChevronRight className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
-        <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-mono">
+        <ChevronRight className="w-4 h-4 text-[#10b981] shrink-0 mt-0.5" />
+        <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed font-mono">
           {description}
         </p>
       </div>

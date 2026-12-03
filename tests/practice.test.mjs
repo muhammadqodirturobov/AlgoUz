@@ -5,6 +5,14 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { PRACTICE_PROBLEMS } from "../src/lib/practice/problems.ts";
+import { PROBLEM_GUIDES, buildTwoSumTrace } from "../src/lib/practice/guides.ts";
+import {
+  buildBinarySearchTrace,
+  buildValidBracketsTrace,
+  buildReverseLinkedListTrace,
+  buildMergeIntervalsTrace,
+  buildClimbingStairsTrace,
+} from "../src/lib/practice/traces.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -186,10 +194,35 @@ def subarray_sum_k(nums, k):
         freq[prefix] += 1
     return total
 `,
+  "reverse-linked-list": `
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def reverse_linked_list(values):
+    dummy = ListNode()
+    tail = dummy
+    for v in values:
+        tail.next = ListNode(v)
+        tail = tail.next
+    prev = None
+    curr = dummy.next
+    while curr:
+        next_node = curr.next
+        curr.next = prev
+        prev = curr
+        curr = next_node
+    out = []
+    while prev:
+        out.append(prev.val)
+        prev = prev.next
+    return out
+`,
 };
 
 test("Problem catalog schema, translations, and test-case JSON validity", () => {
-  assert.equal(PRACTICE_PROBLEMS.length, 16);
+  assert.equal(PRACTICE_PROBLEMS.length, 17);
   const seenSlugs = new Set();
 
   PRACTICE_PROBLEMS.forEach((p, idx) => {
@@ -399,4 +432,49 @@ test("Judge engine handles verdicts, malformed inputs, unexpected types, and run
   assert.equal(outputs[10].verdict, "runtime_error");
   assert.equal(outputs[12].verdict, "accepted");
   assert.equal(outputs[13].verdict, "runtime_error");
+});
+
+test("All 6 interactive algorithm guides and trace generators produce valid, line-synced steps", () => {
+  const expectedSlugs = [
+    "two-sum-indices",
+    "binary-search-index",
+    "valid-brackets",
+    "reverse-linked-list",
+    "merge-overlapping-intervals",
+    "climbing-stairs-ways",
+  ];
+  for (const slug of expectedSlugs) {
+    const g = PROBLEM_GUIDES[slug];
+    assert.ok(g, `Missing guide for ${slug}`);
+    assert.ok(g.hints.length >= 3, `Expected >= 3 hints for ${slug}`);
+    assert.ok(g.animation.codeLines.length >= 3, `Missing codeLines for ${slug}`);
+  }
+
+  const ts = buildTwoSumTrace([2, 7, 11, 15], 9);
+  assert.deepEqual(ts[ts.length - 1].resultIndices, [0, 1]);
+
+  const bsFound = buildBinarySearchTrace([-1, 0, 3, 5, 9, 12], 9);
+  assert.equal(bsFound[bsFound.length - 1].state.foundIndex, 4);
+  const bsMiss = buildBinarySearchTrace([-1, 0, 3, 5, 9, 12], 2);
+  assert.equal(bsMiss[bsMiss.length - 1].state.foundIndex, -1);
+
+  const vpOk = buildValidBracketsTrace("({[]})");
+  assert.equal(vpOk[vpOk.length - 1].state.isValid, true);
+  const vpBad = buildValidBracketsTrace("([)]");
+  assert.equal(vpBad[vpBad.length - 1].state.isValid, false);
+
+  const rll = buildReverseLinkedListTrace([1, 2, 3]);
+  assert.equal(rll[rll.length - 1].state.prevIdx, 2);
+  const rllSingle = buildReverseLinkedListTrace([7]);
+  assert.equal(rllSingle[rllSingle.length - 1].state.prevIdx, 0);
+
+  const mi = buildMergeIntervalsTrace([[1, 3], [2, 6], [8, 10]]);
+  assert.deepEqual(mi[mi.length - 1].state.merged, [[1, 6], [8, 10]]);
+  const miTouch = buildMergeIntervalsTrace([[1, 4], [4, 5]]);
+  assert.deepEqual(miTouch[miTouch.length - 1].state.merged, [[1, 5]]);
+
+  const cs5 = buildClimbingStairsTrace(5);
+  assert.equal(cs5[cs5.length - 1].state.dp[5], 8);
+  const cs1 = buildClimbingStairsTrace(1);
+  assert.equal(cs1[cs1.length - 1].state.dp[1], 1);
 });
