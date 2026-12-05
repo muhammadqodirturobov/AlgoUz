@@ -11,7 +11,17 @@ function sanitizeNextPath(raw: string | null): string {
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
+  const errorParam = searchParams.get("error");
+  const errorCode = searchParams.get("error_code");
   const next = sanitizeNextPath(searchParams.get("next"));
+
+  if (errorParam || errorCode) {
+    const mappedError =
+      errorCode === "otp_expired" || errorParam === "access_denied"
+        ? "expired_link"
+        : "auth_callback_failed";
+    return NextResponse.redirect(`${origin}/login?error=${mappedError}`);
+  }
 
   if (code) {
     const supabase = await createClient();
@@ -19,6 +29,10 @@ export async function GET(request: Request) {
     if (!error) {
       return NextResponse.redirect(`${origin}${next}`);
     }
+    const isExpired = error.message?.toLowerCase().includes("expired");
+    return NextResponse.redirect(
+      `${origin}/login?error=${isExpired ? "expired_link" : "auth_callback_failed"}`
+    );
   }
 
   return NextResponse.redirect(`${origin}/login?error=auth_callback_failed`);

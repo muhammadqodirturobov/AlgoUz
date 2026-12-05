@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Sign In",
-  description: "Sign in or create an AlgoUZ student account with Supabase Auth.",
+  description: "Sign in or create an AlgoUZ student account to save and sync your progress.",
   path: "/login",
   noIndex: true,
 });
@@ -14,7 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string; error?: string }>;
+  searchParams: Promise<{ next?: string; error?: string; mode?: string }>;
 }) {
   const params = await searchParams;
   const supabase = await createClient();
@@ -27,19 +27,31 @@ export default async function LoginPage({
       ? params.next
       : "/dashboard";
 
-  if (user) {
+  const initialMode =
+    params.mode === "signup"
+      ? "signup"
+      : params.mode === "reset"
+      ? "reset"
+      : "signin";
+
+  // Allow authenticated recovery sessions to complete password reset.
+  if (user && initialMode !== "reset") {
     redirect(nextPath);
   }
 
+  const initialErrorCode =
+    params.error === "expired_link"
+      ? "expired_link"
+      : params.error === "auth_callback_failed"
+      ? "auth_callback_failed"
+      : undefined;
+
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[var(--bg-canvas)] px-4 py-12">
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[var(--bg-canvas)] px-4 py-10 sm:py-14">
       <LoginForm
         nextPath={nextPath}
-        initialError={
-          params.error === "auth_callback_failed"
-            ? "Authentication callback failed. Please try signing in again."
-            : undefined
-        }
+        initialMode={initialMode}
+        initialErrorCode={initialErrorCode}
       />
     </div>
   );
