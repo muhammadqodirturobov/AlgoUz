@@ -277,12 +277,12 @@ export default function DsaLearningHub() {
                       <Badge tone="amber">
                         {t("dsaHub.status.current")}
                       </Badge>
-                    ) : (
+                    ) : !isSolved ? (
                       <Badge tone="neutral">
                         <Clock className="h-3 w-3" />
                         {t("dsaHub.status.upcoming")}
                       </Badge>
-                    )}
+                    ) : null}
                     {isSolved && (
                       <Badge tone="teal">
                         {t("practiceLab.filters.status.solved")}

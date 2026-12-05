@@ -203,7 +203,8 @@
       "reset": "Qayta",
       "speed": "Tezlik:",
       "stepCounter": "{{current}} / {{total}} qadam",
-      "sliderAria": "Ijro qadamlari slayderi"
+      "sliderAria": "Ijro qadamlari slayderi",
+      "idlePrompt": "Kodni qadamma-qadam kuzatish uchun yuqoridagi «Ishga tushirish» tugmasini bosing."
     },
     "console": {
       "title": "Chiqish Konsoli (stdout)",
@@ -304,6 +305,7 @@
         "twoPointers": "Ikki ko'rsatkich",
         "binarySearch": "Ikkilik qidiruv",
         "stack": "Stek",
+        "linkedList": "Bog'langan ro'yxat",
         "hashing": "Xesh-jadval",
         "dp": "Dinamik dasturlash",
         "math": "Matematika"
@@ -468,7 +470,7 @@
       "label": "Interfeys ko'rinishi · Python bajarish va stek",
       "fileName": "two_sum.py",
       "stepLabel": "4 / 9-qadam",
-      "runtimeTag": "Pyodide Worker",
+      "runtimeTag": "Python 3",
       "callStackTitle": "Chaqiruvlar steki",
       "memoryTitle": "Xotira va o'zgaruvchilar",
       "activeLineNote": "7 qiymati tekshirilmoqda: 9 - 7 = 2 xesh-jadvalda topildi"
@@ -499,7 +501,7 @@
         },
         "systemDesign": {
           "title": "Tizim arxitekturasi (System Design)",
-          "description": "Keshlash, yuklama taqsimlash va kengaytiriladigan backend tizimlari bo'yicha o'quv moduli."
+          "description": "5 ta dars, 3 ta real keys va interaktiv arxitektura konstruktori."
         },
         "interview": {
           "title": "Texnik suhbatga tayyorgarlik",
@@ -634,6 +636,13 @@
       "step1Subtitle": "Algoritmning asosiy g'oyasi va kirish/chiqish mantiqini vizual ko'ring.",
       "step2Title": "2. Interaktiv texnik simulyatsiya",
       "step2Subtitle": "Ko'k — ko'rsatkichlar, sariq — joriy amal, feruza — tuzilma, binafsha — xotira, yashil — natija.",
+      "legend": {
+        "pointers": "Ko'rsatkichlar",
+        "active": "Joriy amal",
+        "structure": "Tuzilma",
+        "memory": "Xotira",
+        "match": "Natija"
+      },
       "step3Title": "3. Kod tahlili, maslahatlar va murakkablik",
       "step3Subtitle": "Bosqichma-bosqich maslahatlar, brute force vs optimal yechim va ko'p uchraydigan xatolar.",
       "step3ToggleShow": "Maslahatlar va tahlilni ochish",

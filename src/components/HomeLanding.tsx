@@ -57,11 +57,11 @@ const HIGHLIGHT_KEYS = [
 ] as const;
 
 const FEATURED_PROBLEM_SLUGS = [
+  "sum-of-positives",
+  "count-vowels",
   "two-sum-indices",
-  "valid-brackets",
-  "max-subarray-kadane",
   "binary-search-index",
-  "subarray-sum-equals-k",
+  "valid-brackets",
 ] as const;
 
 const PREVIEW_NUMS = [2, 7, 11, 15];
@@ -131,31 +131,6 @@ export default function HomeLanding() {
                 className="inline-flex h-10 items-center gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
               >
                 <span>{t("home.secondaryCta")}</span>
-              </Link>
-            </div>
-
-            {/* Direct Lab Links */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-hairline)] pt-4 text-xs">
-              <Link
-                href="/practice/two-sum-indices"
-                className="inline-flex items-center gap-1.5 font-mono text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
-              >
-                <span>#6 Two Sum</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/code-viz"
-                className="inline-flex items-center gap-1.5 font-mono text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
-              >
-                <span>{tc("nav.codeViz")}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/system-design"
-                className="inline-flex items-center gap-1.5 font-mono text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-text)]"
-              >
-                <span>{tc("nav.systemDesign")}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>

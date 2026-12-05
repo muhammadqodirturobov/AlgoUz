@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 import {
   AlertCircle,
   CheckCircle2,
+  Eye,
+  EyeOff,
   KeyRound,
   Lock,
   Mail,
@@ -26,6 +28,7 @@ export default function LoginForm({
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [needsVerification, setNeedsVerification] = useState(false);
   const [msg, setMsg] = useState<{
@@ -210,15 +213,25 @@ export default function LoginForm({
       <button
         type="button"
         onClick={handleGoogle}
-        className="mb-4 flex w-full items-center justify-center gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-zinc-800"
+        className="mb-4 flex w-full items-center justify-center gap-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:bg-[var(--bg-surface-hover)]"
       >
         <span>{tc("authModal.continueGoogle")}</span>
       </button>
 
+      <div className="mb-4 flex items-center gap-3 text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
+        <span className="h-px flex-1 bg-[var(--border-hairline)]" />
+        <span>{tc("authModal.orWithEmail")}</span>
+        <span className="h-px flex-1 bg-[var(--border-hairline)]" />
+      </div>
+
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="relative">
+          <label htmlFor="login-email" className="sr-only">
+            {tc("authModal.emailPlaceholder")}
+          </label>
           <Mail className="absolute left-3 top-3 h-4 w-4 text-[var(--text-muted)]" />
           <input
+            id="login-email"
             type="email"
             required
             value={email}
@@ -229,16 +242,32 @@ export default function LoginForm({
         </div>
 
         <div className="relative">
+          <label htmlFor="login-password" className="sr-only">
+            Password
+          </label>
           <KeyRound className="absolute left-3 top-3 h-4 w-4 text-[var(--text-muted)]" />
           <input
-            type="password"
+            id="login-password"
+            type={showPassword ? "text" : "password"}
             required
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2.5 pl-9 pr-3 text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
+            className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] py-2.5 pl-9 pr-9 text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50"
           />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute right-2.5 top-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" />
+            ) : (
+              <Eye className="h-4 w-4" />
+            )}
+          </button>
         </div>
 
         <button

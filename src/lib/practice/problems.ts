@@ -1006,7 +1006,7 @@ export const PRACTICE_PROBLEMS: PracticeProblem[] = [
     id: 17,
     slug: "reverse-linked-list",
     difficulty: "easy",
-    category: "twoPointers",
+    category: "linkedList",
     functionName: "reverse_linked_list",
     title: {
       uz: "Bog'langan ro'yxatni teskari qilish",

@@ -254,6 +254,20 @@ export default function CodeExecutionVisualizer() {
             onSpeedChange={setSpeedIdx}
           />
 
+          {totalSteps === 0 && traceResult.status === "idle" && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-blue-500/30 bg-blue-500/10 px-4 py-2.5 text-xs text-blue-200">
+              <span>{t("codeVizLab.controls.idlePrompt")}</span>
+              <button
+                type="button"
+                onClick={handleRunTrace}
+                disabled={isBusy}
+                className="shrink-0 rounded bg-[#10b981] px-3 py-1.5 font-mono text-xs font-semibold text-white hover:bg-[#059669] disabled:opacity-50"
+              >
+                {t("codeVizLab.runAndTrace")}
+              </button>
+            </div>
+          )}
+
           {/* Status & Warning Banners */}
           {initError && (
             <div className="flex items-start gap-2.5 p-3.5 rounded-md border border-rose-500/40 bg-rose-950/40 text-xs font-mono text-rose-200">

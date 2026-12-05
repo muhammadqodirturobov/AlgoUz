@@ -191,13 +191,32 @@ export default function DsaLessonPlayer({
 
       {/* 2. Interactive Technical Visualization */}
       <section className="space-y-4">
-        <div className="space-y-1">
+        <div className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--text-primary)]">
             {t("dsaHub.guidedPath.step2Title")}
           </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
-            {t("dsaHub.guidedPath.step2Subtitle")}
-          </p>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5">
+              <span className="h-2 w-2 rounded-full bg-blue-500" aria-hidden="true" />
+              <span>{t("dsaHub.guidedPath.legend.pointers")}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5">
+              <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
+              <span>{t("dsaHub.guidedPath.legend.active")}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5">
+              <span className="h-2 w-2 rounded-full bg-teal-500" aria-hidden="true" />
+              <span>{t("dsaHub.guidedPath.legend.structure")}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5">
+              <span className="h-2 w-2 rounded-full bg-violet-500" aria-hidden="true" />
+              <span>{t("dsaHub.guidedPath.legend.memory")}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>{t("dsaHub.guidedPath.legend.match")}</span>
+            </span>
+          </div>
         </div>
         <div className="theme-dark rounded-lg text-zinc-100">
           <AlgorithmAnimationPlayer

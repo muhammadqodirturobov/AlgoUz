@@ -9,6 +9,7 @@ export type ProblemCategory =
   | "twoPointers"
   | "binarySearch"
   | "stack"
+  | "linkedList"
   | "hashing"
   | "dp"
   | "math";

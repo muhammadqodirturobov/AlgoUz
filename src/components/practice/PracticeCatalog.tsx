@@ -16,6 +16,7 @@ const CATEGORIES: ProblemCategory[] = [
   "twoPointers",
   "binarySearch",
   "stack",
+  "linkedList",
   "hashing",
   "dp",
 ];

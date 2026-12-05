@@ -203,7 +203,8 @@
       "reset": "Reset",
       "speed": "Speed:",
       "stepCounter": "Step {{current}} / {{total}}",
-      "sliderAria": "Execution step timeline slider"
+      "sliderAria": "Execution step timeline slider",
+      "idlePrompt": "Click Run & Trace above to execute and step through the code."
     },
     "console": {
       "title": "Output Console (stdout)",
@@ -304,6 +305,7 @@
         "twoPointers": "Two Pointers",
         "binarySearch": "Binary Search",
         "stack": "Stack",
+        "linkedList": "Linked List",
         "hashing": "Hash Table",
         "dp": "Dynamic Programming",
         "math": "Math"
@@ -468,7 +470,7 @@
       "label": "Interface Preview · Python Execution & Stack",
       "fileName": "two_sum.py",
       "stepLabel": "Step 4 / 9",
-      "runtimeTag": "Pyodide Worker",
+      "runtimeTag": "Python 3",
       "callStackTitle": "Call Stack",
       "memoryTitle": "Memory & Locals",
       "activeLineNote": "Checking 7: 9 - 7 = 2 found in hash map"
@@ -499,7 +501,7 @@
         },
         "systemDesign": {
           "title": "System Design",
-          "description": "Upcoming learning module covering caching, load balancing, and scalable backend architecture."
+          "description": "5 interactive lessons, 3 real-world case studies, and an architecture builder."
         },
         "interview": {
           "title": "Technical Interview Preparation",
@@ -634,6 +636,13 @@
       "step1Subtitle": "Grasp the core intuition and input/output logic visually before tracing code.",
       "step2Title": "2. Interactive Technical Simulation",
       "step2Subtitle": "Blue = pointers, Amber = active step, Teal = data structure, Violet = memory, Emerald = match.",
+      "legend": {
+        "pointers": "Pointers",
+        "active": "Active Step",
+        "structure": "Data Structure",
+        "memory": "Memory",
+        "match": "Match / Result"
+      },
       "step3Title": "3. Code Walkthrough, Hints & Complexity",
       "step3Subtitle": "Progressive hints, brute-force vs optimal comparison, complexity notes, and common mistakes.",
       "step3ToggleShow": "Show Hints & Code Walkthrough",

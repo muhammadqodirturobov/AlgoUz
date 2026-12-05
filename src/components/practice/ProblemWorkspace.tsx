@@ -78,9 +78,6 @@ export default function ProblemWorkspace({
 
   const [code, setCode] = useState(problem.starterCode);
   const [activeTab, setActiveTab] = useState<LeftTab>("problem");
-  const [workspaceMode, setWorkspaceMode] = useState<WorkspaceMode>(
-    guide ? "learning" : "solving"
-  );
   const [draftSavedNotice, setDraftSavedNotice] = useState(false);
   const [activeStep, setActiveStep] = useState<ActiveStepSnapshot | null>(null);
   const hydratedSlugRef = useRef<string | null>(null);
@@ -105,7 +102,7 @@ export default function ProblemWorkspace({
 
   const handleLoadCodeIntoEditor = (nextCode: string) => {
     handleCodeChange(nextCode);
-    setWorkspaceMode("solving");
+    setActiveTab("problem");
   };
 
   const handleReset = () => {
@@ -146,9 +143,14 @@ export default function ProblemWorkspace({
   const statusKey = mapWorkerStateKey(workerState);
 
   const leftColSpan =
-    workspaceMode === "learning" ? "lg:col-span-7" : "lg:col-span-5";
+    activeTab === "learn" ? "lg:col-span-7" : "lg:col-span-5";
   const rightColSpan =
-    workspaceMode === "learning" ? "lg:col-span-5" : "lg:col-span-7";
+    activeTab === "learn" ? "lg:col-span-5" : "lg:col-span-7";
+
+  const categoryLabel = t(`practiceLab.filters.category.${problem.category}`);
+  const extraTopics = (guide?.topics ?? []).filter(
+    (topic) => topic[lang].toLowerCase() !== categoryLabel.toLowerCase()
+  );
 
   return (
     <div className="space-y-5 pb-8 text-zinc-100">
@@ -178,10 +180,10 @@ export default function ProblemWorkspace({
             </span>
 
             <span className="rounded-lg border border-[#252c37] bg-[#141920] px-2.5 py-0.5 text-xs text-zinc-300">
-              {t(`practiceLab.filters.category.${problem.category}`)}
+              {categoryLabel}
             </span>
 
-            {guide?.topics.map((topic, idx) => (
+            {extraTopics.map((topic, idx) => (
               <span
                 key={idx}
                 className="rounded-lg border border-[#10b981]/25 bg-[#10b981]/10 px-2.5 py-0.5 text-xs text-emerald-200"
@@ -202,47 +204,15 @@ export default function ProblemWorkspace({
             {dsaLesson && (
               <Link
                 href={`/dsa/lessons/${dsaLesson.slug}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-blue-500/35 bg-blue-500/10 px-2.5 font-mono text-xs font-medium text-blue-300 transition hover:bg-blue-500/20"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-blue-500/35 bg-blue-500/10 px-3 py-1.5 font-mono text-xs font-medium text-blue-300 transition hover:bg-blue-500/20"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>{t("dsaHub.guidedPath.guidedLessonLink")}</span>
               </Link>
             )}
-            {/* Learning / Solving Mode Switcher */}
-            <div className="inline-flex rounded-md border border-[#252c37] bg-[#141920] p-1 text-xs">
-              <button
-                type="button"
-                onClick={() => {
-                  setWorkspaceMode("learning");
-                  if (guide && activeTab === "problem") {
-                    setActiveTab("learn");
-                  }
-                }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium transition ${
-                  workspaceMode === "learning"
-                    ? "bg-[#10b981] text-white"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                <span>{t("practiceLab.flagship.modeToggle.learning")}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setWorkspaceMode("solving")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium transition ${
-                  workspaceMode === "solving"
-                    ? "bg-[#10b981] text-white"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                <Code2 className="h-3.5 w-3.5" />
-                <span>{t("practiceLab.flagship.modeToggle.solving")}</span>
-              </button>
-            </div>
 
             {/* Worker Status */}
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#252c37] bg-[#141920] px-3 py-1.5 text-xs text-zinc-300">
+            <div className="inline-flex min-h-[36px] items-center gap-2 rounded-md border border-[#252c37] bg-[#141920] px-3 py-1.5 text-xs text-zinc-300">
               <span
                 className={`h-2 w-2 rounded-full ${
                   workerState === "ready"
@@ -347,7 +317,12 @@ export default function ProblemWorkspace({
                       const visual = guide?.visualExamples.find(
                         (v) => v.id === sc.id
                       );
-                      return (
+                      const categoryLabel = t(`practiceLab.filters.category.${problem.category}`);
+  const extraTopics = (guide?.topics ?? []).filter(
+    (topic) => topic[lang].toLowerCase() !== categoryLabel.toLowerCase()
+  );
+
+  return (
                         <div
                           key={sc.id}
                           className="rounded-md border border-[#252c37] bg-[#090c10] p-3.5 text-xs"
@@ -373,7 +348,12 @@ export default function ProblemWorkspace({
                                 {visual.nums.map((val, cellIdx) => {
                                   const isMatch =
                                     visual.highlightIndices.includes(cellIdx);
-                                  return (
+                                  const categoryLabel = t(`practiceLab.filters.category.${problem.category}`);
+  const extraTopics = (guide?.topics ?? []).filter(
+    (topic) => topic[lang].toLowerCase() !== categoryLabel.toLowerCase()
+  );
+
+  return (
                                     <div
                                       key={cellIdx}
                                       className={`flex min-w-[42px] flex-col items-center rounded-lg border px-2 py-1 font-mono ${
@@ -491,7 +471,7 @@ export default function ProblemWorkspace({
                     type="button"
                     onClick={handleReset}
                     disabled={isRunning}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#252c37] bg-[#1b1f26] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:bg-slate-700 disabled:opacity-50"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-[#252c37] bg-[#1b1f26] px-3 py-2 text-xs font-medium text-zinc-300 transition hover:bg-[#252c37] disabled:opacity-50"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>{t("practiceLab.workspace.resetCode")}</span>
@@ -501,7 +481,7 @@ export default function ProblemWorkspace({
                     type="button"
                     onClick={handleRunSamples}
                     disabled={isRunning}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/15 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-50"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-teal-500/40 bg-teal-500/15 px-3.5 py-2 text-xs font-semibold text-teal-200 transition hover:bg-teal-500/25 disabled:opacity-50"
                   >
                     {isRunning ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -519,7 +499,7 @@ export default function ProblemWorkspace({
                     type="button"
                     onClick={handleSubmit}
                     disabled={isRunning}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#10b981] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#059669] disabled:opacity-50"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[#10b981] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#059669] disabled:opacity-50"
                   >
                     {isRunning ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />

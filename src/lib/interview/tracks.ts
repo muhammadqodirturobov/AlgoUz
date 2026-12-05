@@ -22,9 +22,9 @@ export const INTERVIEW_TRACKS: InterviewTrack[] = [
   { id: "dsa", difficulty: "medium", resourceHref: "/dsa" },
   { id: "patterns", difficulty: "medium", resourceHref: "/practice" },
   { id: "oop", difficulty: "easy" },
-  { id: "databases", difficulty: "medium", resourceHref: "/system-design" },
+  { id: "databases", difficulty: "medium" },
   { id: "os", difficulty: "medium" },
-  { id: "networks", difficulty: "medium", resourceHref: "/system-design" },
+  { id: "networks", difficulty: "medium" },
   { id: "systemDesign", difficulty: "hard", resourceHref: "/system-design" },
   { id: "behavioral", difficulty: "easy" },
 ];
