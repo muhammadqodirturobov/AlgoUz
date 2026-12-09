@@ -22,6 +22,13 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { normalizeSupabaseUrl } from "@/lib/supabase/url";
+import {
+  buildAuthCallbackUrl,
+  buildEmailConfirmUrl,
+  buildRecoveryConfirmUrl,
+  sanitizeNextPath,
+  type AuthCallbackErrorCode,
+} from "@/lib/supabase/redirect";
 
 export type AuthViewMode = "signin" | "signup" | "verify" | "forgot" | "reset";
 
@@ -54,7 +61,8 @@ async function withAuthTimeout<T>(
 interface LoginFormProps {
   nextPath?: string;
   initialMode?: "signin" | "signup" | "reset";
-  initialErrorCode?: "auth_callback_failed" | "expired_link";
+  initialErrorCode?: AuthCallbackErrorCode;
+  initialVerified?: boolean;
 }
 
 function mapSupabaseAuthError(
@@ -112,6 +120,7 @@ export default function LoginForm({
   nextPath = "/dashboard",
   initialMode = "signin",
   initialErrorCode,
+  initialVerified = false,
 }: LoginFormProps) {
   const { t: tc } = useTranslation("common");
   const router = useRouter();
@@ -135,16 +144,19 @@ export default function LoginForm({
     if (initialErrorCode === "expired_link") {
       return { type: "error", key: "authFlow.errors.expiredLink" };
     }
+    if (initialErrorCode === "invalid_link") {
+      return { type: "error", key: "authFlow.errors.invalidLink" };
+    }
     if (initialErrorCode === "auth_callback_failed") {
       return { type: "error", key: "authFlow.errors.callbackFailed" };
+    }
+    if (initialVerified) {
+      return { type: "success", key: "authFlow.verifiedSuccess" };
     }
     return null;
   });
 
-  const safeNext =
-    nextPath.startsWith("/") && !nextPath.startsWith("//")
-      ? nextPath
-      : "/dashboard";
+  const safeNext = sanitizeNextPath(nextPath);
 
   // Check Supabase public auth settings to show Google OAuth only if enabled.
   useEffect(() => {
@@ -245,9 +257,7 @@ export default function LoginForm({
           password,
           options: {
             data: fullName.trim() ? { full_name: fullName.trim() } : undefined,
-            emailRedirectTo: origin
-              ? `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
-              : undefined,
+            emailRedirectTo: buildEmailConfirmUrl(safeNext, origin),
           },
         })
       );
@@ -291,9 +301,7 @@ export default function LoginForm({
           type: "signup",
           email: targetEmail,
           options: {
-            emailRedirectTo: origin
-              ? `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
-              : undefined,
+            emailRedirectTo: buildEmailConfirmUrl(safeNext, origin),
           },
         })
       );
@@ -326,9 +334,7 @@ export default function LoginForm({
     try {
       const { error } = await withAuthTimeout(
         supabase.auth.resetPasswordForEmail(trimmedEmail, {
-          redirectTo: origin
-            ? `${origin}/auth/callback?next=${encodeURIComponent("/login?mode=reset")}`
-            : undefined,
+          redirectTo: buildRecoveryConfirmUrl(origin),
         })
       );
       if (error) throw error;
@@ -378,9 +384,7 @@ export default function LoginForm({
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: origin
-            ? `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
-            : undefined,
+          redirectTo: buildAuthCallbackUrl(safeNext, origin),
         },
       });
       if (error) throw error;
