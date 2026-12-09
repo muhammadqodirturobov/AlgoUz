@@ -8,18 +8,48 @@ import type { TFunction } from "i18next";
 import {
   AlertCircle,
   ArrowLeft,
+  BookOpen,
   CheckCircle2,
+  Code2,
   Cpu,
   Eye,
   EyeOff,
+  Layers,
   Loader2,
   MailCheck,
   RefreshCw,
+  Terminal,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { normalizeSupabaseUrl } from "@/lib/supabase/url";
 
 export type AuthViewMode = "signin" | "signup" | "verify" | "forgot" | "reset";
+
+const AUTH_TIMEOUT_MS = 15_000;
+
+class AuthTimeoutError extends Error {
+  constructor() {
+    super("AUTH_TIMEOUT");
+    this.name = "AuthTimeoutError";
+  }
+}
+
+async function withAuthTimeout<T>(
+  promise: Promise<T>,
+  ms = AUTH_TIMEOUT_MS
+): Promise<T> {
+  let timer: number | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = window.setTimeout(() => reject(new AuthTimeoutError()), ms);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) window.clearTimeout(timer);
+  }
+}
 
 interface LoginFormProps {
   nextPath?: string;
@@ -68,6 +98,9 @@ function mapSupabaseAuthError(
   }
   if (code === "otp_expired" || msg.includes("expired")) {
     return tc("authFlow.errors.expiredLink");
+  }
+  if (err instanceof AuthTimeoutError || obj?.message === "AUTH_TIMEOUT") {
+    return tc("authFlow.errors.timeout");
   }
   if (msg.includes("failed to fetch") || msg.includes("network")) {
     return tc("authFlow.errors.network");
@@ -151,6 +184,7 @@ export default function LoginForm({
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !password) {
       setFeedback({ type: "error", text: tc("authModal.errMissingFields") });
@@ -160,10 +194,12 @@ export default function LoginForm({
     setLoading(true);
     setFeedback(null);
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: trimmedEmail,
-        password,
-      });
+      const { data, error } = await withAuthTimeout(
+        supabase.auth.signInWithPassword({
+          email: trimmedEmail,
+          password,
+        })
+      );
 
       if (error) {
         const msgLower = error.message?.toLowerCase() ?? "";
@@ -191,6 +227,7 @@ export default function LoginForm({
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !password) {
       setFeedback({ type: "error", text: tc("authModal.errMissingFields") });
@@ -202,16 +239,18 @@ export default function LoginForm({
     const origin = typeof window !== "undefined" ? window.location.origin : "";
 
     try {
-      const { data, error } = await supabase.auth.signUp({
-        email: trimmedEmail,
-        password,
-        options: {
-          data: fullName.trim() ? { full_name: fullName.trim() } : undefined,
-          emailRedirectTo: origin
-            ? `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
-            : undefined,
-        },
-      });
+      const { data, error } = await withAuthTimeout(
+        supabase.auth.signUp({
+          email: trimmedEmail,
+          password,
+          options: {
+            data: fullName.trim() ? { full_name: fullName.trim() } : undefined,
+            emailRedirectTo: origin
+              ? `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
+              : undefined,
+          },
+        })
+      );
       if (error) throw error;
 
       // Supabase returns an empty identities array when an already-confirmed email registers again.
@@ -240,22 +279,24 @@ export default function LoginForm({
 
   const handleResend = async () => {
     const targetEmail = (pendingEmail || email).trim();
-    if (!targetEmail || cooldown > 0) return;
+    if (loading || !targetEmail || cooldown > 0) return;
 
     setLoading(true);
     setFeedback(null);
     const origin = typeof window !== "undefined" ? window.location.origin : "";
 
     try {
-      const { error } = await supabase.auth.resend({
-        type: "signup",
-        email: targetEmail,
-        options: {
-          emailRedirectTo: origin
-            ? `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
-            : undefined,
-        },
-      });
+      const { error } = await withAuthTimeout(
+        supabase.auth.resend({
+          type: "signup",
+          email: targetEmail,
+          options: {
+            emailRedirectTo: origin
+              ? `${origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
+              : undefined,
+          },
+        })
+      );
       if (error) throw error;
       setCooldown(60);
       setFeedback({
@@ -271,6 +312,7 @@ export default function LoginForm({
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     const trimmedEmail = email.trim();
     if (!trimmedEmail) {
       setFeedback({ type: "error", text: tc("authFlow.errors.invalidEmail") });
@@ -282,11 +324,13 @@ export default function LoginForm({
     const origin = typeof window !== "undefined" ? window.location.origin : "";
 
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, {
-        redirectTo: origin
-          ? `${origin}/auth/callback?next=${encodeURIComponent("/login?mode=reset")}`
-          : undefined,
-      });
+      const { error } = await withAuthTimeout(
+        supabase.auth.resetPasswordForEmail(trimmedEmail, {
+          redirectTo: origin
+            ? `${origin}/auth/callback?next=${encodeURIComponent("/login?mode=reset")}`
+            : undefined,
+        })
+      );
       if (error) throw error;
       setFeedback({
         type: "success",
@@ -301,6 +345,7 @@ export default function LoginForm({
 
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     if (!password || password !== confirmPassword) {
       setFeedback({
         type: "error",
@@ -312,7 +357,9 @@ export default function LoginForm({
     setLoading(true);
     setFeedback(null);
     try {
-      const { error } = await supabase.auth.updateUser({ password });
+      const { error } = await withAuthTimeout(
+        supabase.auth.updateUser({ password })
+      );
       if (error) throw error;
       setFeedback({ type: "success", text: tc("authFlow.resetSuccess") });
       router.push(safeNext);
@@ -345,23 +392,98 @@ export default function LoginForm({
     }
   };
 
+  const features = [
+    {
+      icon: BookOpen,
+      title: tc("authFlow.features.dsaTitle"),
+      desc: tc("authFlow.features.dsaDesc"),
+    },
+    {
+      icon: Code2,
+      title: tc("authFlow.features.vizTitle"),
+      desc: tc("authFlow.features.vizDesc"),
+    },
+    {
+      icon: Terminal,
+      title: tc("authFlow.features.practiceTitle"),
+      desc: tc("authFlow.features.practiceDesc"),
+    },
+    {
+      icon: Layers,
+      title: tc("authFlow.features.prepTitle"),
+      desc: tc("authFlow.features.prepDesc"),
+    },
+  ];
+
   return (
-    <div className="w-full max-w-[420px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-sm sm:p-8">
-      {/* Brand Mark */}
-      <div className="mb-6 flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
-        >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--accent)] text-white">
-            <Cpu className="h-4 w-4" aria-hidden="true" />
+    <div className="mx-auto grid w-full max-w-5xl items-center gap-8 lg:grid-cols-[1.08fr_440px] lg:gap-12">
+      {/* Left Panel: AlgoUZ Brand & Platform Overview (Desktop) */}
+      <aside className="hidden flex-col gap-6 lg:flex">
+        <div className="space-y-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-[var(--text-primary)]"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent)] text-white shadow-sm">
+              <Cpu className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span>
+              Algo<span className="text-[var(--accent)]">UZ</span>
+            </span>
+          </Link>
+
+          <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+            {tc("authFlow.heroTitle")}
+          </h2>
+          <p className="max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
+            {tc("authFlow.heroSubtitle")}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3.5">
+          {features.map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--accent-border)]"
+            >
+              <div className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <h3 className="text-xs font-semibold text-[var(--text-primary)]">
+                {title}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+          <span>{tc("authFlow.syncNote")}</span>
+        </div>
+      </aside>
+
+      {/* Right Panel: Focused Authentication Surface */}
+      <div className="mx-auto w-full max-w-[440px] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-sm sm:p-8">
+        {/* Compact Brand Mark (Mobile & Tablet) */}
+        <div className="mb-5 flex items-center justify-between lg:mb-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--text-primary)] lg:hidden"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--accent)] text-white">
+              <Cpu className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span>
+              Algo<span className="text-[var(--accent)]">UZ</span>
+            </span>
+          </Link>
+          <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--accent-text)]">
+            {tc("authFlow.studentBadge")}
           </span>
-          <span>AlgoUZ</span>
-        </Link>
-        <span className="font-mono text-[11px] text-[var(--text-muted)]">
-          {tc("authFlow.studentBadge")}
-        </span>
-      </div>
+        </div>
 
       {/* ── Dedicated Email Confirmation View ── */}
       {view === "verify" && (
@@ -809,6 +931,7 @@ export default function LoginForm({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

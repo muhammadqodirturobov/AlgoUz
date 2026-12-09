@@ -9,11 +9,9 @@ import {
   Globe,
   User as UserIcon,
   X,
-  Mail,
   LogOut,
   CheckCircle2,
-  AlertCircle,
-  KeyRound,
+  LayoutDashboard,
   Menu,
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
@@ -61,25 +59,17 @@ export default function Header({
   const pathname = usePathname();
   const router = useRouter();
 
-  // Category, language & mobile nav state
+  // Category, language, user menu & mobile nav state
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const langDropdownRef = useRef<HTMLDivElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
 
-  // Auth state & modal
-  const [authModalOpen, setAuthModalOpen] = useState(false);
+  // Authenticated user state
   const [user, setUser] = useState<User | null>(null);
-  const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [authLoading, setAuthLoading] = useState(false);
-  const [needsVerification, setNeedsVerification] = useState(false);
-  const [authMsg, setAuthMsg] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
 
   // Initialize unified Supabase + Local Auth listener
   useEffect(() => {
@@ -104,6 +94,12 @@ export default function Header({
       ) {
         setLangDropdownOpen(false);
       }
+      if (
+        userMenuRef.current &&
+        !userMenuRef.current.contains(e.target as Node)
+      ) {
+        setUserMenuOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -126,134 +122,19 @@ export default function Header({
     router.push(targetTab ? `/dsa?tab=${targetTab}` : "/dsa");
   };
 
-  // Auth actions
-  const handleEmailAuth = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !password.trim()) {
-      setAuthMsg({
-        type: "error",
-        text: tc("authModal.errMissingFields"),
-      });
-      return;
-    }
+  const safeNextQuery =
+    pathname &&
+    pathname.startsWith("/") &&
+    !pathname.startsWith("//") &&
+    pathname !== "/login" &&
+    !pathname.startsWith("/auth")
+      ? `next=${encodeURIComponent(pathname)}`
+      : "";
 
-    setAuthLoading(true);
-    setAuthMsg(null);
-    setNeedsVerification(false);
-
-    const origin =
-      typeof window !== "undefined" ? window.location.origin : "";
-
-    try {
-      if (authMode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: origin ? `${origin}/auth/callback` : undefined,
-          },
-        });
-        if (error) throw error;
-
-        if (!data.session) {
-          setNeedsVerification(true);
-          setAuthMsg({
-            type: "success",
-            text: tc("authModal.msgCheckEmailVerify"),
-          });
-        } else {
-          setUser(data.session.user);
-          setAuthMsg({
-            type: "success",
-            text: tc("authModal.msgSignUpSuccess"),
-          });
-          router.refresh();
-          setTimeout(() => setAuthModalOpen(false), 900);
-        }
-      } else {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-
-        if (error) {
-          const isEmailNotConfirmed =
-            error.message?.toLowerCase().includes("email not confirmed") ||
-            (error as { code?: string }).code === "email_not_confirmed";
-
-          if (isEmailNotConfirmed) {
-            setNeedsVerification(true);
-            setAuthMsg({
-              type: "error",
-              text: tc("authModal.errEmailNotConfirmed"),
-            });
-            return;
-          }
-
-          throw error;
-        }
-
-        if (data.session?.user) {
-          setUser(data.session.user);
-          setAuthMsg({
-            type: "success",
-            text: tc("authModal.msgSignedIn"),
-          });
-          router.refresh();
-          setTimeout(() => setAuthModalOpen(false), 900);
-        }
-      }
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : tc("authModal.errAuthGeneric");
-      setAuthMsg({ type: "error", text: msg });
-    } finally {
-      setAuthLoading(false);
-    }
-  };
-
-  const handleResendVerification = async () => {
-    if (!email.trim()) return;
-    setAuthLoading(true);
-    try {
-      const origin =
-        typeof window !== "undefined" ? window.location.origin : "";
-      const { error } = await supabase.auth.resend({
-        type: "signup",
-        email: email.trim(),
-        options: {
-          emailRedirectTo: origin ? `${origin}/auth/callback` : undefined,
-        },
-      });
-      if (error) throw error;
-      setAuthMsg({
-        type: "success",
-        text: tc("authModal.msgVerificationResent"),
-      });
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : tc("authModal.errAuthGeneric");
-      setAuthMsg({ type: "error", text: msg });
-    } finally {
-      setAuthLoading(false);
-    }
-  };
-
-  const handleGoogleOAuth = async () => {
-    try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo:
-            typeof window !== "undefined"
-              ? `${window.location.origin}/auth/callback`
-              : undefined,
-        },
-      });
-      if (error) throw error;
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : tc("authModal.errOAuthGeneric");
-      setAuthMsg({ type: "error", text: msg });
-    }
-  };
+  const signInHref = safeNextQuery ? `/login?${safeNextQuery}` : "/login";
+  const signUpHref = safeNextQuery
+    ? `/login?mode=signup&${safeNextQuery}`
+    : "/login?mode=signup";
 
   const handleSignOut = async () => {
     try {
@@ -263,7 +144,7 @@ export default function Header({
     }
     clearStoredLocalUser();
     setUser(null);
-    setAuthModalOpen(false);
+    setUserMenuOpen(false);
     router.refresh();
   };
 
@@ -410,28 +291,85 @@ export default function Header({
             )}
           </div>
 
-          {/* Student Auth / Profile Badge */}
+          {/* Student Auth / Profile Menu */}
           {user ? (
-            <button
-              onClick={() => setAuthModalOpen(true)}
-              className="flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 font-mono text-xs text-[var(--accent-text)] transition-colors hover:opacity-90"
-            >
-              <div className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
-              <span className="max-w-[110px] truncate">
-                {user.email?.split("@")[0] || t.auth.student}
-              </span>
-            </button>
+            <div className="relative shrink-0" ref={userMenuRef}>
+              <button
+                type="button"
+                onClick={() => setUserMenuOpen((o) => !o)}
+                aria-expanded={userMenuOpen}
+                aria-haspopup="menu"
+                className="flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 font-mono text-xs text-[var(--accent-text)] transition-colors hover:opacity-90"
+              >
+                <div className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
+                <span className="max-w-[110px] truncate">
+                  {user.email?.split("@")[0] || t.auth.student}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 ${
+                    userMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {userMenuOpen && (
+                <div
+                  role="menu"
+                  className="animate-in fade-in slide-in-from-top-2 duration-150 absolute right-0 z-50 mt-1.5 w-64 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 shadow-lg"
+                >
+                  <div className="mb-2.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-2.5">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      {tc("authModal.activeAccount")}
+                    </p>
+                    <p className="mt-0.5 break-all font-mono text-xs font-semibold text-[var(--text-primary)]">
+                      {user.email}
+                    </p>
+                    <p className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                      <span>{tc("authModal.cloudSyncActive")}</span>
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <Link
+                      href="/dashboard"
+                      role="menuitem"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-md px-2.5 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
+                    >
+                      <LayoutDashboard className="h-3.5 w-3.5 text-[var(--accent)]" />
+                      <span>{tc("nav.dashboard")}</span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleSignOut}
+                      className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-xs font-medium text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-300"
+                    >
+                      <LogOut className="h-3.5 w-3.5 shrink-0" />
+                      <span>{tc("auth.signOut")}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           ) : (
-            <button
-              onClick={() => {
-                setAuthMsg(null);
-                setAuthModalOpen(true);
-              }}
-              className="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
-            >
-              <UserIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
-              <span className="whitespace-nowrap">{t.auth.signIn}</span>
-            </button>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <Link
+                href={signInHref}
+                className="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 sm:px-3"
+              >
+                <UserIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+                <span className="whitespace-nowrap">{t.auth.signIn}</span>
+              </Link>
+              <Link
+                href={signUpHref}
+                className="hidden h-8 shrink-0 items-center whitespace-nowrap rounded-md bg-[var(--accent)] px-3 text-xs font-medium text-white transition-colors hover:bg-[var(--accent-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 sm:flex"
+              >
+                {tc("authFlow.createAccountLink")}
+              </Link>
+            </div>
           )}
           {/* Mobile & Tablet Navigation Toggle */}
           <button
@@ -479,213 +417,6 @@ export default function Header({
           </nav>
         )}
       </header>
-
-      {/* ── Student Account / Supabase Auth Modal ───────────────────────── */}
-      {authModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="relative flex w-full max-w-md flex-col gap-5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-2xl">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3.5">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--accent)] text-white">
-                  <UserIcon className="h-4 w-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                    {user
-                      ? tc("authModal.profileTitle")
-                      : authMode === "signin"
-                      ? tc("authModal.signInTitle")
-                      : tc("authModal.signUpTitle")}
-                  </h3>
-                  <p className="font-mono text-[11px] text-[var(--text-secondary)]">
-                    {tc("authModal.subtitle")}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setAuthModalOpen(false)}
-                className="rounded-md p-1 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Authenticated View */}
-            {user ? (
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-col gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-4">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                    {tc("authModal.activeAccount")}
-                  </span>
-                  <span className="break-all font-mono text-sm font-bold text-[var(--text-primary)]">
-                    {user.email}
-                  </span>
-                  <span className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    {tc("authModal.cloudSyncActive")}
-                  </span>
-                </div>
-
-                <p className="font-sans text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {tc("authModal.cloudSyncDesc")}
-                </p>
-
-                <button
-                  onClick={handleSignOut}
-                  className="flex w-full items-center justify-center gap-2 rounded-md border border-rose-500/40 bg-rose-500/10 py-2.5 font-mono text-xs font-semibold text-rose-600 dark:text-rose-300 transition-colors hover:bg-rose-500/20"
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span>{tc("auth.signOut")}</span>
-                </button>
-              </div>
-            ) : (
-              /* Unauthenticated View: Sign In / Sign Up */
-              <div className="flex flex-col gap-4">
-                {/* Mode Selector Tabs */}
-                <div className="grid grid-cols-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-1 font-mono text-xs">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthMode("signin");
-                      setAuthMsg(null);
-                    }}
-                    className={`rounded py-1.5 transition-colors ${
-                      authMode === "signin"
-                        ? "bg-[var(--accent)] font-semibold text-white"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {tc("authModal.signInTab")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthMode("signup");
-                      setAuthMsg(null);
-                    }}
-                    className={`rounded py-1.5 transition-colors ${
-                      authMode === "signup"
-                        ? "bg-[var(--accent)] font-semibold text-white"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {tc("authModal.signUpTab")}
-                  </button>
-                </div>
-
-                {/* Google OAuth Button */}
-                <button
-                  onClick={handleGoogleOAuth}
-                  type="button"
-                  className="flex w-full items-center justify-center gap-2.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
-                >
-                  <svg className="h-4 w-4" viewBox="0 0 24 24">
-                    <path
-                      fill="#4285F4"
-                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
-                    />
-                    <path
-                      fill="#34A853"
-                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
-                    />
-                    <path
-                      fill="#FBBC05"
-                      d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
-                    />
-                    <path
-                      fill="#EA4335"
-                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-                    />
-                  </svg>
-                  <span>{tc("authModal.continueGoogle")}</span>
-                </button>
-
-                {/* Divider */}
-                <div className="relative flex items-center justify-center">
-                  <div className="w-full border-t border-[var(--border-hairline)]" />
-                  <span className="absolute bg-[var(--bg-surface)] px-2 font-mono text-[10px] uppercase text-[var(--text-muted)]">
-                    {tc("authModal.orWithEmail")}
-                  </span>
-                </div>
-
-                {/* Email / Password Form */}
-                <form
-                  onSubmit={handleEmailAuth}
-                  className="flex flex-col gap-3"
-                >
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder={tc("authModal.emailPlaceholder")}
-                      className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] py-2 pl-9 pr-3 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="relative">
-                    <KeyRound className="absolute left-3 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
-                    <input
-                      type="password"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] py-2 pl-9 pr-3 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={authLoading}
-                    className="w-full rounded-md bg-[var(--accent)] py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
-                  >
-                    {authLoading ? (
-                      <span>...</span>
-                    ) : authMode === "signin" ? (
-                      tc("authModal.signInTab")
-                    ) : (
-                      tc("authModal.signUpSubmit")
-                    )}
-                  </button>
-
-                  {needsVerification && (
-                    <button
-                      type="button"
-                      onClick={handleResendVerification}
-                      disabled={authLoading}
-                      className="w-full rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] py-2 font-mono text-xs text-[var(--accent-text)] transition-colors hover:opacity-90 disabled:opacity-50"
-                    >
-                      {tc("authModal.resendVerification")}
-                    </button>
-                  )}
-                </form>
-
-                {authMsg && (
-                  <div
-                    className={`animate-in fade-in flex items-start gap-2 rounded-md border p-2.5 font-mono text-xs ${
-                      authMsg.type === "success"
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                        : "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300"
-                    }`}
-                  >
-                    {authMsg.type === "success" ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                    ) : (
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
-                    )}
-                    <span className="leading-snug">{authMsg.text}</span>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }

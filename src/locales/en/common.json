@@ -88,6 +88,19 @@
     "confirmPasswordLabel": "Confirm password",
     "updatePasswordBtn": "Update password",
     "resetSuccess": "Password updated successfully!",
+    "heroTitle": "Master algorithms, visualizations, and Python practice in one place.",
+    "heroSubtitle": "Sign in to sync your solved problems, guided DSA lessons, and interview preparation across every device.",
+    "syncNote": "Your progress is saved privately per account and synced across sessions.",
+    "features": {
+      "dsaTitle": "Guided DSA Lessons",
+      "dsaDesc": "Step-by-step interactive lessons from fundamentals to graphs and DP.",
+      "vizTitle": "Code Visualizer",
+      "vizDesc": "Trace sorting, pathfinding, and Python execution line by line.",
+      "practiceTitle": "Python Practice Judge",
+      "practiceDesc": "Solve curated coding problems with instant automated test verdicts.",
+      "prepTitle": "System Design & Interview",
+      "prepDesc": "Architecture diagrams, trade-offs, and structured interview prep."
+    },
     "errors": {
       "invalidCredentials": "Incorrect email or password.",
       "existingAccount": "An account with this email already exists. Try signing in instead.",
@@ -97,6 +110,7 @@
       "expiredLink": "This confirmation or reset link has expired. Please request a new one.",
       "callbackFailed": "Could not complete authentication. Please try again.",
       "network": "Network error. Please check your connection and try again.",
+      "timeout": "The request timed out. Please check your connection and try again.",
       "passwordMismatch": "Passwords do not match."
     }
   },

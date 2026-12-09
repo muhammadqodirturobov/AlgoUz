@@ -47,7 +47,7 @@ export default async function LoginPage({
       : undefined;
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-[var(--bg-canvas)] px-4 py-10 sm:py-14">
+    <div className="relative flex min-h-[calc(100vh-3.5rem)] items-center justify-center overflow-x-hidden bg-[var(--bg-canvas)] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <LoginForm
         nextPath={nextPath}
         initialMode={initialMode}

@@ -88,6 +88,19 @@
     "confirmPasswordLabel": "Parolni tasdiqlang",
     "updatePasswordBtn": "Parolni yangilash",
     "resetSuccess": "Parol muvaffaqiyatli yangilandi!",
+    "heroTitle": "Algoritmlar, vizualizatsiya va Python amaliyotini bir joyda o'rganing.",
+    "heroSubtitle": "Yechilgan masalalar, DSA darslari va intervyu tayyorgarligingizni barcha qurilmalarda sinxronlash uchun kiring.",
+    "syncNote": "Natijalaringiz har bir hisob uchun alohida saqlanadi va sessiyalar o'rtasida sinxronlanadi.",
+    "features": {
+      "dsaTitle": "Interaktiv DSA darslari",
+      "dsaDesc": "Asoslardan tortib graf va dinamik dasturlashgacha bosqichma-bosqich darslar.",
+      "vizTitle": "Kod vizualizatori",
+      "vizDesc": "Saralash, yo'l topish va Python kod bajarilishini qadam-baqadam kuzating.",
+      "practiceTitle": "Python amaliyot tizimi",
+      "practiceDesc": "Saralangan masalalarni yeching va tezkor avtomatik tekshiruv natijasini oling.",
+      "prepTitle": "Tizim dizayni va intervyu",
+      "prepDesc": "Arxitektura sxemalari, savol-javoblar va tizimli intervyu tayyorgarligi."
+    },
     "errors": {
       "invalidCredentials": "Email yoki parol noto'g'ri.",
       "existingAccount": "Bu email bilan hisob allaqachon mavjud. Kirishga harakat qiling.",
@@ -97,6 +110,7 @@
       "expiredLink": "Tasdiqlash yoki tiklash havolasining muddati tugagan. Yangisini so'rang.",
       "callbackFailed": "Autentifikatsiyani yakunlab bo'lmadi. Qayta urinib ko'ring.",
       "network": "Tarmoq xatosi. Internet aloqangizni tekshiring.",
+      "timeout": "So'rov vaqti tugadi. Internet aloqangizni tekshirib qayta urinib ko'ring.",
       "passwordMismatch": "Parollar mos kelmadi."
     }
   },
