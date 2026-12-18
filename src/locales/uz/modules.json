@@ -466,8 +466,19 @@
     "heroSubtitle": "Algoritmlarning qadam-baqadam ishlashini kuzating, Python kodining xotira va chaqiruvlar stekidagi holatini tahlil qiling hamda brauzerning o'zida amaliy masalalar yeching.",
     "primaryCta": "O'rganishni boshlash",
     "secondaryCta": "Amaliyotga o'tish",
+    "scope": {
+      "ariaLabel": "Platforma tarkibi",
+      "dsa": "6 ta interaktiv DSA darsi",
+      "practice": "{{count}} ta Python amaliy masalasi",
+      "systemDesign": "5 ta System Design darsi",
+      "languages": "O'zbek, rus va ingliz tillarida"
+    },
     "preview": {
       "label": "Interfeys ko'rinishi · Python bajarish va stek",
+      "tabConcept": "Konseptual sxema",
+      "tabTrace": "Jonli Python izi",
+      "conceptCaption": "O(n²) qo'pol kuch va O(n) xesh-jadval yondashuvining taqqoslanishi.",
+      "switchToTrace": "Jonli Python izini ko'rish",
       "fileName": "two_sum.py",
       "stepLabel": "4 / 9-qadam",
       "runtimeTag": "Python 3",
@@ -551,7 +562,7 @@
         },
         "localPractice": {
           "title": "Namuna va lokal testlar bilan amaliyot",
-          "description": "16 ta DSA masalasi brauzeringizda Pyodide Web Worker orqali 5 soniyalik vaqt limiti bilan lokal tekshiriladi."
+          "description": "{{count}} ta DSA masalasi brauzeringizda Pyodide Web Worker orqali 5 soniyalik vaqt limiti bilan lokal tekshiriladi."
         },
         "multilingual": {
           "title": "Uch tilda to'liq interfeys",
@@ -564,6 +575,35 @@
       "subtitle": "Ro'yxatdan o'tmasdan ham barcha interaktiv laboratoriyalar va amaliyot masalalaridan foydalanishingiz mumkin.",
       "primary": "Kod vizualizatorini ochish",
       "secondary": "Masalalar katalogi"
+    },
+    "curriculum": {
+      "stageLabel": "{{num}}-bosqich",
+      "stages": {
+        "learn": {
+          "title": "O'rganish va vizualizatsiya",
+          "description": "Algoritmlar g'oyasini tuzilgan darslarda o'rganing va Python kodi qanday ishlashini qadam-baqadam kuzating."
+        },
+        "practice": {
+          "title": "Python amaliyoti",
+          "description": "Brauzerning o'zida Pyodide muhiti orqali namuna va yashirin testlarda kod yozib tekshiring."
+        },
+        "interview": {
+          "title": "Texnik suhbatga tayyorgarlik",
+          "description": "Tizim arxitekturasi asoslari, real keyslar va texnik suhbat savollari bilan bilimingizni mustahkamlang."
+        }
+      },
+      "syncTitle": "Natijalarni saqlash va sinxronlash",
+      "syncDescription": "Hisob ochsangiz, yechilgan masalalar, darslar va tahlillaringiz qurilmalar o'rtasida sinxronlanadi."
+    },
+    "practicePreview": {
+      "countBadge": "{{count}} ta masala",
+      "subtitle": "Barcha {{count}} ta masala brauzeringizdagi izolyatsiyalangan Pyodide Web Worker orqali 5 soniyalik limit bilan lokal tekshiriladi.",
+      "viewAll": "Barcha {{count}} ta masalani ko'rish"
+    },
+    "closingCta": {
+      "title": "Ro'yxatdan o'tmasdan boshlang yoki natijalarni hisobingizga saqlang",
+      "subtitle": "Barcha darslar, vizualizatorlar va Python masalalari darhol ochiq. Bepul hisob yaratsangiz, o'quv natijalaringiz barcha qurilmalarda saqlanadi.",
+      "secondary": "Bepul hisob yaratish"
     },
     "footer": {
       "description": "O'zbek, rus va ingliz tillarida kompyuter fanlari, algoritmlar va Python dasturlashni interaktiv o'rganish platformasi.",
@@ -613,7 +653,7 @@
     },
     "guidedPath": {
       "eyebrow": "Yo'naltirilgan o'quv yo'li",
-      "title": "6 ta asosiy algoritm darsi",
+      "title": "Big-O, Daraxtlar, Heap, Navbat, Graf, Yo'llar, MST va Greedy",
       "subtitle": "Har bir dars tushuncha, illyustratsiya, interaktiv simulyatsiya va Python amaliyotini birlashtiradi.",
       "startBtn": "Kursni boshlash",
       "continueBtn": "Keyingi darsni ochish",
@@ -754,8 +794,12 @@
         "description": "Yo'naltirilgan siklsiz graflarda (DAG) bog'liqlik tartibini tuzish."
       },
       "shortest-paths": {
-        "title": "Eng qisqa yo'llar (Dijkstra / A*)",
+        "title": "Eng qisqa yo'llar (Dijkstra / Bellman-Ford)",
         "description": "Vaznli graflar va to'rlarda optimal yo'l topish algoritmlari."
+      },
+      "minimum-spanning-trees": {
+        "title": "Minimal qamrovchi daraxt (MST)",
+        "description": "Barcha tugunlarni minimal umumiy xarajatda bog'lash: Prim va Kruskal + DSU."
       },
       "sorting-algorithms": {
         "title": "Saralash algoritmlari",
@@ -776,6 +820,473 @@
       "dynamic-programming": {
         "title": "Dinamik dasturlash (DP)",
         "description": "Takrorlanuvchi qism masalalarni memoizatsiya va jadval orqali yechish."
+      }
+    },
+    "linkedListsLesson": {
+      "foundationalBadge": "Asosiy mavzu",
+      "objectivesLabel": "O'quv maqsadlari",
+      "nextStepTitle": "Keyingi amaliy qadam",
+      "nextStepDesc": "Ko'rsatkichlarni xavfsiz burishni Reverse Linked List darsi va Python mashqida mustahkamlang.",
+      "useCaseLabel": "Qo'llanilishi",
+      "interactiveTitle": "Interaktiv bog'langan ro'yxat simulyatori",
+      "interactiveSubtitle": "Asosiy amallarda head, curr, prev, new_node va None qanday o'zgarishini bosqichma-bosqich kuzating.",
+      "quizTitle": "Bilimni tekshirish",
+      "quizCorrect": "To'g'ri!",
+      "quizIncorrect": "Qayta o'ylab ko'ring:",
+      "nextGuidedEyebrow": "Tavsiya etilgan keyingi qadam",
+      "nextGuidedDesc": "Tugunlar va xavfsiz havola yangilashni o'rgandingiz — endi ko'rsatkichlarni joyida teskari burishni mashq qiling.",
+      "tables": {
+        "aspect": "Jihat",
+        "arrayCol": "Massiv / Python list",
+        "linkedCol": "Bir yo'nalishli ro'yxat",
+        "operation": "Amal",
+        "note": "Muhim izoh"
+      },
+      "legend": {
+        "headPrev": "head / prev ko'rsatkichi",
+        "curr": "curr (joriy tugun)",
+        "newNode": "new_node (yangi tugun)",
+        "updatedMatch": "Yangilangan havola / Topildi",
+        "removed": "Uzilgan / O'chirilgan"
+      },
+      "diagrams": {
+        "memoryTitle": "Xotira tuzilishi: Ketma-ket massiv vs Ko'rsatkichli zanjir",
+        "contiguous": "Uzluksiz xotira bloki",
+        "linkedNodes": "Tugunlar + next havolasi",
+        "arrayRow": "Massiv (uzluksiz):",
+        "arrayAnnotation": "-> O(1) indeksdan o'qish",
+        "linkedRow": "Bog'langan ro'yxat (tarqoq tugunlar):"
+      },
+      "visualizer": {
+        "title": "Bog'langan ro'yxat amallari vizualizatori",
+        "subtitle": "Yurish, qidirish, qo'shish va o'chirish amallarini tanlab ko'rsatkichlar qanday yangilanishini ko'ring.",
+        "listLabel": "Ro'yxat",
+        "targetLabel": "target",
+        "afterNodeLabel": "tugundan keyin",
+        "newValLabel": "yangi qiymat",
+        "prevBtn": "Oldingi",
+        "nextBtn": "Keyingi",
+        "unlinkedNote": "hali zanjirga ulanmagan (next -> None)",
+        "linkedNextNote": "ulashdan oldin next -> {{target}} ga bog'landi",
+        "ops": {
+          "traverse": "Yurish",
+          "search": "Qidirish",
+          "insert-head": "Boshiga qo'shish",
+          "insert-tail": "Oxiriga qo'shish",
+          "insert-after": "Tugundan keyin",
+          "delete": "O'chirish"
+        }
+      }
+    },
+    "bigOLesson": {
+      "foundationalBadge": "Asosiy mavzu",
+      "objectivesLabel": "O'quv maqsadlari",
+      "nextGuidedTitle": "Keyingi yo'naltirilgan dars",
+      "chart": {
+        "title": "Interaktiv murakkablik o'sish grafigi",
+        "subtitle": "Kirish o'lchami n ni o'zgartiring yoki sinflarni yoqib-o'chirib o'sish sur'atini solishtiring.",
+        "inputSizeLabel": "Kirish o'lchami",
+        "adjustLabel": "n ni sozlash:",
+        "logScaleNote": "Chiziqlar logarifmik vertikal shkalada chizilgan, shunda O(1) dan O(2ⁿ) gacha barchasi ko'rinib turadi.",
+        "opsAtN": "n = {{n}} dagi taxminiy amallar soni"
+      },
+      "searchRace": {
+        "title": "Chiziqli qidiruv vs Ikkilik qidiruv poygasi",
+        "subtitle": "Bitta saralangan massivda O(log n) nima uchun O(n) dan keskin ustunligini qadamma-qadam ko'ring.",
+        "linearLabel": "Chiziqli qidiruv",
+        "binaryLabel": "Ikkilik qidiruv",
+        "checksCount": "{{count}} ta tekshiruv"
+      },
+      "tables": {
+        "algorithm": "Algoritm / Amal",
+        "best": "Eng yaxshi",
+        "average": "O'rtacha",
+        "worst": "Eng yomon",
+        "why": "Izoh",
+        "operation": "Python amali",
+        "complexity": "Vaqt murakkabligi"
+      },
+      "exercises": {
+        "eyebrow": "Interaktiv tahlil",
+        "title": "Bosqichma-bosqich kod tahlili mashqlari",
+        "subtitle": "Javobni tanlashdan oldin koddan Big-O ni mantiqan chiqarib ko'ring.",
+        "pickTime": "Vaqt murakkabligini tanlang:",
+        "revealStep": "Qadamni ochish ({{next}}/{{total}})",
+        "allStepsShown": "Barcha qadamlar ochildi"
+      }
+    },
+    "binaryTreesLesson": {
+      "shortTitle": "Ikkilik daraxtlar va BST",
+      "diagrams": {
+        "anatomyTitle": "Daraxt tuzilishi: ildiz, qardoshlar, barglar, chuqurlik va balandlik",
+        "rootLabel": "Ildiz (chuqurlik 0)",
+        "internalLabel": "Ichki tugun",
+        "leafLabel": "Barg (0 farzand)",
+        "siblingsTag": "Qardoshlar (bitta ota)",
+        "edgeTag": "Qirra",
+        "fullTitle": "Full (0 yoki 2 farzand)",
+        "completeTitle": "Complete (chapdan o'ngga)",
+        "balancedTitle": "Balanced (|hL - hR| <= 1)",
+        "skewedTitle": "Skewed (balandlik = n - 1)",
+        "arrayMapTitle": "Daraxtni massiv indekslariga joylash"
+      },
+      "visualizer": {
+        "eyebrow": "Interaktiv Daraxt va BST Laboratoriyasi",
+        "title": "Daraxt aylanishlari va BST amallari vizualizatori",
+        "presets": {
+          "balanced-bst": "Muvozanatli BST [50, 30, 70...]",
+          "skewed-bst": "Og'gan BST [10..70]",
+          "general-binary": "Oddiy ikkilik daraxt"
+        },
+        "ops": {
+          "preorder": "Preorder (I-Ch-O')",
+          "inorder": "Inorder (Ch-I-O')",
+          "postorder": "Postorder (Ch-O'-I)",
+          "level-order": "Level-order (BFS)",
+          "bst-search": "BST Qidiruv",
+          "bst-insert": "BST Qo'shish",
+          "bst-delete": "BST O'chirish"
+        },
+        "bstFallbackNote": "BST amallari tartib qoidasiga tayanganligi sababli Qidiruv / Qo'shish / O'chirish avtomatik tarzda muvozanatli BST da ishlaydi.",
+        "valueLabel": "Qiymat",
+        "deleteChips": {
+          "leaf": "Barg ({{val}})",
+          "oneChild": "1 farzand ({{val}})",
+          "twoChildren": "2 farzand ({{val}})",
+          "root": "Ildiz ({{val}})"
+        },
+        "prev": "Oldingi",
+        "play": "Ijro",
+        "pause": "Pauza",
+        "next": "Keyingi",
+        "reset": "Tiklash",
+        "legendCurr": "Joriy tugun",
+        "legendVisited": "Ko'rilgan / Yo'l",
+        "legendMatch": "Yozilgan / Topildi",
+        "outputLabel": "Natija / Qidiruv yo'li",
+        "codeTitle": "Sinxronlashgan Python kodi"
+      },
+      "tables": {
+        "aspect": "Jihat",
+        "arrayRep": "Massiv indeksi orqali",
+        "nodeRep": "Bog'langan TreeNode",
+        "operation": "Amal",
+        "balanced": "Muvozanatli BST",
+        "skewed": "Og'gan BST",
+        "space": "Qo'shimcha xotira",
+        "note": "Izoh"
+      },
+      "exercises": {
+        "title": "Daraxt algoritmlari bo'yicha bosqichma-bosqich mashqlar",
+        "pickAnswer": "Vaqt va xotira murakkabligini tanlang:"
+      }
+    },
+    "heapsLesson": {
+      "shortTitle": "Uyum va Ustuvor navbatlar",
+      "openInEditor": "Kod muharririda ochish",
+      "exercisesTitle": "Heap va Priority Queue bo'yicha bosqichma-bosqich mashqlar",
+      "diagrams": {
+        "mappingTitle": "Min-Heap daraxti <-> 0-indekslanuvchi massiv xaritasi",
+        "minRootTag": "Ildiz = Eng kichik",
+        "tierTitle": "Pastdan yuqoriga build_heap qavatlari bo'yicha ish -> Jami <= 2n = O(n)",
+        "rootTier": "Ildiz qavati",
+        "midTier": "Quyi ichki qavatlar",
+        "leafTier": "Quyi barglar"
+      },
+      "visualizer": {
+        "eyebrow": "Interaktiv Heap Laboratoriyasi",
+        "title": "Sinxronlashgan Massiv + Daraxt Heap Vizualizatori",
+        "modes": {
+          "min": "Min-Heap",
+          "max": "Max-Heap"
+        },
+        "presets": {
+          "unsorted": "Tartibsiz [35, 12, 48, 7, 25, 18, 9]",
+          "duplicates": "Takroriy [10, 4, 10, 2, 4, 8]",
+          "negatives": "Manfiy [-3, 14, -10, 5, 0, -3]",
+          "single": "Yagona [42]",
+          "empty": "Bo'sh []"
+        },
+        "ops": {
+          "build-heap": "Build Heap O(n)",
+          "insert": "Qo'shish (Sift-Up)",
+          "extract": "Olish (Sift-Down)",
+          "peek": "Peek O(1)"
+        },
+        "liveHeapBadge": "Joriy heap:",
+        "insertLabel": "Qiymat",
+        "applyResult": "Natijani saqlash",
+        "legendActive": "Faol",
+        "legendParent": "Ota",
+        "legendChild": "Farzand(lar)",
+        "legendSwap": "Almashtirish",
+        "arrayLabel": "Asosiy Heap Massivi (0-indeks)"
+      }
+    },
+    "queuesLesson": {
+      "shortTitle": "Navbatlar va Deque",
+      "realWorldTitle": "Hayotiy navbat misollari",
+      "exercisesTitle": "Navbat va Deque bo'yicha bosqichma-bosqich mashqlar",
+      "diagrams": {
+        "fifoTitle": "FIFO deque oqimi va sekin list.pop(0) siljishi",
+        "frontLabel": "Front (boshi)",
+        "rearLabel": "Rear (oxiri)",
+        "ringTitle": "Aylana bufer (4-katakdan 0-katakka wraparound)"
+      },
+      "visualizer": {
+        "eyebrow": "Interaktiv Navbat va Deque Laboratoriyasi",
+        "title": "Oddiy Queue, Circular Ring Buffer va Deque Vizualizatori",
+        "modes": {
+          "simple": "Oddiy Queue (deque)",
+          "circular": "Aylana (cap=5)",
+          "deque": "Deque (2 tomon)"
+        },
+        "presets": {
+          "wraparound": "Aylanish [.., 20, 30, 40]",
+          "standard": "Oddiy [10, 20, 30]",
+          "duplicatesNegs": "Manfiy/Takror [-5, 12, -5, 0]",
+          "single": "Yagona [42]",
+          "empty": "Bo'sh []"
+        },
+        "ops": {
+          "enqueue": "Enqueue (Orqaga)",
+          "dequeue": "Dequeue (Oldidan)",
+          "peek": "Peek Front",
+          "push-front": "Push Front",
+          "pop-back": "Pop Back"
+        },
+        "liveBadge": "Joriy holat",
+        "valueLabel": "Qiymat",
+        "applyResult": "Saqlash",
+        "statusLabel": "Holat",
+        "tags": {
+          "normal": "Tayyor",
+          "ok": "Bajarildi",
+          "wrapped": "Wraparound (% cap)",
+          "full": "Navbat to'la",
+          "empty": "Navbat bo'sh"
+        }
+      }
+    },
+    "graphsLesson": {
+      "shortTitle": "Graflar (BFS va DFS)",
+      "exercisesTitle": "Graflar bo'yicha bosqichma-bosqich mashqlar",
+      "diagrams": {
+        "undirected": "Yo'naltirilmagan (u - v)",
+        "directed": "Yo'naltirilgan (u -> v)",
+        "weighted": "Vaznli (og'irliklar)",
+        "disconnected": "Bog'lanmagan + yakka",
+        "adjListTitle": "Qo'shnilik ro'yxati O(V + E)",
+        "adjMatrixTitle": "Qo'shnilik matritsasi O(V^2)",
+        "edgeListTitle": "Qirralar ro'yxati [(u, v)]"
+      },
+      "visualizer": {
+        "eyebrow": "Interaktiv Graf Laboratoriyasi",
+        "title": "Tahrirlanuvchi Graf, Ko'rinishlar, BFS va DFS Vizualizatori",
+        "directedOn": "Yo'naltirilgan",
+        "undirectedOn": "Yo'naltirilmagan",
+        "weightedOn": "Vaznli",
+        "unweightedOn": "Vaznsiz",
+        "presets": {
+          "connected-cycle": "Siklli graf (A..F)",
+          "disconnected": "Bog'lanmagan + yakka",
+          "dag-weighted": "Yo'naltirilgan + vaznli",
+          "single": "Yagona [A]",
+          "empty": "Bo'sh"
+        },
+        "algos": {
+          "bfs": "BFS (Navbat)",
+          "dfs-recursive": "DFS (Rekursiv)",
+          "dfs-iterative": "DFS (Stek)",
+          "bfs-shortest-path": "BFS Eng qisqa yo'l"
+        },
+        "addVertex": "Tugun qo'shish",
+        "removeVertex": "Tugun o'chirish",
+        "addEdge": "Qirra qo'shish",
+        "removeEdge": "Qirra o'chirish",
+        "startLabel": "Boshlash",
+        "targetLabel": "Maqsad",
+        "orderLabel": "Tashrif tartibi",
+        "repTitle": "Joriy graf ko'rinishi",
+        "repTabs": {
+          "list": "Qo'shnilar",
+          "matrix": "Matritsa",
+          "edges": "Qirralar"
+        }
+      }
+    },
+    "topoLesson": {
+      "shortTitle": "Topologik saralash va DAGlar",
+      "exercisesTitle": "DAG, Kan algoritmi va sikllar bo'yicha mashqlar",
+      "exercisesSubtitle": "Avval mantiqiy qadamlarni birma-bir oching, so'ng javobingizni tekshiring.",
+      "exercisesPickAnswer": "To'g'ri natijani tanlang:",
+      "tables": {
+        "criterion": "Taqqoslash mezoni"
+      },
+      "diagrams": {
+        "validDagTitle": "To'g'ri DAG (yo'naltirilgan siklsiz)",
+        "validDagCaption": "Bir nechta to'g'ri tartib mavjud: [A, B, C, D] va [A, C, B, D].",
+        "cycleTitle": "Siklli graf (DAG emas)",
+        "cycleCaption": "B, C, D tugunlari bir-birini abadiy kutadi -> topologik tartib mavjud emas.",
+        "kahnVsDfsTitle": "Kan (BFS navbat) vs DFS (teskari postorder)",
+        "kahnFlowLabel": "Kan usuli (indegree == 0 bosh tugunlardan boshlash)",
+        "kahnStep1": "1. Tayyor manba (`indegree == 0`) -> q.append(A)",
+        "kahnStep2": "2. A chiqadi -> B va C da `indegree` 0 ga tushadi",
+        "kahnStep3": "3. Tartib chapdan o'ngga quriladi: [A, B, C, D]",
+        "dfsFlowLabel": "DFS postorder (avval oxirgi tugunlar chiqadi, so'ng teskari)",
+        "dfsStep1": "1. Eng oxirgi D ga tushish -> chiqishda post = [D]",
+        "dfsStep2": "2. B, C, A tugaydi -> post = [D, B, C, A]",
+        "dfsStep3": "3. Postorder teskari qilinadi -> [A, C, B, D]"
+      },
+      "visualizer": {
+        "eyebrow": "Interaktiv DAG Laboratoriyasi",
+        "title": "Kan (indegree + navbat) va 3-holatli DFS Vizualizatori",
+        "directedBadge": "Yo'naltirilgan graf",
+        "presets": {
+          "simple-dag": "Oddiy olmos DAG",
+          "complex-dag": "Murakkab loyiha DAG",
+          "disconnected-dag": "Bog'lanmagan DAG",
+          "cyclic-graph": "Siklli graf",
+          "single": "Yagona [A]",
+          "empty": "Bo'sh"
+        },
+        "algos": {
+          "kahn": "Kan algoritmi (BFS)",
+          "dfs-topo": "DFS Postorder (3-holat)"
+        },
+        "altOrderLabel": "Boshqa to'g'ri tartib",
+        "fromLabel": "Boshlang'ich tugun",
+        "toLabel": "Maqsad tugun",
+        "queueLabel": "Navbat (indegree == 0)",
+        "stackLabel": "Chaqiruv steki (visiting)",
+        "legendActive": "Joriy / Stekda",
+        "legendDone": "Tartiblandi",
+        "legendCycle": "Sikl to'sig'i",
+        "cycleBannerTitle": "Sikl aniqlandi — topologik saralash imkonsiz",
+        "cycleBannerBody": "Yo'naltirilgan sikl ichidagi tugunlarning indegree qiymati hech qachon 0 ga tushmaydi va ular o'zaro qulflanadi.",
+        "orderLabel": "Topologik tartib",
+        "postorderLabel": "Postorder (teskari qilishdan oldin)",
+        "degreesTitle": "Joriy indegree va outdegree"
+      }
+    },
+    "shortestPathsLesson": {
+      "shortTitle": "Eng qisqa yo'llar",
+      "exercisesTitle": "Dijkstra va Bellman-Ford bo'yicha bosqichma-bosqich mashqlar",
+      "diagrams": {
+        "relaxTitle": "Qirra yumshatish masofani qisqartiradi (`A -> C -> B -> D`)",
+        "relaxStep1": "1. To'g'ri qirra B = 4 beradi (`parent[B] = A`)",
+        "relaxStep2": "2. C (2) orqali `2 + 1 = 3 < 4` -> B = 3 ga tushadi (`parent[B] = C`)",
+        "relaxStep3": "3. `parent` orqali D dan orqaga -> `A -> C -> B -> D` (vazn 6)",
+        "negEdgeTitle": "Siklsiz manfiy qirra (Dijkstra adashadi)",
+        "negEdgeCaption": "Dijkstra C = 2 ni erta yopib A -> B -> C (5 - 6 = -1) yo'lni o'tkazib yuboradi.",
+        "negCycleTitle": "Manfiy sikl (qiymat -> -inf)",
+        "negCycleCaption": "B -> C -> D -> B yig'indisi -3; har aylanada masofa cheksiz kamayadi."
+      },
+      "visualizer": {
+        "eyebrow": "Interaktiv Vaznli Yo'llar Laboratoriyasi",
+        "title": "Dijkstra (Min-Heap) va Bellman-Ford Vizualizatori",
+        "presets": {
+          "positive-weighted": "Musbat vaznlar",
+          "negative-no-cycle": "Manfiy qirra (siklsiz)",
+          "disconnected": "Yetib bo'lmaydigan manzil",
+          "negative-cycle": "Manfiy sikl (B->C->D->B)",
+          "single": "Yagona [A]",
+          "empty": "Bo'sh"
+        },
+        "algos": {
+          "dijkstra": "Dijkstra (Binary Heap)",
+          "bellman-ford": "Bellman-Ford (V-1 yurish)"
+        },
+        "weightLabel": "Qirra vazni",
+        "legendActive": "Joriy / Yakuniy",
+        "legendPath": "Eng qisqa yo'l",
+        "legendNegCycle": "Manfiy qirra / Sikl",
+        "dijkstraBlockedTitle": "Manfiy qirraga Dijkstra ishlatilmaydi",
+        "dijkstraBlockedBody": "Grafda manfiy vazn bor. Dijkstra noto'g'ri javob berishi mumkin — Bellman-Ford ga o'ting.",
+        "switchToBellman": "Bellman-Ford ga o'tish",
+        "negCycleTitle": "Manfiy vaznli sikl aniqlandi",
+        "negCycleBody": "V-yurishda ham qirra yumshadi: qiymat -∞ ga tushib boradi, chekli yo'l yo'q.",
+        "pqLabel": "Ustuvor navbat (dist, u)",
+        "passLabel": "Bellman-Ford yurishi",
+        "passStatus": "{{pass}} / {{maxPasses}}-yurish (Sikl tekshiruvi: {{checkPass}}-yurish)",
+        "reconstructedLabel": "Eng qisqa yo'l",
+        "blockedShort": "Bloklandi (manfiy vazn)",
+        "negCycleShort": "-inf (Manfiy sikl)",
+        "costLabel": "vazn",
+        "unreachableShort": "Yetib bo'lmaydi (∞)",
+        "distTableTitle": "Joriy masofalar va parent ko'rsatkichlari"
+      }
+    },
+    "mstLesson": {
+      "shortTitle": "Minimal qamrovchi daraxt (MST)",
+      "exercisesTitle": "MST, Prim va Kruskal + DSU bo'yicha mashqlar",
+      "diagrams": {
+        "mstSideTitle": "Minimal Qamrovchi Daraxt (Jami = 5)",
+        "mstSideCaption": "A--B (4) va B--C (1) ni oladi: eng kam umumiy kabel 5.",
+        "sptSideTitle": "A dan Eng qisqa yo'l daraxti (Jami = 8)",
+        "sptSideCaption": "A--B (4) va A--C (4) ni oladi: A dan har biriga yaqin, lekin jami 8.",
+        "compareTitle": "Prim (tugundan o'sish) vs Kruskal (qirralarni saralash)",
+        "primColLabel": "Prim algoritmi (Min-Heap)",
+        "primStep1": "1. `start` dan boshlab chiqish `(w, u, v)` larini solish",
+        "primStep2": "2. Eng yengilni olish; `v` daraxtda bo'lsa rad etish (sikl)",
+        "primStep3": "3. `V - 1` qirra (yoki bog'lanmaganda o'rmon) yig'ish",
+        "kruskalColLabel": "Kruskal algoritmi (Saralash + DSU)",
+        "kruskalStep1": "1. Barcha `E` qirralarni vazni bo'yicha saralash",
+        "kruskalStep2": "2. `find(u) == find(v)` -> sikl qirrasini rad etish",
+        "kruskalStep3": "3. `union(u, v)` bilan `V - C` qirragacha birlashtirish"
+      },
+      "visualizer": {
+        "eyebrow": "Interaktiv MST va Union-Find Laboratoriyasi",
+        "title": "Prim (Min-Heap) va Kruskal (DSU) Vizualizatori",
+        "undirectedBadge": "Yo'naltirilmagan vaznli graf",
+        "presets": {
+          "simple-connected": "Oddiy bog'langan (A..F)",
+          "dense-graph": "Zich graf (11 qirra)",
+          "equal-weights": "Teng vaznlar (bir nechta MST)",
+          "disconnected": "Bog'lanmagan (O'rmon)",
+          "single": "Yagona [A]",
+          "empty": "Bo'sh"
+        },
+        "algos": {
+          "prim": "Prim algoritmi (Min-Heap)",
+          "kruskal": "Kruskal algoritmi (Sort + DSU)"
+        },
+        "tieBadge": "Teng vaznlar: bir xil eng kichik qiymatli bir nechta MST bor",
+        "legendMst": "MST / Daraxt",
+        "legendActive": "Joriy qadam",
+        "legendRejected": "Sikl (rad etildi)",
+        "forestTotalLabel": "Qamrovchi o'rmon vazni",
+        "mstTotalLabel": "MST jami vazni",
+        "edgesUnit": "qirra",
+        "selectedEdgesLabel": "Tanlangan MST qirralari",
+        "primPqTitle": "Chekka Min-Heap (w: u-v)",
+        "dsuTitle": "DSU ildizlari (v->ildiz)",
+        "sortedEdgesTitle": "Saralangan qirralar (yashil=olindi, qizil=sikl)"
+      }
+    },
+    "greedyLesson": {
+      "shortTitle": "Ochko'z algoritmlar",
+      "exercisesTitle": "Ochko'z tanlov va kontrmisollar bo'yicha mashqlar",
+      "visualizer": {
+        "eyebrow": "Interaktiv Ochko'z Algoritmlar Laboratoriyasi",
+        "title": "Oraliqlar Jadvali va Kasrli Ryukzak Vizualizatori",
+        "modes": {
+          "activity": "Oraliqlarni tanlash (Interval)",
+          "knapsack": "Kasrli ryukzak"
+        },
+        "actPresets": {
+          "standard": "Oddiy jadval (6 oraliq)",
+          "overlap-trap": "Uzun tuzoq [0, 12]"
+        },
+        "knapPresets": {
+          "cap-50": "W=50 (C ni bo'lish)",
+          "cap-35": "W=35 (4 ta buyum)"
+        },
+        "capacityLabel": "Sig'im",
+        "lastEndLabel": "last_end",
+        "selectedLabel": "Tanlanganlar",
+        "usedCapLabel": "Band sig'im",
+        "totalValLabel": "Jami qiymat"
       }
     }
   },
@@ -1006,7 +1517,7 @@
     "trackActions": {
       "practiceQuestions": "Savollarni ko'rish",
       "openResource": "Bog'liq laboratoriya",
-      "markDone": "Yakunlandi",
+      "markDone": "Yakunlash",
       "completed": "Yakunlangan"
     },
     "bank": {

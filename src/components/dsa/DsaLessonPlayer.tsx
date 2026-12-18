@@ -139,12 +139,29 @@ export default function DsaLessonPlayer({
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-300">
               {t("dsaHub.guidedPath.prerequisitesLabel")}
             </div>
-            {lesson.prerequisites.length === 0 ? (
+            {lesson.prerequisites.length === 0 &&
+            (!lesson.foundationalPrerequisites ||
+              lesson.foundationalPrerequisites.length === 0) ? (
               <p className="text-xs text-[var(--text-secondary)]">
                 {t("dsaHub.guidedPath.noPrerequisites")}
               </p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
+                {lesson.foundationalPrerequisites?.map((pre) => {
+                  const preDone = lessonProgress.completedSlugs.includes(
+                    pre.slug
+                  );
+                  return (
+                    <Link
+                      key={pre.slug}
+                      href={pre.href}
+                      className="inline-flex items-center gap-1.5 rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent-text)] hover:opacity-90"
+                    >
+                      {preDone && <CheckCircle2 className="h-3 w-3 shrink-0" />}
+                      <span>{pre.title[lang]}</span>
+                    </Link>
+                  );
+                })}
                 {lesson.prerequisites.map((preSlug) => {
                   const preProb = getProblemBySlug(preSlug);
                   if (!preProb) return null;
@@ -340,6 +357,17 @@ export default function DsaLessonPlayer({
             <LayoutGrid className="h-3.5 w-3.5" />
             <span>{t("dsaHub.guidedPath.returnToCourse")}</span>
           </Link>
+          {(!prev || lesson.slug === "reverse-linked-list") &&
+            lesson.foundationalPrerequisites?.map((pre) => (
+              <Link
+                key={pre.slug}
+                href={pre.href}
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--bg-surface-hover)]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" />
+                <span>{pre.title[lang]}</span>
+              </Link>
+            ))}
           {prev && (
             <Link
               href={`/dsa/lessons/${prev.slug}`}
@@ -352,7 +380,7 @@ export default function DsaLessonPlayer({
               </span>
             </Link>
           )}
-          {next && (
+          {next ? (
             <Link
               href={`/dsa/lessons/${next.slug}`}
               className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:opacity-90"
@@ -363,6 +391,19 @@ export default function DsaLessonPlayer({
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </Link>
+          ) : (
+            lesson.slug === "climbing-stairs-ways" && (
+              <Link
+                href="/dsa/lessons/binary-trees"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 text-xs font-semibold text-[var(--accent-text)] transition-colors hover:opacity-90"
+              >
+                <span>
+                  {t("dsaHub.guidedPath.nextLesson")}:{" "}
+                  {t("dsaHub.binaryTreesLesson.shortTitle")}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              </Link>
+            )
           )}
         </div>
       </footer>

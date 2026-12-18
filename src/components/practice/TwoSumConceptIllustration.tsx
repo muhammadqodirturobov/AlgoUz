@@ -37,9 +37,9 @@ export default function TwoSumConceptIllustration() {
   const c = COPY[lang];
 
   return (
-    <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-3.5">
+    <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-sunken)] p-4">
       <svg
-        viewBox="0 0 520 176"
+        viewBox="0 0 520 182"
         className="h-auto w-full"
         role="img"
         aria-label={`${c.bruteLabel} vs ${c.optimalLabel}`}
@@ -149,10 +149,10 @@ export default function TwoSumConceptIllustration() {
           const isFirst = i === 0;
           const isSecond = i === 1;
           return (
-            <g key={`opt-${i}`} transform={`translate(${12 + i * 56}, 122)`}>
+            <g key={`opt-${i}`} transform={`translate(${10 + i * 54}, 122)`}>
               <rect
-                width="44"
-                height="28"
+                width="42"
+                height="30"
                 rx="5"
                 fill={
                   isSecond
@@ -171,8 +171,8 @@ export default function TwoSumConceptIllustration() {
                 strokeWidth="1.5"
               />
               <text
-                x="22"
-                y="18"
+                x="21"
+                y="19"
                 textAnchor="middle"
                 fill="var(--text-primary)"
                 fontSize="12"
@@ -187,25 +187,25 @@ export default function TwoSumConceptIllustration() {
 
         {/* O(1) Hash Map Box */}
         <rect
-          x="266"
+          x="240"
           y="120"
-          width="242"
-          height="34"
-          rx="6"
+          width="272"
+          height="36"
+          rx="7"
           fill="var(--sem-teal-soft)"
           stroke="var(--sem-teal)"
           strokeWidth="1.5"
         />
         <text
-          x="387"
-          y="141"
+          x="376"
+          y="142"
           textAnchor="middle"
           fill="var(--sem-teal)"
-          fontSize="11"
+          fontSize="10.5"
           fontFamily="monospace"
           fontWeight="600"
         >
-          seen = {"{ 2: 0 }"}  →  need = 9 - 7 = 2  ✓
+          seen = {"{2: 0}"} → need = 9 - 7 = 2 ✓
         </text>
       </svg>
     </div>

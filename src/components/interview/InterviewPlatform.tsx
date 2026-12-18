@@ -7,6 +7,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  Circle,
   Code2,
   Compass,
   MessageSquareCode,
@@ -299,13 +300,18 @@ export default function InterviewPlatform() {
                     <button
                       type="button"
                       onClick={() => toggleTrackCompleted(track.id)}
-                      className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[11px] transition ${
+                      aria-pressed={isDone}
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition ${
                         isDone
                           ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-700"
-                          : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          : "border-[var(--border-hairline)] bg-[var(--bg-sunken)] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--accent-text)]"
                       }`}
                     >
-                      <CheckCircle2 className="h-3 w-3" />
+                      {isDone ? (
+                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <Circle className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+                      )}
                       <span>
                         {isDone
                           ? t("interviewLab.trackActions.completed")

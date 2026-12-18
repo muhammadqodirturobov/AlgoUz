@@ -673,23 +673,23 @@ export default function SortingVisualizer() {
       className="w-full flex flex-col gap-6"
     >
       {/* ── Top Header Bar: Algorithm Selector & Code Panel Toggle ──────── */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#252c37] pb-4">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#141920] border border-[#252c37]">
-            <Cpu className="w-4 h-4 text-[#10b981]" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252c37] pb-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#141920] border border-[#252c37]">
+            <Cpu className="w-4 h-4 shrink-0 text-[#10b981]" />
             <span className="text-xs font-mono font-semibold uppercase text-zinc-300">
               {t("sorting.labTitle")}
             </span>
           </div>
 
-          <div className="inline-flex rounded-md bg-[#141920] border border-[#252c37] p-1">
+          <div className="inline-flex shrink-0 rounded-md bg-[#141920] border border-[#252c37] p-1">
             {(["bubble", "merge"] as AlgoId[]).map((id) => (
               <button
                 key={id}
                 onClick={() => handleAlgoChange(id)}
-                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 ${
+                className={`whitespace-nowrap px-3.5 py-1.5 rounded-md text-xs font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 ${
                   algo === id
-                    ? "bg-[#10b981] text-white shadow-md "
+                    ? "bg-[#10b981] text-white shadow-sm"
                     : "text-zinc-400 hover:text-white hover:bg-zinc-800"
                 }`}
               >
@@ -776,7 +776,7 @@ export default function SortingVisualizer() {
           {/* 2. Interactive Canvas */}
           <div
             suppressHydrationWarning
-            className="relative w-full rounded-lg border border-[#252c37] bg-[#141920] p-4 shadow-xl overflow-hidden"
+            className="relative w-full rounded-lg border border-[#252c37] bg-[#141920] p-4 shadow-sm overflow-hidden"
             style={{ height: "340px" }}
             role="img"
             aria-label={t("sorting.canvasAria")}
@@ -826,7 +826,7 @@ export default function SortingVisualizer() {
             {/* Done Overlay */}
             {isDone && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#0d1015]/65 backdrop-blur-[2px]">
-                <div className="flex items-center gap-3 px-6 py-3.5 rounded-lg bg-emerald-950/80 border border-emerald-500/40 shadow-2xl animate-in fade-in">
+                <div className="flex items-center gap-3 px-6 py-3.5 rounded-lg bg-emerald-950/80 border border-emerald-500/40 shadow-sm animate-in fade-in">
                   <span className="text-emerald-400 font-bold text-xl">✓</span>
                   <div>
                     <p className="text-sm font-bold text-emerald-300">
@@ -1022,7 +1022,7 @@ export default function SortingVisualizer() {
         {isCodePanelOpen && (
           <div className="lg:col-span-5 xl:col-span-5 flex flex-col gap-4 animate-in fade-in duration-200">
             {/* Code Execution Viewer Terminal */}
-            <div className="rounded-lg border border-[#252c37] bg-[#090c10] overflow-hidden shadow-2xl flex flex-col">
+            <div className="rounded-lg border border-[#252c37] bg-[#090c10] overflow-hidden shadow-sm flex flex-col">
               {/* Terminal Title Bar */}
               <div className="flex items-center justify-between px-4 py-2.5 bg-[#141920]/90 border-b border-[#252c37]">
                 <div className="flex items-center gap-2">

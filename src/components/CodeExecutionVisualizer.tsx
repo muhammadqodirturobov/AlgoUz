@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
   AlertTriangle,
+  ChevronDown,
   Code2,
   Cpu,
   Play,
@@ -35,6 +36,20 @@ export default function CodeExecutionVisualizer() {
   const [stepIdx, setStepIdx] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speedIdx, setSpeedIdx] = useState<number>(1);
+
+  useEffect(() => {
+    try {
+      const preloaded = window.sessionStorage.getItem("algouz:codeviz:preload");
+      if (preloaded && preloaded.trim().length > 0) {
+        setCode(preloaded);
+        setStepIdx(0);
+        setIsPlaying(false);
+        window.sessionStorage.removeItem("algouz:codeviz:preload");
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }, []);
 
   const steps = traceResult.steps;
   const totalSteps = steps.length;
@@ -170,20 +185,26 @@ export default function CodeExecutionVisualizer() {
             >
               {t("codeVizLab.examplesLabel")}
             </label>
-            <select
-              id="codeviz-example-select"
-              value={selectedExample}
-              onChange={(e) =>
-                handleSelectExample(e.target.value as ExampleId)
-              }
-              className="px-3 py-2 rounded-md bg-[#090c10] border border-[#252c37] text-xs font-mono text-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 cursor-pointer"
-            >
-              {BEGINNER_EXAMPLES.map((ex) => (
-                <option key={ex.id} value={ex.id}>
-                  {t(`codeVizLab.examples.${ex.id}.title`)}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                id="codeviz-example-select"
+                value={selectedExample}
+                onChange={(e) =>
+                  handleSelectExample(e.target.value as ExampleId)
+                }
+                className="block appearance-none pl-3 pr-8 py-2 rounded-md bg-[#090c10] border border-[#252c37] text-xs font-mono text-zinc-200 focus:outline-none focus:ring-2 focus:ring-[#10b981]/50 cursor-pointer"
+              >
+                {BEGINNER_EXAMPLES.map((ex) => (
+                  <option key={ex.id} value={ex.id}>
+                    {t(`codeVizLab.examples.${ex.id}.title`)}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
+                aria-hidden="true"
+              />
+            </div>
           </div>
 
           <button

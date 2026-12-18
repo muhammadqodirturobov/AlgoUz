@@ -466,8 +466,19 @@
     "heroSubtitle": "Наблюдайте за работой алгоритмов шаг за шагом, исследуйте стек вызовов и память Python-кода, а также решайте задачи прямо в браузере.",
     "primaryCta": "Начать обучение",
     "secondaryCta": "Перейти к практике",
+    "scope": {
+      "ariaLabel": "Состав платформы",
+      "dsa": "6 интерактивных уроков DSA",
+      "practice": "{{count}} задач по Python",
+      "systemDesign": "5 уроков по System Design",
+      "languages": "Узбекский, русский и английский"
+    },
     "preview": {
       "label": "Превью интерфейса · Выполнение Python и стек",
+      "tabConcept": "Схема идеи",
+      "tabTrace": "Живой трейс Python",
+      "conceptCaption": "Сравнение перебора O(n²) и оптимального подхода с хеш-таблицей O(n).",
+      "switchToTrace": "Открыть трейс Python",
       "fileName": "two_sum.py",
       "stepLabel": "Шаг 4 / 9",
       "runtimeTag": "Python 3",
@@ -551,7 +562,7 @@
         },
         "localPractice": {
           "title": "Практика с примерами и локальными тестами",
-          "description": "16 задач DSA проверяются локально в браузерном Pyodide Web Worker с лимитом 5 секунд."
+          "description": "{{count}} задач DSA проверяются локально в браузерном Pyodide Web Worker с лимитом 5 секунд."
         },
         "multilingual": {
           "title": "Трёхъязычный интерфейс",
@@ -564,6 +575,35 @@
       "subtitle": "Все интерактивные лаборатории и каталог задач доступны сразу без обязательной регистрации.",
       "primary": "Открыть визуализатор кода",
       "secondary": "Каталог задач"
+    },
+    "curriculum": {
+      "stageLabel": "Этап {{num}}",
+      "stages": {
+        "learn": {
+          "title": "Изучение и визуализация",
+          "description": "Разбирайте алгоритмы в интерактивных уроках и отслеживайте выполнение Python-кода строка за строкой."
+        },
+        "practice": {
+          "title": "Практика на Python",
+          "description": "Решайте задачи и запускайте автоматические тесты прямо в браузере через Pyodide."
+        },
+        "interview": {
+          "title": "Подготовка к интервью",
+          "description": "Изучайте архитектуру систем, реальные кейсы и тренируйтесь по банку вопросов к техсобеседованиям."
+        }
+      },
+      "syncTitle": "Сохранение и синхронизация прогресса",
+      "syncDescription": "При входе в аккаунт решённые задачи, пройденные уроки и сохранённые разборы синхронизируются между устройствами."
+    },
+    "practicePreview": {
+      "countBadge": "{{count}} задач",
+      "subtitle": "Все {{count}} задач выполняются локально в изолированном Pyodide Web Worker прямо в браузере с лимитом 5 секунд.",
+      "viewAll": "Все {{count}} задач"
+    },
+    "closingCta": {
+      "title": "Начните без регистрации или создайте аккаунт для синхронизации",
+      "subtitle": "Уроки, визуализаторы и практика Python доступны сразу. Бесплатный аккаунт сохраняет ваш прогресс между устройствами.",
+      "secondary": "Создать аккаунт"
     },
     "footer": {
       "description": "Платформа для интерактивного изучения информатики, алгоритмов и Python на узбекском, русском и английском языках.",
@@ -613,7 +653,7 @@
     },
     "guidedPath": {
       "eyebrow": "Пошаговый маршрут",
-      "title": "6 ключевых уроков по алгоритмам",
+      "title": "Big-O, Деревья, Кучи, Очереди, Графы, Пути, MST и Жадные",
       "subtitle": "Каждый урок объединяет идею, иллюстрацию, интерактивную симуляцию и практику на Python.",
       "startBtn": "Начать курс",
       "continueBtn": "Открыть следующий урок",
@@ -754,8 +794,12 @@
         "description": "Упорядочивание зависимостей в направленных ациклических графах."
       },
       "shortest-paths": {
-        "title": "Кратчайшие пути (Dijkstra / A*)",
+        "title": "Кратчайшие пути (Dijkstra / Bellman-Ford)",
         "description": "Поиск оптимальных маршрутов во взвешенных графах и сетках."
+      },
+      "minimum-spanning-trees": {
+        "title": "Минимальное остовное дерево (MST)",
+        "description": "Связывание всех вершин с минимальной суммой весов: Прим и Крускал + DSU."
       },
       "sorting-algorithms": {
         "title": "Алгоритмы сортировки",
@@ -776,6 +820,473 @@
       "dynamic-programming": {
         "title": "Динамическое программирование (ДП)",
         "description": "Перекрывающиеся подзадачи, мемоизация и табличный метод."
+      }
+    },
+    "linkedListsLesson": {
+      "foundationalBadge": "Базовая тема",
+      "objectivesLabel": "Цели обучения",
+      "nextStepTitle": "Следующий шаг",
+      "nextStepDesc": "Закрепите работу со ссылками в уроке Reverse Linked List и задаче на Python.",
+      "useCaseLabel": "Применение",
+      "interactiveTitle": "Интерактивный симулятор связного списка",
+      "interactiveSubtitle": "Проследите по шагам, как меняются head, curr, prev, new_node и None в базовых операциях.",
+      "quizTitle": "Проверка знаний",
+      "quizCorrect": "Верно!",
+      "quizIncorrect": "Не совсем:",
+      "nextGuidedEyebrow": "Рекомендуемый следующий шаг",
+      "nextGuidedDesc": "Теперь, когда вы знаете устройство узлов и порядок обновления ссылок, попрактикуйтесь в развороте списка на месте.",
+      "tables": {
+        "aspect": "Критерий",
+        "arrayCol": "Массив / Python list",
+        "linkedCol": "Односвязный список",
+        "operation": "Операция",
+        "note": "Примечание"
+      },
+      "legend": {
+        "headPrev": "указатель head / prev",
+        "curr": "curr (текущий узел)",
+        "newNode": "new_node (новый узел)",
+        "updatedMatch": "Обновлённая ссылка / Совпадение",
+        "removed": "Отвязанный / Удалённый узел"
+      },
+      "diagrams": {
+        "memoryTitle": "Размещение в памяти: Непрерывный массив vs Цепочка узлов",
+        "contiguous": "Непрерывный блок",
+        "linkedNodes": "Узлы + ссылка next",
+        "arrayRow": "Массив (подряд):",
+        "arrayAnnotation": "-> O(1) доступ по индексу",
+        "linkedRow": "Связный список (разные адреса):"
+      },
+      "visualizer": {
+        "title": "Визуализатор операций со связным списком",
+        "subtitle": "Переключайте обход, поиск, вставку и удаление, чтобы видеть безопасное перенаправление ссылок.",
+        "listLabel": "Список",
+        "targetLabel": "target",
+        "afterNodeLabel": "после узла",
+        "newValLabel": "новое значение",
+        "prevBtn": "Назад",
+        "nextBtn": "Вперёд",
+        "unlinkedNote": "пока не привязан (next -> None)",
+        "linkedNextNote": "перед вставкой next привязан к {{target}}",
+        "ops": {
+          "traverse": "Обход",
+          "search": "Поиск",
+          "insert-head": "В начало",
+          "insert-tail": "В конец",
+          "insert-after": "После узла",
+          "delete": "Удаление"
+        }
+      }
+    },
+    "bigOLesson": {
+      "foundationalBadge": "Базовая тема",
+      "objectivesLabel": "Цели обучения",
+      "nextGuidedTitle": "Следующий урок",
+      "chart": {
+        "title": "Интерактивный график роста сложности",
+        "subtitle": "Меняйте размер входа n и переключайте классы, чтобы сравнить скорость роста операций.",
+        "inputSizeLabel": "Размер входа",
+        "adjustLabel": "Настроить n:",
+        "logScaleNote": "График построен в логарифмическом масштабе по вертикали, чтобы классы от O(1) до O(2ⁿ) были видны вместе.",
+        "opsAtN": "Оценка числа операций при n = {{n}}"
+      },
+      "searchRace": {
+        "title": "Гонка: Линейный поиск vs Бинарный поиск",
+        "subtitle": "Пошагово сравните оба поиска на одном отсортированном массиве и убедитесь в силе O(log n).",
+        "linearLabel": "Линейный поиск",
+        "binaryLabel": "Бинарный поиск",
+        "checksCount": "{{count}} сравн."
+      },
+      "tables": {
+        "algorithm": "Алгоритм / Операция",
+        "best": "Лучший случай",
+        "average": "Средний случай",
+        "worst": "Худший случай",
+        "why": "Объяснение",
+        "operation": "Операция Python",
+        "complexity": "Временная сложность"
+      },
+      "exercises": {
+        "eyebrow": "Интерактивный разбор",
+        "title": "Пошаговый анализ сложности кода",
+        "subtitle": "Пройдите логику вывода Big-O по шагам, прежде чем выбрать итоговую сложность.",
+        "pickTime": "Выберите временную сложность:",
+        "revealStep": "Открыть шаг {{next}}/{{total}}",
+        "allStepsShown": "Все шаги открыты"
+      }
+    },
+    "binaryTreesLesson": {
+      "shortTitle": "Бинарные деревья и BST",
+      "diagrams": {
+        "anatomyTitle": "Анатомия дерева: корень, братья, листья, глубина и высота",
+        "rootLabel": "Корень (глубина 0)",
+        "internalLabel": "Внутренний узел",
+        "leafLabel": "Лист (0 потомков)",
+        "siblingsTag": "Братья (общий родитель)",
+        "edgeTag": "Ребро",
+        "fullTitle": "Full (0 или 2 потомка)",
+        "completeTitle": "Complete (слева направо)",
+        "balancedTitle": "Balanced (|hL - hR| <= 1)",
+        "skewedTitle": "Skewed (высота = n - 1)",
+        "arrayMapTitle": "Отображение дерева в массив по индексам"
+      },
+      "visualizer": {
+        "eyebrow": "Интерактивная лаборатория BST",
+        "title": "Визуализатор обходов дерева и операций BST",
+        "presets": {
+          "balanced-bst": "Сбалансированный BST [50, 30, 70...]",
+          "skewed-bst": "Вырожденный BST [10..70]",
+          "general-binary": "Обычное бинарное дерево"
+        },
+        "ops": {
+          "preorder": "Preorder (K-Л-П)",
+          "inorder": "Inorder (Л-K-П)",
+          "postorder": "Postorder (Л-П-K)",
+          "level-order": "Level-order (BFS)",
+          "bst-search": "Поиск BST",
+          "bst-insert": "Вставка BST",
+          "bst-delete": "Удаление BST"
+        },
+        "bstFallbackNote": "Операции BST опираются на порядок ключей, поэтому Поиск / Вставка / Удаление автоматически выполняются на сбалансированном BST.",
+        "valueLabel": "Ключ",
+        "deleteChips": {
+          "leaf": "Лист ({{val}})",
+          "oneChild": "1 потомок ({{val}})",
+          "twoChildren": "2 потомка ({{val}})",
+          "root": "Корень ({{val}})"
+        },
+        "prev": "Назад",
+        "play": "Запуск",
+        "pause": "Пауза",
+        "next": "Далее",
+        "reset": "Сброс",
+        "legendCurr": "Текущий",
+        "legendVisited": "Посещён / Путь",
+        "legendMatch": "Записан / Найден",
+        "outputLabel": "Результат обхода / Путь",
+        "codeTitle": "Синхронизированный код Python"
+      },
+      "tables": {
+        "aspect": "Критерий",
+        "arrayRep": "Массив (индексы)",
+        "nodeRep": "Связные узлы TreeNode",
+        "operation": "Операция",
+        "balanced": "Сбалансированный BST",
+        "skewed": "Вырожденный BST",
+        "space": "Доп. память",
+        "note": "Пояснение"
+      },
+      "exercises": {
+        "title": "Пошаговый анализ кода для деревьев",
+        "pickAnswer": "Выберите временную и пространственную сложность:"
+      }
+    },
+    "heapsLesson": {
+      "shortTitle": "Кучи и очереди с приоритетом",
+      "openInEditor": "Открыть в редакторе кода",
+      "exercisesTitle": "Пошаговые задания: Кучи и Priority Queue",
+      "diagrams": {
+        "mappingTitle": "Завершённое дерево Min-Heap <-> Массив по индексам",
+        "minRootTag": "Корень = Минимум",
+        "tierTitle": "Число обменов по уровням в build_heap -> Сумма <= 2n = O(n)",
+        "rootTier": "Уровень корня",
+        "midTier": "Нижние внутренние слои",
+        "leafTier": "Нижние листья"
+      },
+      "visualizer": {
+        "eyebrow": "Интерактивная лаборатория Heap",
+        "title": "Синхронный визуализатор кучи: Дерево + Массив",
+        "modes": {
+          "min": "Min-Heap",
+          "max": "Max-Heap"
+        },
+        "presets": {
+          "unsorted": "Неотсорт. [35, 12, 48, 7, 25, 18, 9]",
+          "duplicates": "Дубликаты [10, 4, 10, 2, 4, 8]",
+          "negatives": "Отрицательные [-3, 14, -10, 5, 0, -3]",
+          "single": "Один [42]",
+          "empty": "Пустая []"
+        },
+        "ops": {
+          "build-heap": "Build Heap O(n)",
+          "insert": "Вставка (Sift-Up)",
+          "extract": "Извлечение (Sift-Down)",
+          "peek": "Peek O(1)"
+        },
+        "liveHeapBadge": "Текущая куча:",
+        "insertLabel": "Значение",
+        "applyResult": "Применить к куче",
+        "legendActive": "Активный",
+        "legendParent": "Родитель",
+        "legendChild": "Потомок(и)",
+        "legendSwap": "Обмен",
+        "arrayLabel": "Внутренний массив кучи (с индекса 0)"
+      }
+    },
+    "queuesLesson": {
+      "shortTitle": "Очереди и Дек",
+      "realWorldTitle": "Реальные примеры очередей",
+      "exercisesTitle": "Пошаговые задания: Очереди и Deque",
+      "diagrams": {
+        "fifoTitle": "Поток FIFO в deque против сдвигов list.pop(0)",
+        "frontLabel": "Front (начало)",
+        "rearLabel": "Rear (конец)",
+        "ringTitle": "Кольцевой буфер (перенос с индекса 4 на индекс 0)"
+      },
+      "visualizer": {
+        "eyebrow": "Интерактивная лаборатория Queue",
+        "title": "Визуализатор Simple FIFO, Circular Queue и Deque",
+        "modes": {
+          "simple": "Обычная (deque)",
+          "circular": "Кольцевая (cap=5)",
+          "deque": "Дек (2 конца)"
+        },
+        "presets": {
+          "wraparound": "Перенос [.., 20, 30, 40]",
+          "standard": "Обычная [10, 20, 30]",
+          "duplicatesNegs": "Отриц./Дубл. [-5, 12, -5, 0]",
+          "single": "Один [42]",
+          "empty": "Пустая []"
+        },
+        "ops": {
+          "enqueue": "Enqueue (в конец)",
+          "dequeue": "Dequeue (с начала)",
+          "peek": "Peek Front",
+          "push-front": "Push Front",
+          "pop-back": "Pop Back"
+        },
+        "liveBadge": "Текущее состояние",
+        "valueLabel": "Значение",
+        "applyResult": "Применить",
+        "statusLabel": "Статус",
+        "tags": {
+          "normal": "Готово",
+          "ok": "Выполнено",
+          "wrapped": "Перенос (% cap)",
+          "full": "Очередь полная",
+          "empty": "Очередь пуста"
+        }
+      }
+    },
+    "graphsLesson": {
+      "shortTitle": "Графы (BFS и DFS)",
+      "exercisesTitle": "Пошаговые задания: Графы, BFS и DFS",
+      "diagrams": {
+        "undirected": "Неориентированный (u - v)",
+        "directed": "Ориентированный (u -> v)",
+        "weighted": "Взвешенный (веса рёбер)",
+        "disconnected": "Несвязный + изолир.",
+        "adjListTitle": "Список смежности O(V + E)",
+        "adjMatrixTitle": "Матрица смежности O(V^2)",
+        "edgeListTitle": "Список рёбер [(u, v)]"
+      },
+      "visualizer": {
+        "eyebrow": "Интерактивная лаборатория Графов",
+        "title": "Редактор графа, представления, BFS и DFS",
+        "directedOn": "Ориентированный",
+        "undirectedOn": "Неориентированный",
+        "weightedOn": "Взвешенный",
+        "unweightedOn": "Невзвешенный",
+        "presets": {
+          "connected-cycle": "С циклом (A..F)",
+          "disconnected": "Несвязный + изолир.",
+          "dag-weighted": "Ориентир. + веса",
+          "single": "Один [A]",
+          "empty": "Пустой"
+        },
+        "algos": {
+          "bfs": "BFS (Очередь)",
+          "dfs-recursive": "DFS (Рекурсивный)",
+          "dfs-iterative": "DFS (Явный стек)",
+          "bfs-shortest-path": "BFS Кратчайший путь"
+        },
+        "addVertex": "Добавить вершину",
+        "removeVertex": "Удалить вершину",
+        "addEdge": "Добавить ребро",
+        "removeEdge": "Удалить ребро",
+        "startLabel": "Старт",
+        "targetLabel": "Цель",
+        "orderLabel": "Порядок обхода",
+        "repTitle": "Представление текущего графа",
+        "repTabs": {
+          "list": "Список смежн.",
+          "matrix": "Матрица",
+          "edges": "Список рёбер"
+        }
+      }
+    },
+    "topoLesson": {
+      "shortTitle": "Топологическая сортировка и DAG",
+      "exercisesTitle": "Пошаговые задания: DAG, алгоритм Кана и циклы",
+      "exercisesSubtitle": "Открывайте шаги разбора по одному, затем проверьте свой ответ.",
+      "exercisesPickAnswer": "Выберите правильный результат:",
+      "tables": {
+        "criterion": "Критерий сравнения"
+      },
+      "diagrams": {
+        "validDagTitle": "Корректный DAG (без циклов)",
+        "validDagCaption": "Возможны несколько валидных порядков: [A, B, C, D] и [A, C, B, D].",
+        "cycleTitle": "Граф с циклом (не DAG)",
+        "cycleCaption": "Вершины B, C, D взаимно блокируют друг друга -> топологического порядка не существует.",
+        "kahnVsDfsTitle": "Алгоритм Кана (BFS) против DFS (обратный postorder)",
+        "kahnFlowLabel": "Алгоритм Кана (идём от истоков с indegree == 0)",
+        "kahnStep1": "1. Готовые истоки (`indegree == 0`) -> q.append(A)",
+        "kahnStep2": "2. Извлекаем A -> у B и C падает `indegree` до 0",
+        "kahnStep3": "3. Ответ строится слева направо: [A, B, C, D]",
+        "dfsFlowLabel": "DFS postorder (сначала завершаем стоки, затем разворот)",
+        "dfsStep1": "1. Доходим до стока D -> выход: post = [D]",
+        "dfsStep2": "2. Завершаем предков B, C, A -> [D, B, C, A]",
+        "dfsStep3": "3. Разворачиваем postorder -> [A, C, B, D]"
+      },
+      "visualizer": {
+        "eyebrow": "Интерактивная лаборатория DAG",
+        "title": "Визуализатор алгоритма Кана (indegree) и 3-цветного DFS",
+        "directedBadge": "Режим орграфа",
+        "presets": {
+          "simple-dag": "Простой ромб-DAG",
+          "complex-dag": "Сложный граф сборки",
+          "disconnected-dag": "Несвязный DAG",
+          "cyclic-graph": "Граф с циклом",
+          "single": "Один [A]",
+          "empty": "Пустой"
+        },
+        "algos": {
+          "kahn": "Алгоритм Кана (BFS)",
+          "dfs-topo": "DFS Postorder (3 цвета)"
+        },
+        "altOrderLabel": "Другой валидный порядок",
+        "fromLabel": "Начальная вершина",
+        "toLabel": "Конечная вершина",
+        "queueLabel": "Очередь (indegree == 0)",
+        "stackLabel": "Стек вызовов (visiting)",
+        "legendActive": "В работе / В стеке",
+        "legendDone": "Готово",
+        "legendCycle": "Заблокировано циклом",
+        "cycleBannerTitle": "Обнаружен цикл — топологический порядок невозможен",
+        "cycleBannerBody": "Цикл создаёт взаимную зависимость вершин: их полустепень захода никогда не обнуляется, поэтому линейная сортировка невозможна.",
+        "orderLabel": "Топологический порядок",
+        "postorderLabel": "Postorder (до разворота)",
+        "degreesTitle": "Текущие indegree и outdegree"
+      }
+    },
+    "shortestPathsLesson": {
+      "shortTitle": "Кратчайшие пути",
+      "exercisesTitle": "Пошаговые задания: Дейкстра и Беллман — Форд",
+      "diagrams": {
+        "relaxTitle": "Релаксация рёбер улучшает верхние оценки (`A -> C -> B -> D`)",
+        "relaxStep1": "1. Прямое ребро даёт B = 4 (`parent[B] = A`)",
+        "relaxStep2": "2. Через C (2): `2 + 1 = 3 < 4` -> B падает до 3 (`parent[B] = C`)",
+        "relaxStep3": "3. По `parent` от D назад получаем `A -> C -> B -> D` (цена 6)",
+        "negEdgeTitle": "Отрицательное ребро без цикла (Дейкстра ошибается)",
+        "negEdgeCaption": "Дейкстра жадно фиксирует C = 2 и пропускает путь 5 - 6 = -1.",
+        "negCycleTitle": "Отрицательный цикл (стоимость -> -inf)",
+        "negCycleCaption": "Сумма B -> C -> D -> B равна -3; каждый круг снижает цену бесконечно."
+      },
+      "visualizer": {
+        "eyebrow": "Интерактивная лаборатория взвешенных путей",
+        "title": "Визуализатор Дейкстры (Heap) и Беллмана — Форда",
+        "presets": {
+          "positive-weighted": "Положительные веса",
+          "negative-no-cycle": "Отриц. ребро (без цикла)",
+          "disconnected": "Недостижимая цель",
+          "negative-cycle": "Отрицательный цикл",
+          "single": "Один [A]",
+          "empty": "Пустой"
+        },
+        "algos": {
+          "dijkstra": "Дейкстра (Heap)",
+          "bellman-ford": "Беллман — Форд (V-1 проходов)"
+        },
+        "weightLabel": "Вес ребра",
+        "legendActive": "Текущая / Закрыта",
+        "legendPath": "Кратчайший путь",
+        "legendNegCycle": "Отриц. ребро / Цикл",
+        "dijkstraBlockedTitle": "Дейкстра недоступна при отрицательных весах",
+        "dijkstraBlockedBody": "В графе есть отрицательное ребро: жадный выбор Дейкстры даёт неверный результат. Используйте Беллмана — Форда.",
+        "switchToBellman": "Переключить на Беллмана — Форда",
+        "negCycleTitle": "Обнаружен отрицательный цикл",
+        "negCycleBody": "На V-м проходе ребро снова уменьшилось: стоимость стремится к -∞, конечного пути нет.",
+        "pqLabel": "Очередь с приоритетом (dist, u)",
+        "passLabel": "Проход Беллмана — Форда",
+        "passStatus": "Проход {{pass}} / {{maxPasses}} (Проверка цикла: проход {{checkPass}})",
+        "reconstructedLabel": "Кратчайший путь",
+        "blockedShort": "Заблокировано (вес < 0)",
+        "negCycleShort": "-inf (отриц. цикл)",
+        "costLabel": "цена",
+        "unreachableShort": "Недостижимо (∞)",
+        "distTableTitle": "Расстояния и предки (parent)"
+      }
+    },
+    "mstLesson": {
+      "shortTitle": "Остовные деревья (MST)",
+      "exercisesTitle": "Пошаговые задания: MST, Прим и Крускал + DSU",
+      "diagrams": {
+        "mstSideTitle": "Минимальное остовное дерево (Сумма = 5)",
+        "mstSideCaption": "Берёт A--B (4) и B--C (1): минимальный суммарный вес кабеля 5.",
+        "sptSideTitle": "Дерево кратчайших путей от A (Сумма = 8)",
+        "sptSideCaption": "Берёт A--B (4) и A--C (4): минимум до каждой от A, но сумма 8.",
+        "compareTitle": "Рост от вершины (Прим) против сортировки рёбер (Крускал)",
+        "primColLabel": "Алгоритм Прима (Куча от старта)",
+        "primStep1": "1. Старт с `start` -> кладём исходящие `(w, u, v)` в кучу",
+        "primStep2": "2. Берём лёгкое ребро; если `v` в MST -> цикл, пропуск",
+        "primStep3": "3. Набираем `V - 1` рёбер (или лес при несвязности)",
+        "kruskalColLabel": "Алгоритм Крускала (Сортировка + DSU)",
+        "kruskalStep1": "1. Сортируем все `E` рёбер по неубыванию веса",
+        "kruskalStep2": "2. `find(u) == find(v)` -> ребро создаёт цикл, отказ",
+        "kruskalStep3": "3. `union(u, v)` объединяет компоненты до `V - C` рёбер"
+      },
+      "visualizer": {
+        "eyebrow": "Интерактивная лаборатория MST и DSU",
+        "title": "Визуализатор Прима (Heap) и Крускала (DSU)",
+        "undirectedBadge": "Неориентированный взвешенный граф",
+        "presets": {
+          "simple-connected": "Простой граф (A..F)",
+          "dense-graph": "Плотный граф (11 рёбер)",
+          "equal-weights": "Равные веса (несколько MST)",
+          "disconnected": "Несвязный (Остовный лес)",
+          "single": "Один [A]",
+          "empty": "Пустой"
+        },
+        "algos": {
+          "prim": "Алгоритм Прима (Heap)",
+          "kruskal": "Алгоритм Крускала (Sort + DSU)"
+        },
+        "tieBadge": "Равные веса: существует несколько MST с тем же мин. весом",
+        "legendMst": "В MST / Остов",
+        "legendActive": "Активный шаг",
+        "legendRejected": "Цикл (отказ)",
+        "forestTotalLabel": "Вес остовного леса",
+        "mstTotalLabel": "Сумма MST",
+        "edgesUnit": "рёбер",
+        "selectedEdgesLabel": "Выбранные рёбра MST",
+        "primPqTitle": "Куча границ (w: u-v)",
+        "dsuTitle": "Корни DSU (v->корень)",
+        "sortedEdgesTitle": "Отсортированные рёбра (зелён=да, красн=цикл)"
+      }
+    },
+    "greedyLesson": {
+      "shortTitle": "Жадные алгоритмы",
+      "exercisesTitle": "Пошаговые задания: жадный выбор и контрпримеры",
+      "visualizer": {
+        "eyebrow": "Интерактивная лаборатория Greedy",
+        "title": "Визуализатор выбора заявок и дробного рюкзака",
+        "modes": {
+          "activity": "Выбор заявок (Интервалы)",
+          "knapsack": "Дробный рюкзак"
+        },
+        "actPresets": {
+          "standard": "Стандарт (6 заявок)",
+          "overlap-trap": "Ловушка [0, 12]"
+        },
+        "knapPresets": {
+          "cap-50": "W=50 (Делим C)",
+          "cap-35": "W=35 (4 предмета)"
+        },
+        "capacityLabel": "Ёмкость",
+        "lastEndLabel": "last_end",
+        "selectedLabel": "Выбраны",
+        "usedCapLabel": "Занято",
+        "totalValLabel": "Ценность"
       }
     }
   },

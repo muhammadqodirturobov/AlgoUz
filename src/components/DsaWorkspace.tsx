@@ -43,7 +43,7 @@ function DsaWorkspaceInner() {
         <nav
           role="tablist"
           aria-label={t.tabs.ariaLabel}
-          className="flex flex-wrap gap-1"
+          className="flex gap-1 overflow-x-auto whitespace-nowrap"
         >
           {TAB_IDS.map((id) => {
             const isActive = activeTab === id;
@@ -53,7 +53,7 @@ function DsaWorkspaceInner() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(id)}
-                className={`relative px-4 py-2.5 font-mono text-xs font-medium transition-colors sm:text-sm focus:outline-none ${
+                className={`relative shrink-0 whitespace-nowrap px-3.5 py-2.5 font-mono text-xs font-medium transition-colors sm:px-4 sm:text-sm focus:outline-none ${
                   isActive
                     ? "font-semibold text-[var(--text-primary)] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[var(--accent)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"

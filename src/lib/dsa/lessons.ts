@@ -1,11 +1,18 @@
 import type { LocalizedText } from "../practice/types";
 
+export interface FoundationalPrerequisite {
+  slug: string;
+  href: string;
+  title: LocalizedText;
+}
+
 export interface DsaLessonMeta {
   order: number;
   slug: string;
   learningObjective: LocalizedText;
   whyItMatters: LocalizedText;
   prerequisites: string[];
+  foundationalPrerequisites?: FoundationalPrerequisite[];
 }
 
 export const DSA_GUIDED_LESSONS: DsaLessonMeta[] = [
@@ -23,6 +30,17 @@ export const DSA_GUIDED_LESSONS: DsaLessonMeta[] = [
       en: "Trading O(n) space for O(n) time is the foundational optimization pattern behind countless interview and production problems.",
     },
     prerequisites: [],
+    foundationalPrerequisites: [
+      {
+        slug: "big-o-notation",
+        href: "/dsa/lessons/big-o-notation",
+        title: {
+          uz: "Big-O notatsiyasi va murakkablik",
+          ru: "Нотация Big-O и сложность",
+          en: "Big-O Foundations",
+        },
+      },
+    ],
   },
   {
     order: 2,
@@ -38,6 +56,17 @@ export const DSA_GUIDED_LESSONS: DsaLessonMeta[] = [
       en: "O(log n) search scales to millions of items in ~20 steps and powers database indexes, git bisect, and search-on-answer patterns.",
     },
     prerequisites: ["two-sum-indices"],
+    foundationalPrerequisites: [
+      {
+        slug: "big-o-notation",
+        href: "/dsa/lessons/big-o-notation",
+        title: {
+          uz: "Big-O notatsiyasi va murakkablik",
+          ru: "Нотация Big-O и сложность",
+          en: "Big-O Foundations",
+        },
+      },
+    ],
   },
   {
     order: 3,
@@ -68,6 +97,17 @@ export const DSA_GUIDED_LESSONS: DsaLessonMeta[] = [
       en: "Safe in-place pointer rewiring without losing references is essential for linked structures, LRU caches, and memory manipulation.",
     },
     prerequisites: ["valid-brackets"],
+    foundationalPrerequisites: [
+      {
+        slug: "linked-lists",
+        href: "/dsa/linked-lists",
+        title: {
+          uz: "Bog'langan ro'yxatlar asoslari",
+          ru: "Основы связных списков",
+          en: "Linked Lists Foundations",
+        },
+      },
+    ],
   },
   {
     order: 5,
@@ -83,6 +123,17 @@ export const DSA_GUIDED_LESSONS: DsaLessonMeta[] = [
       en: "Sorting followed by a linear sweep is the standard technique for calendar scheduling, time-window merging, and range queries.",
     },
     prerequisites: ["binary-search-index"],
+    foundationalPrerequisites: [
+      {
+        slug: "big-o-notation",
+        href: "/dsa/lessons/big-o-notation",
+        title: {
+          uz: "Big-O notatsiyasi va murakkablik",
+          ru: "Нотация Big-O и сложность",
+          en: "Big-O Foundations",
+        },
+      },
+    ],
   },
   {
     order: 6,
@@ -98,6 +149,17 @@ export const DSA_GUIDED_LESSONS: DsaLessonMeta[] = [
       en: "Recognizing overlapping subproblems turns exponential O(2ⁿ) recursion into linear O(n) dynamic programming.",
     },
     prerequisites: ["merge-overlapping-intervals"],
+    foundationalPrerequisites: [
+      {
+        slug: "big-o-notation",
+        href: "/dsa/lessons/big-o-notation",
+        title: {
+          uz: "Big-O notatsiyasi va murakkablik",
+          ru: "Нотация Big-O и сложность",
+          en: "Big-O Foundations",
+        },
+      },
+    ],
   },
 ];
 

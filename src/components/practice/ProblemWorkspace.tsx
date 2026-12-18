@@ -25,11 +25,13 @@ import AlgorithmAnimationPlayer, {
   type ActiveStepSnapshot,
 } from "@/components/practice/AlgorithmAnimationPlayer";
 import ProblemLearningGuide from "@/components/practice/ProblemLearningGuide";
+import ProgressiveHintsPanel from "@/components/practice/ProgressiveHintsPanel";
 import AiProblemTutor from "@/components/practice/AiProblemTutor";
 import { useI18n } from "@/lib/I18nProvider";
 import { InlineCodeText } from "@/components/ui/primitives";
 import { getDsaLesson } from "@/lib/dsa/lessons";
 import { getProblemGuide } from "@/lib/practice/guides";
+import { getProblemHints } from "@/lib/practice/hints";
 import { usePythonJudge } from "@/lib/practice/usePythonJudge";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 import type {
@@ -227,6 +229,13 @@ export default function ProblemWorkspace({
               />
               <span>{t(`practiceLab.workspace.workerStatus.${statusKey}`)}</span>
             </div>
+
+            <a
+              href="#practice-editor-panel"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#10b981]/40 bg-[#10b981]/15 px-3 py-1.5 font-mono text-xs font-medium text-emerald-200 transition hover:bg-[#10b981]/25 lg:hidden"
+            >
+              <span>{problem.functionName}(...)</span>
+            </a>
           </div>
         </div>
 
@@ -235,17 +244,17 @@ export default function ProblemWorkspace({
           {/* Left Column: Problem / Learn & Animate / AI Tutor */}
           <div className={`space-y-4 ${leftColSpan}`}>
             {/* Section Tabs */}
-            <div className="flex flex-wrap gap-1 border-b border-[#252c37]">
+            <div className="flex items-center gap-1 overflow-x-auto whitespace-nowrap border-b border-[#252c37]">
               <button
                 type="button"
                 onClick={() => setActiveTab("problem")}
-                className={`relative inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-medium transition-colors ${
+                className={`relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 text-xs font-medium transition-colors ${
                   activeTab === "problem"
                     ? "text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#10b981]"
                     : "text-zinc-400 hover:text-zinc-100"
                 }`}
               >
-                <FileText className="h-3.5 w-3.5" />
+                <FileText className="h-3.5 w-3.5 shrink-0" />
                 <span>{t("practiceLab.flagship.tabs.problem")}</span>
               </button>
 
@@ -253,13 +262,13 @@ export default function ProblemWorkspace({
                 <button
                   type="button"
                   onClick={() => setActiveTab("learn")}
-                  className={`relative inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-medium transition-colors ${
+                  className={`relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 text-xs font-medium transition-colors ${
                     activeTab === "learn"
                       ? "text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#10b981]"
                       : "text-zinc-400 hover:text-zinc-100"
                   }`}
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   <span>{t("practiceLab.flagship.tabs.learnAnimate")}</span>
                 </button>
               )}
@@ -267,13 +276,13 @@ export default function ProblemWorkspace({
               <button
                 type="button"
                 onClick={() => setActiveTab("tutor")}
-                className={`relative inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-medium transition-colors ${
+                className={`relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 text-xs font-medium transition-colors ${
                   activeTab === "tutor"
                     ? "text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#10b981]"
                     : "text-zinc-400 hover:text-zinc-100"
                 }`}
               >
-                <Bot className="h-3.5 w-3.5" />
+                <Bot className="h-3.5 w-3.5 shrink-0" />
                 <span>{t("practiceLab.flagship.tabs.aiTutor")}</span>
               </button>
             </div>
@@ -307,6 +316,11 @@ export default function ProblemWorkspace({
                     {problem.constraints[lang]}
                   </p>
                 </section>
+
+                <ProgressiveHintsPanel
+                  key={problem.slug}
+                  hints={getProblemHints(problem.slug)}
+                />
 
                 <section className="rounded-lg border border-[#252c37] bg-[#141920] p-5">
                   <h2 className="mb-3 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300">
@@ -450,7 +464,7 @@ export default function ProblemWorkspace({
           </div>
 
           {/* Right Column: Editor & Judge Results */}
-          <div className={`space-y-5 ${rightColSpan}`}>
+          <div id="practice-editor-panel" className={`space-y-5 scroll-mt-20 ${rightColSpan}`}>
             <div className="overflow-hidden rounded-lg border border-[#252c37] bg-[#141920]">
               {/* Editor Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252c37] bg-[#141920] px-4 py-3">

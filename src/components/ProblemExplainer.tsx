@@ -392,9 +392,9 @@ export default function ProblemExplainer() {
   return (
     <div suppressHydrationWarning className="w-full flex flex-col gap-8">
       {/* ── Top Header Banner ────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-lg bg-[#141920]/70 border border-[#252c37] shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-lg bg-[#141920]/70 border border-[#252c37] shadow-sm">
         <div className="flex items-center gap-3.5">
-          <div className="flex items-center justify-center w-10 h-10 rounded-md bg-gradient-to-tr from-[#10b981] to-rose-700 shadow-lg ">
+          <div className="flex items-center justify-center w-10 h-10 rounded-md bg-[#10b981] shadow-sm">
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -462,7 +462,7 @@ export default function ProblemExplainer() {
 
       {/* ── Saved History Drawer (Collapsible) ─────────────────────────── */}
       {showHistory && savedHistory.length > 0 && (
-        <div className="p-4 rounded-lg bg-[#090c10] border border-[#252c37] shadow-2xl flex flex-col gap-3 animate-in fade-in duration-150">
+        <div className="p-4 rounded-lg bg-[#090c10] border border-[#252c37] shadow-sm flex flex-col gap-3 animate-in fade-in duration-150">
           <div className="flex items-center justify-between border-b border-[#252c37] pb-2">
             <span className="text-xs font-mono font-semibold uppercase text-zinc-300 flex items-center gap-2">
               <History className="w-4 h-4 text-[#10b981]" />
@@ -635,7 +635,7 @@ export default function ProblemExplainer() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex items-center justify-center gap-2 mt-1 px-5 py-3 rounded-md bg-gradient-to-r from-[#10b981] to-[#059669] hover:from-[#059669] hover:to-[#047857] text-white font-mono font-semibold text-xs transition-all shadow-lg  disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center justify-center gap-2 mt-1 px-5 py-3 rounded-md bg-[#10b981] hover:bg-[#059669] text-white font-mono font-semibold text-xs transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <>
@@ -704,7 +704,7 @@ export default function ProblemExplainer() {
       {result && (
         <div className="flex flex-col gap-6 animate-in fade-in duration-300">
           {/* Algorithm Badge & Summary Card */}
-          <div className="p-6 rounded-lg bg-gradient-to-r from-zinc-900 to-[#191d24] border border-[#252c37] shadow-xl flex flex-col gap-3">
+          <div className="p-6 rounded-lg bg-[#141920] border border-[#252c37] shadow-sm flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-cyan-400" />
@@ -780,7 +780,7 @@ export default function ProblemExplainer() {
           </div>
 
           {/* Multi-Stage Interactive Execution Timeline with Slider */}
-          <div className="flex flex-col gap-4 p-5 rounded-lg bg-[#141920] border border-[#252c37] shadow-xl">
+          <div className="flex flex-col gap-4 p-5 rounded-lg bg-[#141920] border border-[#252c37] shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#252c37] pb-3">
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-amber-400" />
@@ -920,7 +920,7 @@ export default function ProblemExplainer() {
           {/* ── Side-by-side Complexity & Synchronized Reference Code ───────── */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Complexity Breakdown (lg:col-span-5) */}
-            <div className="lg:col-span-5 flex flex-col gap-4 p-5 rounded-lg bg-[#141920] border border-[#252c37] shadow-xl">
+            <div className="lg:col-span-5 flex flex-col gap-4 p-5 rounded-lg bg-[#141920] border border-[#252c37] shadow-sm">
               <div className="flex items-center gap-2 border-b border-[#252c37] pb-3">
                 <Activity className="w-4 h-4 text-cyan-400" />
                 <h3 className="text-xs font-mono font-semibold uppercase text-zinc-200">
@@ -998,7 +998,7 @@ export default function ProblemExplainer() {
             </div>
 
             {/* Synchronized Reference Implementation (lg:col-span-7) */}
-            <div className="lg:col-span-7 flex flex-col rounded-lg bg-[#090c10] border border-[#252c37] shadow-xl overflow-hidden">
+            <div className="lg:col-span-7 flex flex-col rounded-lg bg-[#090c10] border border-[#252c37] shadow-sm overflow-hidden">
               {/* Code Header Bar */}
               <div className="flex items-center justify-between px-4 py-2.5 bg-[#141920]/90 border-b border-[#252c37]">
                 <div className="flex items-center gap-2">

@@ -10,13 +10,13 @@ import {
   Check,
   Code2,
   Copy,
-  Lightbulb,
   Sparkles,
   Zap,
 } from "lucide-react";
 import { useI18n } from "@/lib/I18nProvider";
 import { InlineCodeText } from "@/components/ui/primitives";
 import ConceptIllustration from "@/components/practice/ConceptIllustration";
+import ProgressiveHintsPanel from "@/components/practice/ProgressiveHintsPanel";
 import type { ProblemLearningGuide as ProblemLearningGuideData } from "@/lib/practice/guides";
 import { getProblemBySlug } from "@/lib/practice/problems";
 
@@ -34,7 +34,6 @@ export default function ProblemLearningGuide({
   const { t } = useTranslation("modules");
   const { lang } = useI18n();
 
-  const [revealedHints, setRevealedHints] = useState(0);
   const [activeApproach, setActiveApproach] = useState<"brute" | "optimal">(
     "optimal"
   );
@@ -72,53 +71,7 @@ export default function ProblemLearningGuide({
       </section>
 
       {/* Progressive Hints */}
-      <section className="rounded-lg border border-[#252c37] bg-[#141920] p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300">
-            <Lightbulb className="h-4 w-4 text-amber-400" aria-hidden="true" />
-            <span>{t("practiceLab.flagship.learning.hintsTitle")}</span>
-          </div>
-          <span className="font-mono text-xs text-zinc-400">
-            {revealedHints}/{guide.hints.length}
-          </span>
-        </div>
-
-        <div className="space-y-2.5">
-          {guide.hints.slice(0, revealedHints).map((hint, idx) => (
-            <div
-              key={idx}
-              className="rounded-md border border-amber-500/25 bg-amber-500/5 p-3.5 text-sm leading-relaxed text-zinc-200"
-            >
-              <span className="mr-2 font-mono text-xs font-bold text-amber-300">
-                #{idx + 1}
-              </span>
-              <InlineCodeText text={hint[lang]} />
-            </div>
-          ))}
-        </div>
-
-        {revealedHints < guide.hints.length ? (
-          <button
-            type="button"
-            onClick={() =>
-              setRevealedHints((prev) => Math.min(prev + 1, guide.hints.length))
-            }
-            className="mt-3 inline-flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20"
-          >
-            <Lightbulb className="h-3.5 w-3.5" />
-            <span>
-              {t("practiceLab.flagship.learning.revealNextHint", {
-                next: revealedHints + 1,
-                total: guide.hints.length,
-              })}
-            </span>
-          </button>
-        ) : (
-          <p className="mt-3 text-xs text-zinc-500">
-            {t("practiceLab.flagship.learning.allHintsRevealed")}
-          </p>
-        )}
-      </section>
+      <ProgressiveHintsPanel key={guide.slug} hints={guide.hints} />
 
       {/* Brute-force vs Optimal Approach */}
       <section className="rounded-lg border border-[#252c37] bg-[#141920] p-5">
@@ -158,7 +111,7 @@ export default function ProblemLearningGuide({
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-base font-semibold text-white">
-              {selectedApproach.title[lang]}
+              <InlineCodeText text={selectedApproach.title[lang]} />
             </h3>
             <div className="flex flex-wrap gap-2 font-mono text-xs">
               <span className="rounded-lg border border-[#10b981]/30 bg-[#10b981]/10 px-2.5 py-1 text-emerald-200">
@@ -175,7 +128,7 @@ export default function ProblemLearningGuide({
           </p>
 
           <p className="rounded-md border border-[#252c37] bg-[#090c10] px-3.5 py-2.5 text-xs text-zinc-400">
-            {selectedApproach.complexityNote[lang]}
+            <InlineCodeText text={selectedApproach.complexityNote[lang]} />
           </p>
 
           <div className="overflow-hidden rounded-md border border-[#252c37] bg-[#090c10]">

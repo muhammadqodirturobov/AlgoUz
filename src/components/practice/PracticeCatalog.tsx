@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, CheckCircle2, Clock, Search } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Clock, Search } from "lucide-react";
 import { useI18n } from "@/lib/I18nProvider";
 import { PRACTICE_PROBLEMS } from "@/lib/practice/problems";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
@@ -156,53 +156,71 @@ export default function PracticeCatalog() {
           />
         </div>
 
-        <select
-          value={difficulty}
-          onChange={(e) => setDifficulty(e.target.value as Difficulty | "all")}
-          aria-label={t("practiceLab.table.difficulty")}
-          className="h-9 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-3 text-xs text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--accent)]/70"
-        >
-          <option value="all">{t("practiceLab.filters.allDifficulties")}</option>
-          <option value="easy">{t("practiceLab.filters.difficulty.easy")}</option>
-          <option value="medium">{t("practiceLab.filters.difficulty.medium")}</option>
-          <option value="hard">{t("practiceLab.filters.difficulty.hard")}</option>
-        </select>
+        <div className="relative">
+          <select
+            value={difficulty}
+            onChange={(e) => setDifficulty(e.target.value as Difficulty | "all")}
+            aria-label={t("practiceLab.table.difficulty")}
+            className="block h-9 w-full appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-8 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
+          >
+            <option value="all">{t("practiceLab.filters.allDifficulties")}</option>
+            <option value="easy">{t("practiceLab.filters.difficulty.easy")}</option>
+            <option value="medium">{t("practiceLab.filters.difficulty.medium")}</option>
+            <option value="hard">{t("practiceLab.filters.difficulty.hard")}</option>
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+            aria-hidden="true"
+          />
+        </div>
 
-        <select
-          value={category}
-          onChange={(e) =>
-            setCategory(e.target.value as ProblemCategory | "all")
-          }
-          aria-label={t("practiceLab.table.category")}
-          className="h-9 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-3 text-xs text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--accent)]/70"
-        >
-          <option value="all">{t("practiceLab.filters.allCategories")}</option>
-          {CATEGORIES.map((cat) => (
-            <option key={cat} value={cat}>
-              {t(`practiceLab.filters.category.${cat}`)}
+        <div className="relative">
+          <select
+            value={category}
+            onChange={(e) =>
+              setCategory(e.target.value as ProblemCategory | "all")
+            }
+            aria-label={t("practiceLab.table.category")}
+            className="block h-9 w-full appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-8 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
+          >
+            <option value="all">{t("practiceLab.filters.allCategories")}</option>
+            {CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>
+                {t(`practiceLab.filters.category.${cat}`)}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+            aria-hidden="true"
+          />
+        </div>
+
+        <div className="relative">
+          <select
+            value={status}
+            onChange={(e) =>
+              setStatus(
+                e.target.value as "all" | "solved" | "attempted" | "unsolved"
+              )
+            }
+            aria-label={t("practiceLab.table.status")}
+            className="block h-9 w-full appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-8 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
+          >
+            <option value="all">{t("practiceLab.filters.allStatuses")}</option>
+            <option value="solved">{t("practiceLab.filters.status.solved")}</option>
+            <option value="attempted">
+              {t("practiceLab.filters.status.attempted")}
             </option>
-          ))}
-        </select>
-
-        <select
-          value={status}
-          onChange={(e) =>
-            setStatus(
-              e.target.value as "all" | "solved" | "attempted" | "unsolved"
-            )
-          }
-          aria-label={t("practiceLab.table.status")}
-          className="h-9 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-3 text-xs text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--accent)]/70"
-        >
-          <option value="all">{t("practiceLab.filters.allStatuses")}</option>
-          <option value="solved">{t("practiceLab.filters.status.solved")}</option>
-          <option value="attempted">
-            {t("practiceLab.filters.status.attempted")}
-          </option>
-          <option value="unsolved">
-            {t("practiceLab.filters.status.unsolved")}
-          </option>
-        </select>
+            <option value="unsolved">
+              {t("practiceLab.filters.status.unsolved")}
+            </option>
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+            aria-hidden="true"
+          />
+        </div>
       </div>
 
       {/* Problem Table */}

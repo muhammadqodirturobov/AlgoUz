@@ -27,11 +27,13 @@ import {
   buildReverseLinkedListTrace,
   buildValidBracketsTrace,
 } from "@/lib/practice/traces";
+import { buildWalkthroughTrace } from "@/lib/practice/walkthroughTraces";
 import {
   BinarySearchStage,
   ClimbingStairsStage,
   MergeIntervalsStage,
   ReverseLinkedListStage,
+  StepWalkthroughStage,
   ValidBracketsStage,
 } from "@/components/practice/AlgorithmVisualStages";
 
@@ -71,6 +73,8 @@ function getDefaultCustomText(config: AnimationConfig): string {
       return JSON.stringify((first as { intervals: Array<[number, number]> }).intervals);
     case "climbing-stairs":
       return String((first as { n: number }).n);
+    case "step-walkthrough":
+      return "";
   }
 }
 
@@ -218,6 +222,14 @@ export default function AlgorithmAnimationPlayer({
           ...s,
         }));
       }
+      case "step-walkthrough": {
+        const preset =
+          config.presets.find((p) => p.id === presetId) ?? config.presets[0];
+        return buildWalkthroughTrace(preset).map((s) => ({
+          kind: "step-walkthrough" as const,
+          ...s,
+        }));
+      }
     }
   }, [config, presetId, parsedCustom]);
 
@@ -277,7 +289,9 @@ export default function AlgorithmAnimationPlayer({
         <div>
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#10b981]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{config.title[lang]}</span>
+            <span>
+              <InlineCodeText text={config.title[lang]} />
+            </span>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-zinc-400">
             <InlineCodeText text={config.subtitle[lang]} />
@@ -299,19 +313,21 @@ export default function AlgorithmAnimationPlayer({
               {preset.label}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => setCustomOpen((o) => !o)}
-            className="inline-flex items-center gap-1 rounded-md border border-[#252c37] bg-[#141920] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition hover:border-[#10b981]/50 hover:text-white"
-          >
-            <SlidersHorizontal className="h-3 w-3" />
-            <span>{t("practiceLab.flagship.animation.customInput")}</span>
-          </button>
+          {config.kind !== "step-walkthrough" && (
+            <button
+              type="button"
+              onClick={() => setCustomOpen((o) => !o)}
+              className="inline-flex items-center gap-1 rounded-md border border-[#252c37] bg-[#141920] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition hover:border-[#10b981]/50 hover:text-white"
+            >
+              <SlidersHorizontal className="h-3 w-3" />
+              <span>{t("practiceLab.flagship.animation.customInput")}</span>
+            </button>
+          )}
         </div>
       </div>
 
       {/* Custom Input Form */}
-      {customOpen && (
+      {customOpen && config.kind !== "step-walkthrough" && (
         <form
           onSubmit={handleApplyCustom}
           className="flex flex-wrap items-center gap-2 rounded-md border border-[#252c37] bg-[#141920] p-2.5"
@@ -447,6 +463,9 @@ export default function AlgorithmAnimationPlayer({
       )}
       {currentStep.kind === "climbing-stairs" && (
         <ClimbingStairsStage state={currentStep.state} />
+      )}
+      {currentStep.kind === "step-walkthrough" && (
+        <StepWalkthroughStage state={currentStep.state} />
       )}
 
       {/* Variables & Memory Inspection */}

@@ -27,6 +27,7 @@ import { INTERVIEW_QUESTIONS } from "@/lib/interview/questions";
 import { useInterviewProgress } from "@/lib/interview/useInterviewProgress";
 import { PRACTICE_PROBLEMS } from "@/lib/practice/problems";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
+import { Badge } from "@/components/ui/primitives";
 import {
   IMPLEMENTED_CASE_STUDY_IDS,
   IMPLEMENTED_LESSON_IDS,
@@ -260,12 +261,10 @@ export default function DashboardClient({
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+              <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
                 {t("dashboardLab.greeting", { name: displayName })}
               </h1>
-              <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                {role}
-              </span>
+              <Badge tone="neutral">{role}</Badge>
             </div>
             <p className="mt-0.5 font-mono text-xs text-[var(--text-secondary)]">
               {userEmail}
@@ -276,7 +275,7 @@ export default function DashboardClient({
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href={continueHref}
-            className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2 font-mono text-xs font-semibold text-white transition hover:bg-[var(--accent-hover)]"
+            className="inline-flex h-10 items-center gap-2 rounded-md bg-[var(--accent)] px-4 text-sm font-medium text-white transition hover:bg-[var(--accent-hover)]"
           >
             <Play className="h-3.5 w-3.5 fill-current" />
             <span>{t("dashboardLab.continueLearning")}</span>
@@ -285,7 +284,7 @@ export default function DashboardClient({
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-2 rounded-md border border-rose-500/30 bg-rose-500/10 px-4 py-2 font-mono text-xs font-semibold text-rose-700 transition hover:bg-rose-500/20 dark:text-rose-300"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-rose-500/30 bg-rose-500/10 px-4 text-sm font-medium text-rose-700 transition hover:bg-rose-500/20 dark:text-rose-300"
           >
             <LogOut className="h-4 w-4" />
             <span>{t("dashboardLab.signOut")}</span>
@@ -295,12 +294,12 @@ export default function DashboardClient({
 
       {/* Overview Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-lg border border-emerald-500/20 bg-[var(--bg-surface)] p-5">
+        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
           <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 text-[var(--accent)]" />
             <span>{t("dashboardLab.stats.codingSolved")}</span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-emerald-600">
+          <div className="mt-2 font-mono text-2xl font-semibold text-[var(--accent-text)]">
             {practiceSummary.solved}{" "}
             <span className="text-sm font-normal text-[var(--text-muted)]">
               / {practiceSummary.total}
@@ -313,12 +312,12 @@ export default function DashboardClient({
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)] p-5">
+        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
           <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
             <Layers className="h-4 w-4 text-[var(--accent-text)]" />
             <span>{t("dashboardLab.stats.systemDesign")}</span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-teal-700 dark:text-teal-300">
+          <div className="mt-2 font-mono text-2xl font-semibold text-[var(--text-primary)]">
             {sdSummary.totalDone}{" "}
             <span className="text-sm font-normal text-[var(--text-muted)]">
               / {sdSummary.totalAvailable}
@@ -332,12 +331,12 @@ export default function DashboardClient({
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)] p-5">
+        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
           <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
             <MessageSquareCode className="h-4 w-4 text-[var(--accent-text)]" />
             <span>{t("dashboardLab.stats.interview")}</span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-violet-700 dark:text-violet-300">
+          <div className="mt-2 font-mono text-2xl font-semibold text-[var(--text-primary)]">
             {interviewSummary.reviewed}{" "}
             <span className="text-sm font-normal text-[var(--text-muted)]">
               / {interviewSummary.total}
@@ -350,12 +349,12 @@ export default function DashboardClient({
           </div>
         </div>
 
-        <div className="rounded-lg border border-cyan-500/20 bg-[var(--bg-surface)] p-5">
+        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
           <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-            <Sparkles className="h-4 w-4 text-sky-700" />
+            <Sparkles className="h-4 w-4 text-[var(--accent-text)]" />
             <span>{t("dashboardLab.stats.savedAi")}</span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-sky-700">
+          <div className="mt-2 font-mono text-2xl font-semibold text-[var(--text-primary)]">
             {savedProblems.length}
           </div>
         </div>
@@ -364,14 +363,14 @@ export default function DashboardClient({
       {/* Security Notice */}
       <div className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-secondary)]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-sky-700" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)]" />
           <span>{t("dashboardLab.rlsNotice")}</span>
         </div>
       </div>
 
       {/* 5 Module Progress Cards */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-[var(--text-primary)]">
+        <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
           {t("dashboardLab.modulesTitle")}
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

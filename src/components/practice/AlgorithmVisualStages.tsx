@@ -2,6 +2,7 @@
 
 import { CheckCircle2, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useI18n } from "@/lib/I18nProvider";
 import type {
   BinarySearchState,
   ClimbingStairsState,
@@ -9,6 +10,7 @@ import type {
   ReverseLinkedListState,
   ValidBracketsState,
 } from "@/lib/practice/traces";
+import type { StepWalkthroughState } from "@/lib/practice/walkthroughTraces";
 
 export function BinarySearchStage({ state }: { state: BinarySearchState }) {
   const { t } = useTranslation("modules");
@@ -417,6 +419,115 @@ export function ClimbingStairsStage({
           );
         })}
       </div>
+    </div>
+  );
+}
+
+const WALKTHROUGH_ROLE_STYLES: Record<
+  NonNullable<StepWalkthroughState["items"][number]["role"]>,
+  string
+> = {
+  default: "border-[#252c37] bg-[#090c10] text-zinc-200",
+  active: "border-amber-400 bg-amber-500/15 text-white",
+  pointer: "border-blue-500/50 bg-blue-500/10 text-blue-100",
+  match: "border-emerald-400 bg-emerald-500/20 text-emerald-100",
+  memory: "border-violet-400/70 bg-violet-500/15 text-violet-100",
+  rejected: "border-rose-400/60 bg-rose-500/15 text-rose-200",
+  muted: "border-[#252c37] bg-[#090c10]/40 text-zinc-500 opacity-50",
+};
+
+export function StepWalkthroughStage({
+  state,
+}: {
+  state: StepWalkthroughState;
+}) {
+  const { lang } = useI18n();
+  const { stageTitle, items, secondaryLabel, secondaryItems, resultBanner } =
+    state;
+
+  return (
+    <div className="space-y-4 rounded-md border border-[#252c37] bg-[#141920] p-4 font-mono text-xs">
+      <div className="uppercase tracking-wider text-teal-300">
+        {stageTitle[lang]}
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {items.map((item, idx) => {
+          const roleClass = WALKTHROUGH_ROLE_STYLES[item.role ?? "default"];
+          return (
+            <div
+              key={`${idx}-${item.value}`}
+              className={`flex min-w-[54px] flex-col items-center rounded-md border px-2.5 py-2 transition-all motion-reduce:transition-none ${roleClass}`}
+            >
+              {item.label && (
+                <span className="text-[10px] text-zinc-400">{item.label}</span>
+              )}
+              <span className="mt-0.5 text-sm font-bold">{item.value}</span>
+              {item.pointers && item.pointers.length > 0 && (
+                <div className="mt-1 flex flex-wrap justify-center gap-1">
+                  {item.pointers.map((ptr) => (
+                    <span
+                      key={ptr}
+                      className="rounded bg-blue-500/25 px-1 text-[9px] font-semibold text-blue-200"
+                    >
+                      {ptr}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {secondaryItems && secondaryItems.length > 0 && (
+        <div className="space-y-2 border-t border-[#252c37] pt-3">
+          {secondaryLabel && (
+            <div className="text-[11px] uppercase tracking-wider text-violet-300">
+              {secondaryLabel[lang]}
+            </div>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {secondaryItems.map((entry, idx) => (
+              <div
+                key={`${idx}-${entry.key}`}
+                className={`rounded-md border px-2.5 py-1 text-[11px] ${
+                  entry.highlight === "match"
+                    ? "border-emerald-400/60 bg-emerald-500/15 text-emerald-200"
+                    : entry.highlight === "active"
+                    ? "border-amber-400/60 bg-amber-500/15 text-amber-200"
+                    : "border-violet-500/30 bg-[#090c10] text-violet-200"
+                }`}
+              >
+                <span className="text-zinc-400">{entry.key}: </span>
+                <span className="font-semibold">{entry.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {resultBanner && (
+        <div
+          className={`flex items-center justify-between rounded-md border px-3 py-2 text-xs ${
+            resultBanner.tone === "emerald"
+              ? "border-emerald-500/40 bg-emerald-500/12 text-emerald-300"
+              : resultBanner.tone === "amber"
+              ? "border-amber-500/40 bg-amber-500/12 text-amber-200"
+              : "border-blue-500/40 bg-blue-500/12 text-blue-200"
+          }`}
+        >
+          <span className="flex items-center gap-1.5">
+            {resultBanner.tone === "emerald" ? (
+              <CheckCircle2 className="h-4 w-4" />
+            ) : (
+              <XCircle className="h-4 w-4" />
+            )}
+            <span>{resultBanner.label[lang]}</span>
+          </span>
+          <span className="font-bold">{resultBanner.value}</span>
+        </div>
+      )}
     </div>
   );
 }

@@ -503,7 +503,7 @@ export default function GradientDescentVisualizer() {
       </div>
 
       {/* ── Canvas Visualization Area ───────────────────────────────────── */}
-      <div className="relative w-full rounded-lg border border-[#252c37] bg-[#141920] p-3 shadow-xl overflow-hidden flex flex-col items-center">
+      <div className="relative w-full rounded-lg border border-[#252c37] bg-[#141920] p-3 shadow-sm overflow-hidden flex flex-col items-center">
         <canvas
           ref={canvasRef}
           width={860}
@@ -514,7 +514,7 @@ export default function GradientDescentVisualizer() {
         {/* Status Alert Overlay if Diverged or Converged */}
         {diverged && (
           <div className="absolute inset-0 flex items-center justify-center bg-[#090c10] backdrop-blur-sm">
-            <div className="flex items-center gap-3 px-6 py-4 rounded-lg bg-red-950/80 border border-red-500/50 shadow-2xl">
+            <div className="flex items-center gap-3 px-6 py-4 rounded-lg bg-red-950/80 border border-red-500/50 shadow-sm">
               <AlertTriangle className="w-6 h-6 text-red-400" />
               <div>
                 <p className="text-sm font-bold text-red-200">

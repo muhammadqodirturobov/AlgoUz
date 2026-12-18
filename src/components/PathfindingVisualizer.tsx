@@ -182,7 +182,7 @@ function getCellStyle(
     return { colours: "bg-[#0d1015] border-[#252c37]", animClass: "" };
 
   return {
-    colours: "bg-[#242933] border-[#252c37] hover:bg-slate-700",
+    colours: "bg-[#242933] border-[#252c37] hover:bg-[#2e3542]",
     animClass: "",
   };
 }
@@ -442,10 +442,10 @@ export default function PathfindingVisualizer() {
         onMouseLeave={() => { isDrawing.current = false; }}
       >
         <div
-          className="inline-grid select-none"
+          className="grid w-full min-w-[560px] select-none"
           style={{
-            gridTemplateColumns: `repeat(${COLS}, 1.75rem)`,
-            gap: "1px",
+            gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`,
+            gap: "2px",
           }}
           onContextMenu={(e) => e.preventDefault()}
         >
@@ -457,7 +457,7 @@ export default function PathfindingVisualizer() {
               return (
                 <div
                   key={key(r, c)}
-                  className={`w-7 h-7 rounded-sm border ${colours} ${animClass}`}
+                  className={`aspect-square w-full rounded-sm border ${colours} ${animClass}`}
                   onMouseDown={() => onMouseDown(r, c)}
                   onMouseEnter={() => onMouseEnter(r, c)}
                 />

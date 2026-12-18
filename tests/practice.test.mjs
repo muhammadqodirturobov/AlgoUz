@@ -5,6 +5,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { PRACTICE_PROBLEMS } from "../src/lib/practice/problems.ts";
+import { PROBLEM_HINTS } from "../src/lib/practice/hints.ts";
 import { PROBLEM_GUIDES, buildTwoSumTrace } from "../src/lib/practice/guides.ts";
 import {
   buildBinarySearchTrace,
@@ -13,6 +14,10 @@ import {
   buildMergeIntervalsTrace,
   buildClimbingStairsTrace,
 } from "../src/lib/practice/traces.ts";
+import {
+  buildWalkthroughTrace,
+  WALKTHROUGH_CODES,
+} from "../src/lib/practice/walkthroughTraces.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -434,20 +439,67 @@ test("Judge engine handles verdicts, malformed inputs, unexpected types, and run
   assert.equal(outputs[13].verdict, "runtime_error");
 });
 
-test("All 6 interactive algorithm guides and trace generators produce valid, line-synced steps", () => {
-  const expectedSlugs = [
-    "two-sum-indices",
-    "binary-search-index",
-    "valid-brackets",
-    "reverse-linked-list",
-    "merge-overlapping-intervals",
-    "climbing-stairs-ways",
-  ];
-  for (const slug of expectedSlugs) {
-    const g = PROBLEM_GUIDES[slug];
-    assert.ok(g, `Missing guide for ${slug}`);
-    assert.ok(g.hints.length >= 3, `Expected >= 3 hints for ${slug}`);
-    assert.ok(g.animation.codeLines.length >= 3, `Missing codeLines for ${slug}`);
+test("All 17 interactive algorithm guides and trace generators produce valid, line-synced steps", () => {
+  assert.equal(Object.keys(PROBLEM_GUIDES).length, PRACTICE_PROBLEMS.length);
+
+  const checkLocalized = (loc, label) => {
+    for (const lang of ["uz", "ru", "en"]) {
+      assert.ok(
+        typeof loc?.[lang] === "string" && loc[lang].trim().length >= 5,
+        `${label} missing or too short ${lang}`
+      );
+      assert.ok(
+        !loc[lang].includes("**"),
+        `${label} (${lang}) contains literal ** markdown marker`
+      );
+    }
+  };
+
+  for (const problem of PRACTICE_PROBLEMS) {
+    const g = PROBLEM_GUIDES[problem.slug];
+    assert.ok(g, `Missing guide for ${problem.slug}`);
+    assert.equal(g.slug, problem.slug);
+    assert.ok(g.topics.length >= 2, `Expected >= 2 topics for ${problem.slug}`);
+    g.topics.forEach((t, idx) => checkLocalized(t, `${problem.slug}.topics[${idx}]`));
+    checkLocalized(g.ioExplanation, `${problem.slug}.ioExplanation`);
+    checkLocalized(g.intuition, `${problem.slug}.intuition`);
+    assert.ok(g.hints.length >= 3, `Expected >= 3 hints for ${problem.slug}`);
+    g.hints.forEach((h, idx) => checkLocalized(h, `${problem.slug}.hints[${idx}]`));
+    checkLocalized(g.bruteForce.title, `${problem.slug}.bruteForce.title`);
+    checkLocalized(g.bruteForce.summary, `${problem.slug}.bruteForce.summary`);
+    checkLocalized(g.bruteForce.complexityNote, `${problem.slug}.bruteForce.complexityNote`);
+    checkLocalized(g.optimal.title, `${problem.slug}.optimal.title`);
+    checkLocalized(g.optimal.summary, `${problem.slug}.optimal.summary`);
+    checkLocalized(g.optimal.complexityNote, `${problem.slug}.optimal.complexityNote`);
+    assert.ok(g.commonMistakes.length >= 2, `Expected >= 2 commonMistakes for ${problem.slug}`);
+    g.commonMistakes.forEach((m, idx) => checkLocalized(m, `${problem.slug}.commonMistakes[${idx}]`));
+    checkLocalized(g.animation.title, `${problem.slug}.animation.title`);
+    checkLocalized(g.animation.subtitle, `${problem.slug}.animation.subtitle`);
+    assert.ok(g.animation.codeLines.length >= 3, `Missing codeLines for ${problem.slug}`);
+    assert.ok(g.animation.presets.length >= 2, `Expected >= 2 presets for ${problem.slug}`);
+
+    if (g.animation.kind === "step-walkthrough") {
+      assert.equal(
+        g.animation.codeLines.join("\n"),
+        WALKTHROUGH_CODES[problem.slug],
+        `codeLines mismatch WALKTHROUGH_CODES for ${problem.slug}`
+      );
+      for (const preset of g.animation.presets) {
+        const steps = buildWalkthroughTrace(preset);
+        assert.ok(steps.length >= 2, `Expected >= 2 trace steps for ${problem.slug}:${preset.id}`);
+        for (const step of steps) {
+          assert.ok(
+            step.activeLine >= 1 && step.activeLine <= g.animation.codeLines.length,
+            `${problem.slug}:${preset.id} step ${step.stepNumber} line ${step.activeLine} out of range`
+          );
+          checkLocalized(step.explanation, `${problem.slug}:${preset.id}:step${step.stepNumber}`);
+          checkLocalized(step.state.stageTitle, `${problem.slug}:${preset.id}:stageTitle`);
+          if (step.state.resultBanner) {
+            checkLocalized(step.state.resultBanner.label, `${problem.slug}:${preset.id}:banner`);
+          }
+        }
+      }
+    }
   }
 
   const ts = buildTwoSumTrace([2, 7, 11, 15], 9);
@@ -477,4 +529,61 @@ test("All 6 interactive algorithm guides and trace generators produce valid, lin
   assert.equal(cs5[cs5.length - 1].state.dp[5], 8);
   const cs1 = buildClimbingStairsTrace(1);
   assert.equal(cs1[cs1.length - 1].state.dp[1], 1);
+
+  // Edge cases on the 5 algorithmically complex walkthrough generators
+  const kadaneNeg = buildWalkthroughTrace({ id: "t", label: "neg", slug: "max-subarray-kadane", nums: [-5, -2, -9, -3] });
+  assert.equal(kadaneNeg[kadaneNeg.length - 1].state.resultBanner?.value, "return -2");
+
+  const uniqAbba = buildWalkthroughTrace({ id: "t", label: "abba", slug: "longest-unique-substring", s: "abba" });
+  assert.equal(uniqAbba[uniqAbba.length - 1].state.resultBanner?.value, "return 2");
+  const uniqDvdf = buildWalkthroughTrace({ id: "t", label: "dvdf", slug: "longest-unique-substring", s: "dvdf" });
+  assert.equal(uniqDvdf[uniqDvdf.length - 1].state.resultBanner?.value, "return 3");
+
+  const ccOk = buildWalkthroughTrace({ id: "t", label: "ok", slug: "coin-change-min", coins: [1, 3, 4], amount: 6 });
+  assert.equal(ccOk[ccOk.length - 1].state.resultBanner?.value, "return 2");
+  const ccImp = buildWalkthroughTrace({ id: "t", label: "imp", slug: "coin-change-min", coins: [2, 5], amount: 3 });
+  assert.equal(ccImp[ccImp.length - 1].state.resultBanner?.value, "return -1");
+
+  const lbGap = buildWalkthroughTrace({ id: "t", label: "gap", slug: "lower-bound-insert", nums: [1, 3, 5, 6], target: 2 });
+  assert.equal(lbGap[lbGap.length - 1].state.resultBanner?.value, "return 1");
+  const lbTail = buildWalkthroughTrace({ id: "t", label: "tail", slug: "lower-bound-insert", nums: [1, 3, 5, 6], target: 7 });
+  assert.equal(lbTail[lbTail.length - 1].state.resultBanner?.value, "return 4");
+
+  const skNeg = buildWalkthroughTrace({ id: "t", label: "neg", slug: "subarray-sum-equals-k", nums: [1, -1, 1, 2], k: 2 });
+  assert.equal(skNeg[skNeg.length - 1].state.resultBanner?.value, "return 2");
+
+  // Verify optimal & bruteForce Python code snippets in all 11 step-walkthrough guides pass the judge
+  const codeRuns = [];
+  for (const problem of PRACTICE_PROBLEMS) {
+    const g = PROBLEM_GUIDES[problem.slug];
+    if (g.animation.kind === "step-walkthrough") {
+      const cases = [...problem.sampleCases, ...problem.hiddenCases];
+      codeRuns.push({ slug: `${problem.slug}:optimal`, code: g.optimal.code, functionName: problem.functionName, cases });
+      codeRuns.push({ slug: `${problem.slug}:brute`, code: g.bruteForce.code, functionName: problem.functionName, cases });
+    }
+  }
+  const outputs = runPythonJudgeBatch(codeRuns);
+  outputs.forEach((res, idx) => {
+    assert.equal(res.verdict, "accepted", `${codeRuns[idx].slug} failed Python judge: ${res.error || JSON.stringify(res.results?.find((r) => !r.passed))}`);
+  });
+});
+
+test("All 17 practice problems have 2-3 progressive hints in uz, ru, and en", () => {
+  assert.equal(PRACTICE_PROBLEMS.length, 17);
+  for (const problem of PRACTICE_PROBLEMS) {
+    const hints = PROBLEM_HINTS[problem.slug];
+    assert.ok(Array.isArray(hints), `Missing hints array for ${problem.slug}`);
+    assert.ok(
+      hints.length >= 2 && hints.length <= 3,
+      `Expected 2-3 hints for ${problem.slug}, got ${hints.length}`
+    );
+    for (const [idx, hint] of hints.entries()) {
+      for (const lang of ["uz", "ru", "en"]) {
+        assert.ok(
+          typeof hint[lang] === "string" && hint[lang].trim().length > 10,
+          `Hint #${idx + 1} for ${problem.slug} missing ${lang} text`
+        );
+      }
+    }
+  }
 });

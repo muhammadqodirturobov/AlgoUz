@@ -43,6 +43,7 @@ export interface PracticeProblem {
   statement: LocalizedText;
   constraints: LocalizedText;
   starterCode: string;
+  hints?: LocalizedText[];
   sampleCases: ProblemTestCase[];
   hiddenCases: ProblemTestCase[];
 }

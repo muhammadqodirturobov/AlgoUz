@@ -466,8 +466,19 @@
     "heroSubtitle": "Watch algorithms step through data, inspect Python call stacks and memory in real time, and practice DSA problems directly in your browser.",
     "primaryCta": "Start learning",
     "secondaryCta": "Explore practice",
+    "scope": {
+      "ariaLabel": "Platform scope",
+      "dsa": "6 guided DSA lessons",
+      "practice": "{{count}} Python practice problems",
+      "systemDesign": "5 System Design lessons",
+      "languages": "Uzbek, Russian & English"
+    },
     "preview": {
       "label": "Interface Preview · Python Execution & Stack",
+      "tabConcept": "Concept Diagram",
+      "tabTrace": "Live Python Trace",
+      "conceptCaption": "Visual comparison between O(n²) brute force and O(n) hash map lookup.",
+      "switchToTrace": "Inspect live Python trace",
       "fileName": "two_sum.py",
       "stepLabel": "Step 4 / 9",
       "runtimeTag": "Python 3",
@@ -551,7 +562,7 @@
         },
         "localPractice": {
           "title": "Practice with sample & local tests",
-          "description": "16 DSA problems evaluated locally in a Pyodide Web Worker with a 5-second execution timeout."
+          "description": "{{count}} DSA problems evaluated locally in a Pyodide Web Worker with a 5-second execution timeout."
         },
         "multilingual": {
           "title": "Multilingual interface",
@@ -564,6 +575,35 @@
       "subtitle": "Every interactive visualizer and coding practice workspace is open to explore right away.",
       "primary": "Open Code Visualizer",
       "secondary": "Browse Practice"
+    },
+    "curriculum": {
+      "stageLabel": "Stage {{num}}",
+      "stages": {
+        "learn": {
+          "title": "Learn & Visualize",
+          "description": "Build intuition with guided DSA lessons and step through Python execution line by line."
+        },
+        "practice": {
+          "title": "Practice in Python",
+          "description": "Write Python solutions and run sample and hidden test suites directly in your browser."
+        },
+        "interview": {
+          "title": "Interview Preparation",
+          "description": "Study distributed system architecture, case studies, and structured technical interview questions."
+        }
+      },
+      "syncTitle": "Save and sync your progress",
+      "syncDescription": "Sign in to keep solved problems, completed lessons, and saved AI analyses synced across devices."
+    },
+    "practicePreview": {
+      "countBadge": "{{count}} problems",
+      "subtitle": "All {{count}} problems run locally in an isolated browser Pyodide Web Worker with a 5-second execution limit.",
+      "viewAll": "Browse all {{count}} problems"
+    },
+    "closingCta": {
+      "title": "Start learning without an account, or sign up to sync progress",
+      "subtitle": "All lessons, visualizers, and Python coding workspaces are open immediately. Create a free account whenever you want cloud sync.",
+      "secondary": "Create free account"
     },
     "footer": {
       "description": "Interactive computer science, algorithms, and Python learning platform in Uzbek, Russian, and English.",
@@ -613,7 +653,7 @@
     },
     "guidedPath": {
       "eyebrow": "Guided Learning Path",
-      "title": "6 Core Algorithm Lessons",
+      "title": "Big-O, Core Lessons, Trees, Heaps, Queues, Graphs, MST & Greedy",
       "subtitle": "Each lesson connects conceptual intuition, visual illustrations, live algorithm tracing, and Python practice.",
       "startBtn": "Start Course",
       "continueBtn": "Continue Next Lesson",
@@ -755,7 +795,11 @@
       },
       "shortest-paths": {
         "title": "Shortest Paths",
-        "description": "Optimal weighted pathfinding using Dijkstra and A*."
+        "description": "Optimal weighted pathfinding using Dijkstra and Bellman-Ford."
+      },
+      "minimum-spanning-trees": {
+        "title": "Minimum Spanning Trees",
+        "description": "Connect all vertices at minimum total cost with Prim & Kruskal + DSU."
       },
       "sorting-algorithms": {
         "title": "Sorting Algorithms",
@@ -776,6 +820,473 @@
       "dynamic-programming": {
         "title": "Dynamic Programming",
         "description": "Overlapping subproblems solved via memoization and tabulation."
+      }
+    },
+    "linkedListsLesson": {
+      "foundationalBadge": "Foundational Topic",
+      "objectivesLabel": "Learning Objectives",
+      "nextStepTitle": "Next Guided Practice",
+      "nextStepDesc": "Apply pointer safety in the interactive Reverse Linked List lesson and Python challenge.",
+      "useCaseLabel": "Common Uses",
+      "interactiveTitle": "Interactive Linked List Simulator",
+      "interactiveSubtitle": "Inspect how head, curr, prev, new_node, and None update step by step across core operations.",
+      "quizTitle": "Knowledge Check",
+      "quizCorrect": "Correct!",
+      "quizIncorrect": "Not quite:",
+      "nextGuidedEyebrow": "Recommended Next Step",
+      "nextGuidedDesc": "Now that you understand nodes and safe pointer updates, practice reversing links in-place.",
+      "tables": {
+        "aspect": "Aspect",
+        "arrayCol": "Array / Python list",
+        "linkedCol": "Singly Linked List",
+        "operation": "Operation",
+        "note": "Key Detail"
+      },
+      "legend": {
+        "headPrev": "head / prev pointer",
+        "curr": "curr (active node)",
+        "newNode": "new_node (staging)",
+        "updatedMatch": "Updated link / Match",
+        "removed": "Unlinked / Removed"
+      },
+      "diagrams": {
+        "memoryTitle": "Memory Layout: Contiguous Array vs Pointer Chain",
+        "contiguous": "Contiguous block",
+        "linkedNodes": "Nodes + next reference",
+        "arrayRow": "Array (contiguous):",
+        "arrayAnnotation": "-> O(1) index lookup",
+        "linkedRow": "Linked List (scattered nodes):"
+      },
+      "visualizer": {
+        "title": "Linked List Operations Visualizer",
+        "subtitle": "Switch between traversal, search, insertion, and deletion to watch references update safely.",
+        "listLabel": "List",
+        "targetLabel": "target",
+        "afterNodeLabel": "after node",
+        "newValLabel": "new value",
+        "prevBtn": "Previous",
+        "nextBtn": "Next",
+        "unlinkedNote": "not yet linked (next -> None)",
+        "linkedNextNote": "next linked to {{target}} before splice",
+        "ops": {
+          "traverse": "Traverse",
+          "search": "Search",
+          "insert-head": "Insert Head",
+          "insert-tail": "Insert Tail",
+          "insert-after": "Insert After",
+          "delete": "Delete"
+        }
+      }
+    },
+    "bigOLesson": {
+      "foundationalBadge": "Foundational Topic",
+      "objectivesLabel": "Learning Objectives",
+      "nextGuidedTitle": "Next Guided Lesson",
+      "chart": {
+        "title": "Interactive Complexity Growth Chart",
+        "subtitle": "Adjust input size n or toggle classes to compare how fast operations grow.",
+        "inputSizeLabel": "Input size",
+        "adjustLabel": "Adjust n:",
+        "logScaleNote": "Curves are plotted on a logarithmic vertical scale so O(1) through O(2ⁿ) remain visible together.",
+        "opsAtN": "Estimated operations at n = {{n}}"
+      },
+      "searchRace": {
+        "title": "Linear Search vs Binary Search Race",
+        "subtitle": "Step through the same sorted array to see why O(log n) crushes O(n) as input grows.",
+        "linearLabel": "Linear Search",
+        "binaryLabel": "Binary Search",
+        "checksCount": "{{count}} checks"
+      },
+      "tables": {
+        "algorithm": "Algorithm / Operation",
+        "best": "Best Case",
+        "average": "Average Case",
+        "worst": "Worst Case",
+        "why": "Reasoning",
+        "operation": "Python Operation",
+        "complexity": "Time Complexity"
+      },
+      "exercises": {
+        "eyebrow": "Interactive Reasoning",
+        "title": "Step-by-Step Code Analysis Exercises",
+        "subtitle": "Walk through how to derive Big-O from code before checking your answer.",
+        "pickTime": "Choose Time Complexity:",
+        "revealStep": "Reveal Step {{next}}/{{total}}",
+        "allStepsShown": "All steps revealed"
+      }
+    },
+    "binaryTreesLesson": {
+      "shortTitle": "Binary Trees & BST",
+      "diagrams": {
+        "anatomyTitle": "Tree Anatomy: Root, Internal Nodes, Siblings, Leaves & Depth",
+        "rootLabel": "Root (depth 0)",
+        "internalLabel": "Internal node",
+        "leafLabel": "Leaf (0 children)",
+        "siblingsTag": "Siblings (same parent)",
+        "edgeTag": "Edge",
+        "fullTitle": "Full (0 or 2 children)",
+        "completeTitle": "Complete (filled left->right)",
+        "balancedTitle": "Balanced (|hL - hR| <= 1)",
+        "skewedTitle": "Skewed (height = n - 1)",
+        "arrayMapTitle": "Array Representation vs Index Formulas"
+      },
+      "visualizer": {
+        "eyebrow": "Interactive Tree & BST Lab",
+        "title": "Step-by-Step Tree Traversal & BST Operations Visualizer",
+        "presets": {
+          "balanced-bst": "Balanced BST [50, 30, 70...]",
+          "skewed-bst": "Skewed BST [10..70]",
+          "general-binary": "General Binary Tree"
+        },
+        "ops": {
+          "preorder": "Preorder (N-L-R)",
+          "inorder": "Inorder (L-N-R)",
+          "postorder": "Postorder (L-R-N)",
+          "level-order": "Level-order (BFS)",
+          "bst-search": "BST Search",
+          "bst-insert": "BST Insert",
+          "bst-delete": "BST Delete"
+        },
+        "bstFallbackNote": "BST operations enforce ordering invariants, so Search / Insert / Delete run on the Balanced BST preset automatically.",
+        "valueLabel": "Target key",
+        "deleteChips": {
+          "leaf": "Leaf ({{val}})",
+          "oneChild": "1 Child ({{val}})",
+          "twoChildren": "2 Children ({{val}})",
+          "root": "Root ({{val}})"
+        },
+        "prev": "Previous",
+        "play": "Play",
+        "pause": "Pause",
+        "next": "Next",
+        "reset": "Reset",
+        "legendCurr": "Current",
+        "legendVisited": "Visited / Path",
+        "legendMatch": "Recorded / Match",
+        "outputLabel": "Traversal Output / Path",
+        "codeTitle": "Synchronized Python Code"
+      },
+      "tables": {
+        "aspect": "Aspect",
+        "arrayRep": "Array Index Mapping",
+        "nodeRep": "Linked TreeNode",
+        "operation": "Operation",
+        "balanced": "Balanced BST",
+        "skewed": "Skewed BST",
+        "space": "Extra Space",
+        "note": "Explanation"
+      },
+      "exercises": {
+        "title": "Progressive Tree Code-Analysis Exercises",
+        "pickAnswer": "Choose Time & Space Complexity:"
+      }
+    },
+    "heapsLesson": {
+      "shortTitle": "Heaps & Priority Queues",
+      "openInEditor": "Load into Code Editor",
+      "exercisesTitle": "Progressive Heap & Priority Queue Exercises",
+      "diagrams": {
+        "mappingTitle": "Min-Heap Complete Tree <-> Zero-Indexed Array Mapping",
+        "minRootTag": "Root = Global Min",
+        "tierTitle": "Work per Tree Tier in Bottom-Up build_heap -> Sum <= 2n = O(n)",
+        "rootTier": "Root level",
+        "midTier": "Lower internal tiers",
+        "leafTier": "Bottom leaves"
+      },
+      "visualizer": {
+        "eyebrow": "Interactive Heap & PQ Lab",
+        "title": "Synchronized Array + Tree Heap Visualizer",
+        "modes": {
+          "min": "Min-Heap",
+          "max": "Max-Heap"
+        },
+        "presets": {
+          "unsorted": "Unsorted [35, 12, 48, 7, 25, 18, 9]",
+          "duplicates": "Duplicates [10, 4, 10, 2, 4, 8]",
+          "negatives": "Negatives [-3, 14, -10, 5, 0, -3]",
+          "single": "Single [42]",
+          "empty": "Empty []"
+        },
+        "ops": {
+          "build-heap": "Build Heap O(n)",
+          "insert": "Insert (Sift-Up)",
+          "extract": "Extract Root (Sift-Down)",
+          "peek": "Peek O(1)"
+        },
+        "liveHeapBadge": "Live heap:",
+        "insertLabel": "Insert value",
+        "applyResult": "Apply Result to Heap",
+        "legendActive": "Active",
+        "legendParent": "Parent",
+        "legendChild": "Child(ren)",
+        "legendSwap": "Swap",
+        "arrayLabel": "Underlying Heap Array (0-Indexed)"
+      }
+    },
+    "queuesLesson": {
+      "shortTitle": "Queues & Deques",
+      "realWorldTitle": "Everyday Queue Examples",
+      "exercisesTitle": "Progressive Queue & Deque Code-Analysis Exercises",
+      "diagrams": {
+        "fifoTitle": "FIFO Deque Flow vs Slow Python list.pop(0)",
+        "frontLabel": "Front (oldest)",
+        "rearLabel": "Rear (newest)",
+        "ringTitle": "Circular Ring Buffer (Wraparound from Slot 4 to Slot 0)"
+      },
+      "visualizer": {
+        "eyebrow": "Interactive Queue & Deque Lab",
+        "title": "FIFO, Circular Ring Buffer & Double-Ended Queue Visualizer",
+        "modes": {
+          "simple": "Simple Queue (deque)",
+          "circular": "Circular (cap=5)",
+          "deque": "Deque (Both Ends)"
+        },
+        "presets": {
+          "wraparound": "Wraparound [.., 20, 30, 40]",
+          "standard": "Standard [10, 20, 30]",
+          "duplicatesNegs": "Negs/Dups [-5, 12, -5, 0]",
+          "single": "Single [42]",
+          "empty": "Empty []"
+        },
+        "ops": {
+          "enqueue": "Enqueue (Rear)",
+          "dequeue": "Dequeue (Front)",
+          "peek": "Peek Front",
+          "push-front": "Push Front",
+          "pop-back": "Pop Back"
+        },
+        "liveBadge": "Live state",
+        "valueLabel": "Value",
+        "applyResult": "Apply Result",
+        "statusLabel": "Status",
+        "tags": {
+          "normal": "Ready",
+          "ok": "Success",
+          "wrapped": "Wraparound (% cap)",
+          "full": "Buffer Full",
+          "empty": "Buffer Empty"
+        }
+      }
+    },
+    "graphsLesson": {
+      "shortTitle": "Graphs (BFS & DFS)",
+      "exercisesTitle": "Progressive Graph Code-Analysis Exercises",
+      "diagrams": {
+        "undirected": "Undirected (u - v)",
+        "directed": "Directed (u -> v)",
+        "weighted": "Weighted (Edge cost)",
+        "disconnected": "Disconnected + Isolated",
+        "adjListTitle": "Adjacency List O(V + E)",
+        "adjMatrixTitle": "Adjacency Matrix O(V^2)",
+        "edgeListTitle": "Edge List [(u, v)]"
+      },
+      "visualizer": {
+        "eyebrow": "Interactive Graph Lab",
+        "title": "Editable Graph, Representations, BFS & DFS Visualizer",
+        "directedOn": "Directed",
+        "undirectedOn": "Undirected",
+        "weightedOn": "Weighted",
+        "unweightedOn": "Unweighted",
+        "presets": {
+          "connected-cycle": "Cycle Graph (A..F)",
+          "disconnected": "Disconnected + Isolated",
+          "dag-weighted": "Directed + Weighted",
+          "single": "Single [A]",
+          "empty": "Empty"
+        },
+        "algos": {
+          "bfs": "BFS (Queue)",
+          "dfs-recursive": "DFS (Recursive)",
+          "dfs-iterative": "DFS (Explicit Stack)",
+          "bfs-shortest-path": "BFS Shortest Path"
+        },
+        "addVertex": "Add Vertex",
+        "removeVertex": "Remove Vertex",
+        "addEdge": "Add Edge",
+        "removeEdge": "Remove Edge",
+        "startLabel": "Start",
+        "targetLabel": "Target",
+        "orderLabel": "Traversal Order",
+        "repTitle": "Live Graph Representation",
+        "repTabs": {
+          "list": "Adj List",
+          "matrix": "Adj Matrix",
+          "edges": "Edge List"
+        }
+      }
+    },
+    "topoLesson": {
+      "shortTitle": "Topological Sort & DAGs",
+      "exercisesTitle": "Progressive Topological Sort & Cycle Exercises",
+      "exercisesSubtitle": "Reveal reasoning steps one at a time before locking in your answer.",
+      "exercisesPickAnswer": "Choose the correct outcome:",
+      "tables": {
+        "criterion": "Comparison Criterion"
+      },
+      "diagrams": {
+        "validDagTitle": "Valid DAG (Acyclic Directed)",
+        "validDagCaption": "Multiple valid linearizations exist: [A, B, C, D] and [A, C, B, D].",
+        "cycleTitle": "Directed Cycle (Not a DAG)",
+        "cycleCaption": "Nodes B, C, D wait on each other forever -> no topological ordering exists.",
+        "kahnVsDfsTitle": "Kahn's BFS Queue vs DFS Reverse Postorder",
+        "kahnFlowLabel": "Kahn's BFS (Start at sources with indegree == 0)",
+        "kahnStep1": "1. Ready sources (`indegree == 0`) -> q.append(A)",
+        "kahnStep2": "2. Pop A -> neighbors drop to `indegree == 0`",
+        "kahnStep3": "3. Build final order left-to-right: [A, B, C, D]",
+        "dfsFlowLabel": "DFS Postorder Reverse (Exit sinks first, then reverse)",
+        "dfsStep1": "1. Recurse to sink D -> exit & append post = [D]",
+        "dfsStep2": "2. Finish prerequisites B, C, A -> post = [D, B, C, A]",
+        "dfsStep3": "3. Reverse postorder -> [A, C, B, D]"
+      },
+      "visualizer": {
+        "eyebrow": "Interactive DAG & Topological Sort Lab",
+        "title": "Kahn's Indegree Queue & 3-State DFS Visualizer",
+        "directedBadge": "Directed Graph Mode",
+        "presets": {
+          "simple-dag": "Simple Diamond DAG",
+          "complex-dag": "Complex Build DAG",
+          "disconnected-dag": "Disconnected DAG",
+          "cyclic-graph": "Cyclic Graph (Deadlock)",
+          "single": "Single [A]",
+          "empty": "Empty"
+        },
+        "algos": {
+          "kahn": "Kahn's Algorithm (BFS)",
+          "dfs-topo": "DFS Postorder (3-State)"
+        },
+        "altOrderLabel": "Alt valid order",
+        "fromLabel": "Source vertex",
+        "toLabel": "Target vertex",
+        "queueLabel": "Queue (indegree == 0)",
+        "stackLabel": "Call Stack (visiting)",
+        "legendActive": "Visiting / Active",
+        "legendDone": "Done / Ordered",
+        "legendCycle": "Cycle Blocked",
+        "cycleBannerTitle": "Cycle Detected — Topological Sort Impossible",
+        "cycleBannerBody": "At least one directed cycle forces every cycle vertex to depend on itself directly or indirectly, leaving positive indegree and no valid topological order.",
+        "orderLabel": "Topological Order",
+        "postorderLabel": "Postorder (Before Reversal)",
+        "degreesTitle": "Live Indegree & Outdegree"
+      }
+    },
+    "shortestPathsLesson": {
+      "shortTitle": "Shortest Paths",
+      "exercisesTitle": "Progressive Shortest-Path Reasoning Exercises",
+      "diagrams": {
+        "relaxTitle": "Edge Relaxation Tightens Tentative Bounds (A -> C -> B -> D)",
+        "relaxStep1": "1. Direct edge gives B = 4 (`parent[B] = A`)",
+        "relaxStep2": "2. Via C (2), `2 + 1 = 3 < 4` -> B tightens to 3 (`parent[B] = C`)",
+        "relaxStep3": "3. Follow `parent` backward from D -> `A -> C -> B -> D` (cost 6)",
+        "negEdgeTitle": "Negative Edge Without Cycle (Dijkstra Fails)",
+        "negEdgeCaption": "Dijkstra locks C = 2 greedily and misses A -> B -> C (5 - 6 = -1).",
+        "negCycleTitle": "Negative Cycle (Arbitrage / Cost -> -inf)",
+        "negCycleCaption": "Sum of B -> C -> D -> B is -3; each loop drops cost endlessly."
+      },
+      "visualizer": {
+        "eyebrow": "Interactive Weighted Shortest-Path Lab",
+        "title": "Dijkstra (Min-Heap) & Bellman-Ford Visualizer",
+        "presets": {
+          "positive-weighted": "Positive Weights (Stale + Equal Ties)",
+          "negative-no-cycle": "Negative Edge (No Cycle)",
+          "disconnected": "Disconnected / Unreachable",
+          "negative-cycle": "Negative Cycle (B->C->D->B)",
+          "single": "Single [A]",
+          "empty": "Empty"
+        },
+        "algos": {
+          "dijkstra": "Dijkstra (Binary Heap)",
+          "bellman-ford": "Bellman-Ford (V-1 Passes)"
+        },
+        "weightLabel": "Edge weight",
+        "legendActive": "Current / Finalized",
+        "legendPath": "Shortest Path",
+        "legendNegCycle": "Negative Edge / Cycle",
+        "dijkstraBlockedTitle": "Dijkstra Unavailable on Negative Edges",
+        "dijkstraBlockedBody": "This graph has negative weights. Greedy vertex finalization produces misleading distances — switch to Bellman-Ford.",
+        "switchToBellman": "Switch to Bellman-Ford",
+        "negCycleTitle": "Negative-Weight Cycle Detected",
+        "negCycleBody": "Pass V relaxed an edge inside a negative cycle. Costs decrease toward -infinity, so no finite shortest path exists.",
+        "pqLabel": "Priority Queue (dist, u)",
+        "passLabel": "Bellman-Ford Relaxation Pass",
+        "passStatus": "Pass {{pass}} / {{maxPasses}} (Cycle Check: Pass {{checkPass}})",
+        "reconstructedLabel": "Shortest Path",
+        "blockedShort": "Blocked (Negative Edge)",
+        "negCycleShort": "-inf (Negative Cycle)",
+        "costLabel": "cost",
+        "unreachableShort": "Unreachable (inf)",
+        "distTableTitle": "Live Distances & Parent Pointers"
+      }
+    },
+    "mstLesson": {
+      "shortTitle": "Minimum Spanning Trees",
+      "exercisesTitle": "Progressive MST & Union-Find Reasoning Exercises",
+      "diagrams": {
+        "mstSideTitle": "Minimum Spanning Tree (Total = 5)",
+        "mstSideCaption": "Picks A--B (4) + B--C (1): minimum total cable length 5.",
+        "sptSideTitle": "Dijkstra Shortest-Path Tree from A (Total = 8)",
+        "sptSideCaption": "Picks A--B (4) + A--C (4): shortest from A individually, costs 8 total.",
+        "compareTitle": "Prim's Frontier Growth vs Kruskal's Global Edge Sort",
+        "primColLabel": "Prim's Algorithm (Vertex-Outward Min-Heap)",
+        "primStep1": "1. Seed `start` -> push outgoing `(w, u, v)` frontier",
+        "primStep2": "2. Pop lightest edge; discard if `v` already `in_mst`",
+        "primStep3": "3. Grow until `V - 1` tree edges (or span forests)",
+        "kruskalColLabel": "Kruskal's Algorithm (Edge Sort + DSU)",
+        "kruskalStep1": "1. Sort all `E` edges by non-decreasing weight",
+        "kruskalStep2": "2. `find(u) == find(v)` -> reject cycle-forming edge",
+        "kruskalStep3": "3. `union(u, v)` merges islands until `V - C` edges"
+      },
+      "visualizer": {
+        "eyebrow": "Interactive MST & Union-Find Lab",
+        "title": "Prim (Min-Heap) & Kruskal (DSU) Visualizer",
+        "undirectedBadge": "Undirected Weighted Graph",
+        "presets": {
+          "simple-connected": "Simple Connected (A..F)",
+          "dense-graph": "Dense Graph (11 Edges)",
+          "equal-weights": "Equal-Weight Ties",
+          "disconnected": "Disconnected Forest",
+          "single": "Single [A]",
+          "empty": "Empty"
+        },
+        "algos": {
+          "prim": "Prim's Algorithm (Min-Heap)",
+          "kruskal": "Kruskal's Algorithm (Sort + DSU)"
+        },
+        "tieBadge": "Equal-weight ties: multiple valid MSTs share min weight",
+        "legendMst": "MST / Tree",
+        "legendActive": "Active Step",
+        "legendRejected": "Cycle Rejected",
+        "forestTotalLabel": "Spanning Forest Weight",
+        "mstTotalLabel": "MST Total Weight",
+        "edgesUnit": "edges",
+        "selectedEdgesLabel": "Selected MST Edges",
+        "primPqTitle": "Frontier Min-Heap (w: u-v)",
+        "dsuTitle": "DSU Parent Roots (v->root)",
+        "sortedEdgesTitle": "Sorted Edges (green=kept, red=cycle)"
+      }
+    },
+    "greedyLesson": {
+      "shortTitle": "Greedy Algorithms",
+      "exercisesTitle": "Progressive Greedy & Counterexample Exercises",
+      "visualizer": {
+        "eyebrow": "Interactive Greedy Algorithm Lab",
+        "title": "Activity Selection & Fractional Knapsack Visualizer",
+        "modes": {
+          "activity": "Activity Selection (Intervals)",
+          "knapsack": "Fractional Knapsack"
+        },
+        "actPresets": {
+          "standard": "Standard Schedule (6 Intervals)",
+          "overlap-trap": "Overlap Trap [0, 12]"
+        },
+        "knapPresets": {
+          "cap-50": "W=50 (Split Item C)",
+          "cap-35": "W=35 (4 Items)"
+        },
+        "capacityLabel": "Capacity",
+        "lastEndLabel": "last_end",
+        "selectedLabel": "Selected",
+        "usedCapLabel": "Used Capacity",
+        "totalValLabel": "Total Value"
       }
     }
   },
