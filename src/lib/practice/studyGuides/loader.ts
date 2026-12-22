@@ -27,6 +27,11 @@ export async function loadStudyGuideForProblem(
       map = mod.STRINGS_STUDY_GUIDES;
       break;
     }
+    case "hashing": {
+      const mod = await import("./hashing");
+      map = mod.HASHING_STUDY_GUIDES;
+      break;
+    }
     default:
       map = {};
   }
@@ -36,5 +41,7 @@ export async function loadStudyGuideForProblem(
 }
 
 export function hasStudyGuideCategory(category: ProblemCategory): boolean {
-  return category === "arrays" || category === "strings";
+  return (
+    category === "arrays" || category === "strings" || category === "hashing"
+  );
 }

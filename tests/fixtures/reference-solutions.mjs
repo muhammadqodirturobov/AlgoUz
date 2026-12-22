@@ -569,6 +569,97 @@ def min_covering_substring(text, needed):
             left += 1
     return "" if best_len > len(text) else text[best_l:best_l + best_len]
 `,
+  "check-anagram-pair": `
+from collections import Counter
+def are_anagrams(a, b):
+    return len(a) == len(b) and Counter(a) == Counter(b)
+`,
+  "has-duplicate-ticket": `
+def has_duplicate_ticket(tickets):
+    seen = set()
+    for x in tickets:
+        if x in seen:
+            return True
+        seen.add(x)
+    return False
+`,
+  "shared-unique-elements": `
+def shared_unique(a, b):
+    return sorted(set(a) & set(b))
+`,
+  "single-unpaired-badge": `
+def find_single_badge(badges):
+    acc = 0
+    for x in badges:
+        acc ^= x
+    return acc
+`,
+  "longest-consecutive-run": `
+def longest_consecutive(nums):
+    num_set = set(nums)
+    best = 0
+    for x in num_set:
+        if x - 1 not in num_set:
+            y = x
+            while y in num_set:
+                y += 1
+            if y - x > best:
+                best = y - x
+    return best
+`,
+  "longest-balanced-binary": `
+def max_balanced_length(bits):
+    first = {0: -1}
+    bal = 0
+    best = 0
+    for i, b in enumerate(bits):
+        bal += 1 if b == 1 else -1
+        if bal in first:
+            if i - first[bal] > best:
+                best = i - first[bal]
+        else:
+            first[bal] = i
+    return best
+`,
+  "group-anagram-counts": `
+from collections import defaultdict
+def max_anagram_group_size(words):
+    if not words:
+        return 0
+    groups = defaultdict(int)
+    base = ord("a")
+    for w in words:
+        counts = [0] * 26
+        for ch in w:
+            counts[ord(ch) - base] += 1
+        groups[tuple(counts)] += 1
+    return max(groups.values())
+`,
+  "count-k-diff-pairs": `
+from collections import Counter
+def count_distinct_k_diff_pairs(nums, k):
+    if k < 0:
+        return 0
+    freq = Counter(nums)
+    count = 0
+    for x, cnt in freq.items():
+        if k == 0:
+            if cnt >= 2:
+                count += 1
+        elif x + k in freq:
+            count += 1
+    return count
+`,
+  "count-zero-sum-quads": `
+from collections import Counter
+def count_four_sum_zero(a, b, c, d):
+    ab_sums = Counter(x + y for x in a for y in b)
+    total = 0
+    for z in c:
+        for w in d:
+            total += ab_sums.get(-(z + w), 0)
+    return total
+`,
 };
 
 /**
@@ -824,6 +915,51 @@ def min_covering_substring(text, needed):
                     best = cand
                 break
     return best
+`,
+  },
+  {
+    slug: "check-anagram-pair",
+    label: "Compares sets instead of frequencies (fails on 'aacc', 'ccac')",
+    code: `
+def are_anagrams(a, b):
+    return len(a) == len(b) and set(a) == set(b)
+`,
+  },
+  {
+    slug: "longest-balanced-binary",
+    label: "Forgets to seed {0: -1} (fails on [1, 1, 0, 0])",
+    code: `
+def max_balanced_length(bits):
+    first = {}
+    bal = 0
+    best = 0
+    for i, b in enumerate(bits):
+        bal += 1 if b == 1 else -1
+        if bal in first:
+            best = max(best, i - first[bal])
+        else:
+            first[bal] = i
+    return best
+`,
+  },
+  {
+    slug: "count-k-diff-pairs",
+    label: "Fails to require count >= 2 when k == 0",
+    code: `
+def count_distinct_k_diff_pairs(nums, k):
+    if k < 0:
+        return 0
+    s = set(nums)
+    return sum(1 for x in s if x + k in s)
+`,
+  },
+  {
+    slug: "count-zero-sum-quads",
+    label: "Stores pair sums in a set instead of Counter, losing multiplicities",
+    code: `
+def count_four_sum_zero(a, b, c, d):
+    ab = {x + y for x in a for y in b}
+    return sum(1 for z in c for w in d if -(z + w) in ab)
 `,
   },
 ];
