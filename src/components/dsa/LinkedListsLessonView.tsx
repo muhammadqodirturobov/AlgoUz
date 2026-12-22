@@ -22,7 +22,7 @@ import { useI18n } from "@/lib/I18nProvider";
 import { LINKED_LISTS_LESSON } from "@/lib/dsa/linkedListsLesson";
 import { useDsaLessonsProgress } from "@/lib/dsa/useDsaLessonsProgress";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
-import { getProblemBySlug } from "@/lib/practice/problems";
+import { getCatalogItemBySlug } from "@/lib/practice/catalog";
 import { Badge, InlineCodeText } from "@/components/ui/primitives";
 import {
   LinkedListVariantDiagram,
@@ -52,7 +52,7 @@ export default function LinkedListsLessonView() {
   const isCompleted = lessonProgress.completedSlugs.includes(
     LINKED_LISTS_LESSON.slug
   );
-  const reverseProblem = getProblemBySlug("reverse-linked-list");
+  const reverseProblem = getCatalogItemBySlug("reverse-linked-list");
   const isReverseSolved = Boolean(
     practiceProgress["reverse-linked-list"]?.solved
   );

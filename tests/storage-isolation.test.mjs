@@ -37,7 +37,7 @@ import {
 } from "../src/lib/dsa/lessons.ts";
 import { INTERVIEW_QUESTIONS } from "../src/lib/interview/questions.ts";
 import { CODING_INTERVIEW_SETS } from "../src/lib/interview/tracks.ts";
-import { getProblemBySlug } from "../src/lib/practice/problems.ts";
+import { getCatalogItemBySlug } from "../src/lib/practice/catalog.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -250,7 +250,7 @@ test("Interview progress isolation and question/coding-set integrity", () => {
   assert.ok(INTERVIEW_QUESTIONS.length >= 30, "Expected at least 30 interview questions");
   for (const set of CODING_INTERVIEW_SETS) {
     for (const slug of set.slugs) {
-      assert.ok(getProblemBySlug(slug), `Missing practice problem for slug: ${slug}`);
+      assert.ok(getCatalogItemBySlug(slug), `Missing practice problem for slug: ${slug}`);
     }
   }
 });
@@ -261,7 +261,7 @@ test("Guided DSA 6-lesson progression and account-scoped lesson completion persi
     const lesson = DSA_GUIDED_LESSONS[i];
     assert.equal(lesson.order, i + 1);
     assert.ok(getDsaLesson(lesson.slug));
-    assert.ok(getProblemBySlug(lesson.slug));
+    assert.ok(getCatalogItemBySlug(lesson.slug));
     for (const pre of lesson.prerequisites) {
       assert.ok(getDsaLesson(pre), `Unknown prerequisite ${pre}`);
     }

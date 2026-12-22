@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/primitives";
 import { useI18n } from "@/lib/I18nProvider";
 import { getDsaLesson } from "@/lib/dsa/lessons";
 import { CODING_INTERVIEW_SETS } from "@/lib/interview/tracks";
-import { getProblemBySlug } from "@/lib/practice/problems";
+import { getCatalogItemBySlug } from "@/lib/practice/catalog";
 import type { PracticeProgressMap } from "@/lib/practice/types";
 
 export default function CodingSetsPanel({
@@ -55,7 +55,7 @@ export default function CodingSetsPanel({
               {set.slugs.length > 0 ? (
                 <div className="space-y-2">
                   {set.slugs.map((slug) => {
-                    const problem = getProblemBySlug(slug);
+                    const problem = getCatalogItemBySlug(slug);
                     if (!problem) return null;
                     const solved = Boolean(practiceProgress[slug]?.solved);
                     const guidedLesson = getDsaLesson(slug);

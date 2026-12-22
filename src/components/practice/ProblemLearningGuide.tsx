@@ -18,7 +18,7 @@ import { InlineCodeText } from "@/components/ui/primitives";
 import ConceptIllustration from "@/components/practice/ConceptIllustration";
 import ProgressiveHintsPanel from "@/components/practice/ProgressiveHintsPanel";
 import type { ProblemLearningGuide as ProblemLearningGuideData } from "@/lib/practice/guides";
-import { getProblemBySlug } from "@/lib/practice/problems";
+import { getCatalogItemBySlug } from "@/lib/practice/catalog";
 
 interface ProblemLearningGuideProps {
   guide: ProblemLearningGuideData;
@@ -207,7 +207,7 @@ export default function ProblemLearningGuide({
           </h3>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {guide.relatedSlugs.map((slug) => {
-              const rel = getProblemBySlug(slug);
+              const rel = getCatalogItemBySlug(slug);
               if (!rel) return null;
               return (
                 <Link

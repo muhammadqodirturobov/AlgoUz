@@ -7,12 +7,35 @@ export type ProblemCategory =
   | "arrays"
   | "strings"
   | "twoPointers"
+  | "slidingWindow"
   | "binarySearch"
   | "stack"
   | "linkedList"
   | "hashing"
+  | "trees"
+  | "heaps"
+  | "graphs"
+  | "greedyBacktracking"
   | "dp"
   | "math";
+
+export interface EditorialMetadata {
+  /** Core algorithmic pattern identifier for internal tracking (e.g. "prefix-sum"). */
+  patternTag: string;
+  /** High-level conceptual inspirations (no copied statements/tests/editorials). */
+  inspiredConcepts?: string[];
+  /** ISO date when reference solution and tests were verified. */
+  authorVerifiedAt?: string;
+}
+
+export interface PracticeProblemSummary {
+  id: number;
+  slug: string;
+  difficulty: Difficulty;
+  category: ProblemCategory;
+  title: LocalizedText;
+  patternTag?: string;
+}
 
 export interface LocalizedText {
   uz: string;
@@ -46,6 +69,7 @@ export interface PracticeProblem {
   hints?: LocalizedText[];
   sampleCases: ProblemTestCase[];
   hiddenCases: ProblemTestCase[];
+  editorialMeta?: EditorialMetadata;
 }
 
 export type JudgeVerdict =

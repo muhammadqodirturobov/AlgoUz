@@ -23,7 +23,7 @@ import {
 } from "@/lib/dsa/lessons";
 import { useDsaLessonsProgress } from "@/lib/dsa/useDsaLessonsProgress";
 import type { ProblemLearningGuide as ProblemLearningGuideData } from "@/lib/practice/guides";
-import { getProblemBySlug } from "@/lib/practice/problems";
+import { getCatalogItemBySlug } from "@/lib/practice/catalog";
 import type { PracticeProblem } from "@/lib/practice/types";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 import { Badge, InlineCodeText } from "@/components/ui/primitives";
@@ -63,8 +63,8 @@ export default function DsaLessonPlayer({
   }, [lesson.slug, lessonLoaded, markLessonVisited]);
 
   const { prev, next } = getAdjacentDsaLessons(lesson.slug);
-  const prevProblem = prev ? getProblemBySlug(prev.slug) : null;
-  const nextProblem = next ? getProblemBySlug(next.slug) : null;
+  const prevProblem = prev ? getCatalogItemBySlug(prev.slug) : null;
+  const nextProblem = next ? getCatalogItemBySlug(next.slug) : null;
   const isCompleted = lessonProgress.completedSlugs.includes(lesson.slug);
   const isPracticeSolved = Boolean(practiceProgress[lesson.slug]?.solved);
 
@@ -163,7 +163,7 @@ export default function DsaLessonPlayer({
                   );
                 })}
                 {lesson.prerequisites.map((preSlug) => {
-                  const preProb = getProblemBySlug(preSlug);
+                  const preProb = getCatalogItemBySlug(preSlug);
                   if (!preProb) return null;
                   return (
                     <Link

@@ -32,7 +32,7 @@ import {
   type ComplexityClassId,
 } from "@/lib/dsa/bigOLesson";
 import { useDsaLessonsProgress } from "@/lib/dsa/useDsaLessonsProgress";
-import { getProblemBySlug } from "@/lib/practice/problems";
+import { getCatalogItemBySlug } from "@/lib/practice/catalog";
 import { Badge, InlineCodeText } from "@/components/ui/primitives";
 
 const RACE_ARRAY = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 84, 91];
@@ -92,7 +92,7 @@ export default function BigOLessonPlayer() {
   }, [lessonLoaded, markLessonVisited]);
 
   const isCompleted = lessonProgress.completedSlugs.includes(BIG_O_LESSON.slug);
-  const twoSumProblem = getProblemBySlug("two-sum-indices");
+  const twoSumProblem = getCatalogItemBySlug("two-sum-indices");
 
   const raceSteps = useMemo(
     () => buildSearchComparisonTrace(RACE_ARRAY, raceTarget),

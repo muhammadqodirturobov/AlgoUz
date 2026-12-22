@@ -18,7 +18,7 @@ import {
   buildTwoSumTrace,
   TWO_SUM_OPTIMAL_CODE,
 } from "@/lib/practice/guides";
-import { getProblemBySlug, PRACTICE_PROBLEMS } from "@/lib/practice/problems";
+import { getCatalogItemBySlug, PRACTICE_CATALOG } from "@/lib/practice/catalog";
 import { Badge, Button, InlineCodeText } from "@/components/ui/primitives";
 import TwoSumConceptIllustration from "@/components/practice/TwoSumConceptIllustration";
 
@@ -92,7 +92,7 @@ export default function HomeLanding() {
 
   const featuredProblems = useMemo(
     () =>
-      FEATURED_PROBLEM_SLUGS.map((slug) => getProblemBySlug(slug)).filter(
+      FEATURED_PROBLEM_SLUGS.map((slug) => getCatalogItemBySlug(slug)).filter(
         (p): p is NonNullable<typeof p> => Boolean(p)
       ),
     []
@@ -100,7 +100,7 @@ export default function HomeLanding() {
 
   const scopeItems = [
     t("home.scope.dsa"),
-    t("home.scope.practice", { count: PRACTICE_PROBLEMS.length }),
+    t("home.scope.practice", { count: PRACTICE_CATALOG.length }),
     t("home.scope.systemDesign"),
     t("home.scope.languages"),
   ];
@@ -497,13 +497,13 @@ export default function HomeLanding() {
               </h2>
               <Badge tone="easy">
                 {t("home.practicePreview.countBadge", {
-                  count: PRACTICE_PROBLEMS.length,
+                  count: PRACTICE_CATALOG.length,
                 })}
               </Badge>
             </div>
             <p className="max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
               {t("home.practicePreview.subtitle", {
-                count: PRACTICE_PROBLEMS.length,
+                count: PRACTICE_CATALOG.length,
               })}
             </p>
           </div>
@@ -514,7 +514,7 @@ export default function HomeLanding() {
           >
             <span>
               {t("home.practicePreview.viewAll", {
-                count: PRACTICE_PROBLEMS.length,
+                count: PRACTICE_CATALOG.length,
               })}
             </span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -607,7 +607,7 @@ export default function HomeLanding() {
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {t(`home.highlights.items.${key}.description`, {
-                  count: PRACTICE_PROBLEMS.length,
+                  count: PRACTICE_CATALOG.length,
                 })}
               </p>
             </div>

@@ -4,9 +4,42 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { PRACTICE_PROBLEMS } from "../src/lib/practice/problems.ts";
+import { ARRAYS_PROBLEMS } from "../src/lib/practice/problems/arrays.ts";
+import { STRINGS_PROBLEMS } from "../src/lib/practice/problems/strings.ts";
+import { TWO_POINTERS_PROBLEMS } from "../src/lib/practice/problems/twoPointers.ts";
+import { SLIDING_WINDOW_PROBLEMS } from "../src/lib/practice/problems/slidingWindow.ts";
+import { BINARY_SEARCH_PROBLEMS } from "../src/lib/practice/problems/binarySearch.ts";
+import { STACKS_QUEUES_PROBLEMS } from "../src/lib/practice/problems/stacksQueues.ts";
+import { LINKED_LISTS_PROBLEMS } from "../src/lib/practice/problems/linkedLists.ts";
+import { HASHING_PROBLEMS } from "../src/lib/practice/problems/hashing.ts";
+import { TREES_PROBLEMS } from "../src/lib/practice/problems/trees.ts";
+import { HEAPS_PROBLEMS } from "../src/lib/practice/problems/heaps.ts";
+import { GRAPHS_PROBLEMS } from "../src/lib/practice/problems/graphs.ts";
+import { GREEDY_BACKTRACKING_PROBLEMS } from "../src/lib/practice/problems/greedyBacktracking.ts";
+import { DP_PROBLEMS } from "../src/lib/practice/problems/dp.ts";
+import { PRACTICE_CATALOG, PRACTICE_PROBLEM_COUNT } from "../src/lib/practice/catalog.ts";
 import { PROBLEM_HINTS } from "../src/lib/practice/hints.ts";
 import { PROBLEM_GUIDES, buildTwoSumTrace } from "../src/lib/practice/guides.ts";
+import {
+  REFERENCE_SOLUTIONS,
+  BUGGY_SOLUTIONS,
+} from "./fixtures/reference-solutions.mjs";
+
+const PRACTICE_PROBLEMS = [
+  ...ARRAYS_PROBLEMS,
+  ...STRINGS_PROBLEMS,
+  ...TWO_POINTERS_PROBLEMS,
+  ...SLIDING_WINDOW_PROBLEMS,
+  ...BINARY_SEARCH_PROBLEMS,
+  ...STACKS_QUEUES_PROBLEMS,
+  ...LINKED_LISTS_PROBLEMS,
+  ...HASHING_PROBLEMS,
+  ...TREES_PROBLEMS,
+  ...HEAPS_PROBLEMS,
+  ...GRAPHS_PROBLEMS,
+  ...GREEDY_BACKTRACKING_PROBLEMS,
+  ...DP_PROBLEMS,
+].sort((a, b) => a.id - b.id);
 import {
   buildBinarySearchTrace,
   buildValidBracketsTrace,
@@ -55,180 +88,16 @@ print(json.dumps(out))
   return JSON.parse(stdout);
 }
 
-const REFERENCE_SOLUTIONS = {
-  "sum-of-positives": `
-def sum_positives(nums):
-    return sum(x for x in nums if x > 0)
-`,
-  "count-vowels": `
-def count_vowels(s):
-    vowels = set("aeiouAEIOU")
-    return sum(1 for ch in s if ch in vowels)
-`,
-  "reverse-words-order": `
-def reverse_words(s):
-    return " ".join(reversed(s.split()))
-`,
-  "is-palindrome-clean": `
-def is_palindrome(s):
-    cleaned = [ch.lower() for ch in s if ch.isalnum()]
-    return cleaned == cleaned[::-1]
-`,
-  "first-unique-char": `
-from collections import Counter
-def first_unique_char(s):
-    counts = Counter(s)
-    for i, ch in enumerate(s):
-        if counts[ch] == 1:
-            return i
-    return -1
-`,
-  "two-sum-indices": `
-def two_sum(nums, target):
-    seen = {}
-    for i, x in enumerate(nums):
-        if target - x in seen:
-            return [seen[target - x], i]
-        seen[x] = i
-    return []
-`,
-  "move-zeros-end": `
-def move_zeros(nums):
-    non_zero = [x for x in nums if x != 0]
-    return non_zero + [0] * (len(nums) - len(non_zero))
-`,
-  "binary-search-index": `
-def binary_search(nums, target):
-    lo, hi = 0, len(nums) - 1
-    while lo <= hi:
-        mid = (lo + hi) // 2
-        if nums[mid] == target:
-            return mid
-        if nums[mid] < target:
-            lo = mid + 1
-        else:
-            hi = mid - 1
-    return -1
-`,
-  "climbing-stairs-ways": `
-def climb_stairs(n):
-    if n <= 2:
-        return n
-    a, b = 1, 2
-    for _ in range(3, n + 1):
-        a, b = b, a + b
-    return b
-`,
-  "valid-brackets": `
-def is_valid_brackets(s):
-    pairs = {")": "(", "]": "[", "}": "{"}
-    stack = []
-    for ch in s:
-        if ch in "([{":
-            stack.append(ch)
-        elif ch in pairs:
-            if not stack or stack[-1] != pairs[ch]:
-                return False
-            stack.pop()
-    return len(stack) == 0
-`,
-  "max-subarray-kadane": `
-def max_subarray(nums):
-    best = cur = nums[0]
-    for x in nums[1:]:
-        cur = max(x, cur + x)
-        best = max(best, cur)
-    return best
-`,
-  "longest-unique-substring": `
-def longest_unique_substring(s):
-    last = {}
-    left = 0
-    best = 0
-    for right, ch in enumerate(s):
-        if ch in last and last[ch] >= left:
-            left = last[ch] + 1
-        last[ch] = right
-        best = max(best, right - left + 1)
-    return best
-`,
-  "merge-overlapping-intervals": `
-def merge_intervals(intervals):
-    if not intervals:
-        return []
-    ordered = sorted(intervals, key=lambda iv: (iv[0], iv[1]))
-    merged = [list(ordered[0])]
-    for start, end in ordered[1:]:
-        if start <= merged[-1][1]:
-            merged[-1][1] = max(merged[-1][1], end)
-        else:
-            merged.append([start, end])
-    return merged
-`,
-  "coin-change-min": `
-def coin_change(coins, amount):
-    dp = [amount + 1] * (amount + 1)
-    dp[0] = 0
-    for a in range(1, amount + 1):
-        for c in coins:
-            if c <= a:
-                dp[a] = min(dp[a], dp[a - c] + 1)
-    return dp[amount] if dp[amount] <= amount else -1
-`,
-  "lower-bound-insert": `
-def search_insert(nums, target):
-    lo, hi = 0, len(nums)
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if nums[mid] < target:
-            lo = mid + 1
-        else:
-            hi = mid
-    return lo
-`,
-  "subarray-sum-equals-k": `
-from collections import defaultdict
-def subarray_sum_k(nums, k):
-    freq = defaultdict(int)
-    freq[0] = 1
-    prefix = 0
-    total = 0
-    for x in nums:
-        prefix += x
-        total += freq[prefix - k]
-        freq[prefix] += 1
-    return total
-`,
-  "reverse-linked-list": `
-class ListNode:
-    def __init__(self, val=0, next=None):
-        self.val = val
-        self.next = next
-
-def reverse_linked_list(values):
-    dummy = ListNode()
-    tail = dummy
-    for v in values:
-        tail.next = ListNode(v)
-        tail = tail.next
-    prev = None
-    curr = dummy.next
-    while curr:
-        next_node = curr.next
-        curr.next = prev
-        prev = curr
-        curr = next_node
-    out = []
-    while prev:
-        out.append(prev.val)
-        prev = prev.next
-    return out
-`,
-};
-
 test("Problem catalog schema, translations, and test-case JSON validity", () => {
-  assert.equal(PRACTICE_PROBLEMS.length, 17);
+  assert.ok(PRACTICE_PROBLEMS.length >= 17);
   const seenSlugs = new Set();
+  const localeCategories = {};
+  for (const lang of ["uz", "ru", "en"]) {
+    const mod = JSON.parse(
+      fs.readFileSync(path.join(ROOT, `src/locales/${lang}/modules.json`), "utf8")
+    );
+    localeCategories[lang] = new Set(Object.keys(mod.practiceLab.filters.category));
+  }
 
   PRACTICE_PROBLEMS.forEach((p, idx) => {
     assert.equal(p.id, idx + 1, `Expected problem id ${idx + 1}`);
@@ -239,6 +108,10 @@ test("Problem catalog schema, translations, and test-case JSON validity", () => 
       assert.ok(p.title[lang]?.trim(), `Missing title.${lang} for ${p.slug}`);
       assert.ok(p.statement[lang]?.trim(), `Missing statement.${lang} for ${p.slug}`);
       assert.ok(p.constraints[lang]?.trim(), `Missing constraints.${lang} for ${p.slug}`);
+      assert.ok(
+        localeCategories[lang].has(p.category),
+        `Category '${p.category}' for ${p.slug} missing in ${lang}/modules.json`
+      );
     }
 
     assert.ok(
@@ -253,6 +126,20 @@ test("Problem catalog schema, translations, and test-case JSON validity", () => 
       assert.ok(Array.isArray(args), `${p.slug} case ${tc.id} argsJson must be a JSON array`);
       JSON.parse(tc.expectedJson);
     }
+  });
+});
+
+test("Lightweight PRACTICE_CATALOG stays strictly in sync with PRACTICE_PROBLEMS", () => {
+  assert.equal(PRACTICE_PROBLEM_COUNT, PRACTICE_PROBLEMS.length);
+  assert.equal(PRACTICE_CATALOG.length, PRACTICE_PROBLEMS.length);
+
+  PRACTICE_PROBLEMS.forEach((p, idx) => {
+    const summary = PRACTICE_CATALOG[idx];
+    assert.equal(summary.id, p.id);
+    assert.equal(summary.slug, p.slug);
+    assert.equal(summary.difficulty, p.difficulty);
+    assert.equal(summary.category, p.category);
+    assert.deepEqual(summary.title, p.title);
   });
 });
 
@@ -274,7 +161,7 @@ test("Locale modules.json key parity across uz, ru, en", () => {
   assert.deepEqual(uz, en);
 });
 
-test("All 16 reference solutions pass all sample and additional cases via judge engine", () => {
+test("All catalog reference solutions pass all sample and hidden cases via judge engine", () => {
   const runs = PRACTICE_PROBLEMS.map((p) => {
     const refCode = REFERENCE_SOLUTIONS[p.slug];
     assert.ok(refCode, `Missing reference solution for ${p.slug}`);
@@ -299,6 +186,33 @@ test("All 16 reference solutions pass all sample and additional cases via judge 
     );
     assert.equal(res.results.length, p.sampleCases.length + p.hiddenCases.length);
     assert.ok(res.results.every((r) => r.passed), `Not all cases passed for ${p.slug}`);
+  });
+});
+
+test("Plausible buggy solutions are rejected by problem test suites", () => {
+  const bySlug = new Map(PRACTICE_PROBLEMS.map((p) => [p.slug, p]));
+  const runs = BUGGY_SOLUTIONS.map((item) => {
+    const p = bySlug.get(item.slug);
+    assert.ok(p, `Unknown slug in BUGGY_SOLUTIONS: ${item.slug}`);
+    return {
+      slug: item.slug,
+      label: item.label,
+      code: item.code,
+      functionName: p.functionName,
+      cases: [
+        ...p.sampleCases.map((c) => ({ ...c, isHidden: false })),
+        ...p.hiddenCases.map((c) => ({ ...c, isHidden: true })),
+      ],
+    };
+  });
+
+  const outputs = runPythonJudgeBatch(runs);
+  outputs.forEach((res, idx) => {
+    assert.equal(
+      res.verdict,
+      "wrong_answer",
+      `Expected buggy solution (${runs[idx].slug}: ${runs[idx].label}) to fail with wrong_answer, got ${res.verdict}`
+    );
   });
 });
 

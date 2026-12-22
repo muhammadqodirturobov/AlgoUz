@@ -33,7 +33,7 @@ import {
   type TopicDifficulty,
   type TopicStatus,
 } from "@/lib/dsa/roadmap";
-import { getProblemBySlug, PRACTICE_PROBLEMS } from "@/lib/practice/problems";
+import { getCatalogItemBySlug, PRACTICE_CATALOG } from "@/lib/practice/catalog";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 import type { PracticeProgressMap } from "@/lib/practice/types";
 
@@ -173,7 +173,7 @@ export default function DsaLearningHub() {
 
     let problemsSolved = 0;
     let problemsAttempted = 0;
-    for (const p of PRACTICE_PROBLEMS) {
+    for (const p of PRACTICE_CATALOG) {
       const entry = progress[p.slug];
       if (entry?.solved) problemsSolved += 1;
       else if (entry && entry.attempts > 0) problemsAttempted += 1;
@@ -183,7 +183,7 @@ export default function DsaLearningHub() {
       topicsCompleted,
       totalTopics: allTopics.length,
       problemsSolved,
-      totalProblems: PRACTICE_PROBLEMS.length,
+      totalProblems: PRACTICE_CATALOG.length,
       hasAnyActivity:
         problemsSolved > 0 ||
         problemsAttempted > 0 ||
@@ -367,7 +367,7 @@ export default function DsaLearningHub() {
           </div>
 
           {DSA_GUIDED_LESSONS.map((lesson) => {
-            const prob = getProblemBySlug(lesson.slug);
+            const prob = getCatalogItemBySlug(lesson.slug);
             if (!prob) return null;
             const isLessonDone = lessonProgress.completedSlugs.includes(
               lesson.slug

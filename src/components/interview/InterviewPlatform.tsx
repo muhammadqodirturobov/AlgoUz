@@ -23,7 +23,7 @@ import {
   type InterviewTrackId,
 } from "@/lib/interview/tracks";
 import { useInterviewProgress } from "@/lib/interview/useInterviewProgress";
-import { PRACTICE_PROBLEMS } from "@/lib/practice/problems";
+import { PRACTICE_CATALOG } from "@/lib/practice/catalog";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 
 type InterviewTab = "hub" | "questionBank" | "mockInterview" | "codingSets";
@@ -52,7 +52,7 @@ export default function InterviewPlatform() {
   );
 
   const stats = useMemo(() => {
-    const codingSolved = PRACTICE_PROBLEMS.filter(
+    const codingSolved = PRACTICE_CATALOG.filter(
       (p) => practiceProgress[p.slug]?.solved
     ).length;
     const hasActivity =
@@ -75,7 +75,7 @@ export default function InterviewPlatform() {
       totalQuestions: INTERVIEW_QUESTIONS.length,
       mocksCompleted: progress.mockInterviewsCompleted,
       codingSolved,
-      totalProblems: PRACTICE_PROBLEMS.length,
+      totalProblems: PRACTICE_CATALOG.length,
       tracksCompleted: progress.completedTracks.length,
       totalTracks: INTERVIEW_TRACKS.length,
       nextTrackId: nextTrack?.id ?? null,

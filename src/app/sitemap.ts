@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { DSA_GUIDED_LESSONS } from "@/lib/dsa/lessons";
-import { PRACTICE_PROBLEMS } from "@/lib/practice/problems";
+import { PRACTICE_CATALOG } from "@/lib/practice/catalog";
 import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  const practiceEntries: MetadataRoute.Sitemap = PRACTICE_PROBLEMS.map((p) => ({
+  const practiceEntries: MetadataRoute.Sitemap = PRACTICE_CATALOG.map((p) => ({
     url: `${SITE_URL}/practice/${p.slug}`,
     lastModified: now,
     changeFrequency: "monthly",

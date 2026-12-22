@@ -25,7 +25,7 @@ import { clearStoredLocalUser } from "@/lib/supabaseClient";
 import { DSA_ROADMAP } from "@/lib/dsa/roadmap";
 import { INTERVIEW_QUESTIONS } from "@/lib/interview/questions";
 import { useInterviewProgress } from "@/lib/interview/useInterviewProgress";
-import { PRACTICE_PROBLEMS } from "@/lib/practice/problems";
+import { PRACTICE_CATALOG } from "@/lib/practice/catalog";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 import { Badge } from "@/components/ui/primitives";
 import {
@@ -87,7 +87,7 @@ export default function DashboardClient({
     let attempts = 0;
     const solvedSet = new Set<string>();
 
-    for (const p of PRACTICE_PROBLEMS) {
+    for (const p of PRACTICE_CATALOG) {
       const local = localPractice[p.slug];
       const remote = remoteMap.get(p.slug);
       const isSolved = Boolean(local?.solved || remote?.client_reported_solved);
@@ -99,8 +99,8 @@ export default function DashboardClient({
       attempts += count;
     }
 
-    const nextUnsolved = PRACTICE_PROBLEMS.find((p) => !solvedSet.has(p.slug));
-    return { solved, attempts, total: PRACTICE_PROBLEMS.length, nextUnsolved };
+    const nextUnsolved = PRACTICE_CATALOG.find((p) => !solvedSet.has(p.slug));
+    return { solved, attempts, total: PRACTICE_CATALOG.length, nextUnsolved };
   }, [drafts, localPractice]);
 
   const dsaSummary = useMemo(() => {

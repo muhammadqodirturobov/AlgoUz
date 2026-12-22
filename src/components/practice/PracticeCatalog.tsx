@@ -12,21 +12,31 @@ import {
   Search,
 } from "lucide-react";
 import { useI18n } from "@/lib/I18nProvider";
-import { PRACTICE_PROBLEMS } from "@/lib/practice/problems";
+import { PRACTICE_CATALOG } from "@/lib/practice/catalog";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 import type { Difficulty, ProblemCategory } from "@/lib/practice/types";
 import { Badge, Input, ProgressBar } from "@/components/ui/primitives";
 
-const CATEGORIES: ProblemCategory[] = [
+const CATEGORY_ORDER: ProblemCategory[] = [
   "arrays",
   "strings",
-  "twoPointers",
-  "binarySearch",
-  "stack",
-  "linkedList",
   "hashing",
+  "twoPointers",
+  "slidingWindow",
+  "binarySearch",
+  "linkedList",
+  "stack",
+  "trees",
+  "heaps",
+  "graphs",
+  "greedyBacktracking",
   "dp",
+  "math",
 ];
+
+const CATEGORIES: ProblemCategory[] = CATEGORY_ORDER.filter((cat) =>
+  PRACTICE_CATALOG.some((p) => p.category === cat)
+);
 
 const DIFFICULTY_PILL_STYLES: Record<Difficulty, string> = {
   easy: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700",
@@ -61,17 +71,17 @@ export default function PracticeCatalog() {
   const stats = useMemo(() => {
     let solved = 0;
     let attempted = 0;
-    for (const p of PRACTICE_PROBLEMS) {
+    for (const p of PRACTICE_CATALOG) {
       const entry = progress[p.slug];
       if (entry?.solved) solved += 1;
       else if (entry && entry.attempts > 0) attempted += 1;
     }
-    return { solved, attempted, total: PRACTICE_PROBLEMS.length };
+    return { solved, attempted, total: PRACTICE_CATALOG.length };
   }, [progress]);
 
   const filteredProblems = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return PRACTICE_PROBLEMS.filter((p) => {
+    return PRACTICE_CATALOG.filter((p) => {
       if (difficulty !== "all" && p.difficulty !== difficulty) return false;
       if (category !== "all" && p.category !== category) return false;
 
