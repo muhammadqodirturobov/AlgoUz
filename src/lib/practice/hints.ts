@@ -290,6 +290,244 @@ export const PROBLEM_HINTS: Record<string, LocalizedText[]> = {
       en: "Using the provided `ListNode` helpers, loop while `curr`: save `nxt = curr.next`, set `curr.next = prev`, and advance `prev` and `curr`.",
     },
   ],
+  "equilibrium-district-index": [
+    {
+      uz: "Har bir indeks uchun chap va o'ng qismlarni qayta-qayta qo'shish `O(n^2)` vaqt oladi; umumiy yig'indini bir marta hisoblab qo'yish yaxshiroq.",
+      ru: "Повторно суммировать левую и правую части для каждого индекса долго (`O(n^2)`); лучше вычислить общую сумму один раз.",
+      en: "Re-summing both sides for every index is `O(n^2)`; compute the total sum once up front.",
+    },
+    {
+      uz: "Chap tomon yig'indisi `left` ni yurish davomida saqlasangiz, o'ng tomon yig'indisi `total - left - loads[i]` ga teng bo'ladi.",
+      ru: "Если поддерживать сумму слева `left`, то сумма справа всегда равна `total - left - loads[i]`.",
+      en: "If you track the running `left` sum, the right sum at index `i` is always `total - left - loads[i]`.",
+    },
+    {
+      uz: "Avval `left == total - left - x` shartini tekshiring va shundan keyingina `left += x` qiling.",
+      ru: "Сначала проверьте `left == total - left - x`, и только потом добавьте `left += x`.",
+      en: "Check `left == total - left - x` before adding `left += x`, so the pivot itself is excluded.",
+    },
+  ],
+  "daily-temp-peaks": [
+    {
+      uz: "Birinchi (`0`) va oxirgi (`n - 1`) elementlarning ikkita qo'shnisi yo'q, shuning uchun ularni tekshirmang.",
+      ru: "У первого (`0`) и последнего (`n - 1`) элементов нет двух соседей — проверяйте только внутренние индексы.",
+      en: "The first and last positions lack two neighbors, so only inspect interior indices `1..n-2`.",
+    },
+    {
+      uz: "Shart qat'iy tengsizlikni talab qiladi: teng qo'shnilar (masalan `[10, 20, 20, 10]`) cho'qqi hisoblanmaydi.",
+      ru: "Условие строгое: равные соседи (например `[10, 20, 20, 10]`) пиками не являются.",
+      en: "The comparison must be strict (`>`): plateaus like `[10, 20, 20, 10]` count as `0` peaks.",
+    },
+    {
+      uz: "`for i in range(1, len(temps) - 1):` ichida `temps[i] > temps[i - 1] and temps[i] > temps[i + 1]` shartini sanang.",
+      ru: "Внутри `for i in range(1, len(temps) - 1):` считайте позиции, где `temps[i] > temps[i - 1] and temps[i] > temps[i + 1]`.",
+      en: "Count indices inside `range(1, len(temps) - 1)` where `temps[i] > temps[i - 1] and temps[i] > temps[i + 1]`.",
+    },
+  ],
+  "rotate-shelf-codes": [
+    {
+      uz: "Ro'yxatni `len(codes)` marta aylantirish hech narsani o'zgartirmaydi — `k` juda katta bo'lishi mumkin.",
+      ru: "Сдвиг на `len(codes)` возвращает исходный список — значение `k` может быть огромным.",
+      en: "Rotating by `len(codes)` leaves the list unchanged, and `k` can be much larger than `len(codes)`.",
+    },
+    {
+      uz: "Bo'sh ro'yxatni avval tekshirib, `shift = k % len(codes)` qoldig'ini hisoblang.",
+      ru: "Сначала проверьте пустой список, затем вычислите эффективный сдвиг `shift = k % len(codes)`.",
+      en: "Guard the empty list first, then reduce the rotation to `shift = k % len(codes)`.",
+    },
+    {
+      uz: "`shift == 0` bo'lsa nusxa qaytaring; aks holda `codes[-shift:] + codes[:-shift]` oxirgi `shift` ta elementni boshiga o'tkazadi.",
+      ru: "Если `shift == 0`, верните копию списка; иначе `codes[-shift:] + codes[:-shift]` перенесёт хвост в начало.",
+      en: "If `shift == 0`, return a copy; otherwise return `codes[-shift:] + codes[:-shift]`.",
+    },
+  ],
+  "missing-parcel-id": [
+    {
+      uz: "Faqat bitta son yetishmayapti: `0` dan `n = len(ids)` gacha bo'lgan barcha sonlarning aniq yig'indisini hisoblash mumkin.",
+      ru: "Пропущено ровно одно число, поэтому известна точная сумма всех чисел от `0` до `n = len(ids)`.",
+      en: "Only one number is missing, and the exact sum of `0..n` (where `n = len(ids)`) is known in closed form.",
+    },
+    {
+      uz: "Kutilgan yig'indi `n * (n + 1) // 2` ga teng (butun bo'lish `//` dan foydalaning).",
+      ru: "Ожидаемая сумма равна `n * (n + 1) // 2` (используйте целочисленное деление `//`).",
+      en: "The expected sum is `n * (n + 1) // 2` (use integer division `//`, not `/`).",
+    },
+    {
+      uz: "Natija `expected - sum(ids)` ga teng — bu `O(n)` vaqt va `O(1)` xotirada ishlaydi.",
+      ru: "Ответ равен `expected - sum(ids)` — это работает за `O(n)` времени и `O(1)` памяти.",
+      en: "Return `expected - sum(ids)` for an `O(n)` time, `O(1)` space solution.",
+    },
+  ],
+  "longest-upward-streak": [
+    {
+      uz: "Qism massiv uzluksiz va qat'iy o'suvchi (`temps[i] > temps[i - 1]`) bo'lishi kerak.",
+      ru: "Отрезок должен быть непрерывным и строго возрастающим (`temps[i] > temps[i - 1]`).",
+      en: "The run must be contiguous and strictly increasing (`temps[i] > temps[i - 1]`).",
+    },
+    {
+      uz: "Joriy uzunlik `cur` va rekord `best` ni `1` dan boshlab (bo'sh ro'yxatda `0` qaytaring) yangilab boring.",
+      ru: "Ведите текущую длину `cur` и максимум `best`, начав с `1` (для пустого списка верните `0`).",
+      en: "Return `0` if empty; otherwise track `cur = best = 1` as you scan from index `1`.",
+    },
+    {
+      uz: "Agar `temps[i] > temps[i - 1]` bo'lsa `cur += 1`, aks holda `cur = 1`; har qadamda `best = max(best, cur)` qiling.",
+      ru: "Если `temps[i] > temps[i - 1]`, делайте `cur += 1`, иначе `cur = 1`; на каждом шаге обновляйте `best`.",
+      en: "If `temps[i] > temps[i - 1]`, increment `cur`; else reset `cur = 1`. Update `best = max(best, cur)` each step.",
+    },
+  ],
+  "product-except-station": [
+    {
+      uz: "Bo'lish amalidan foydalanish taqiqlangan, buning ustiga ro'yxatda `0` lar ham bo'lishi mumkin.",
+      ru: "Деление запрещено, к тому же в списке могут встречаться нули.",
+      en: "Division is disallowed, and zeros in `factors` would make division fail anyway.",
+    },
+    {
+      uz: "Har bir `i` uchun javob chap tarafdagi barcha elementlar ko'paytmasi bilan o'ng tarafdagi barcha elementlar ko'paytmasining natijasidir.",
+      ru: "Ответ для индекса `i` равен произведению всех элементов слева, умноженному на произведение всех элементов справа.",
+      en: "Output at index `i` is simply `(product of elements left of i) * (product of elements right of i)`.",
+    },
+    {
+      uz: "Birinchi o'tishda `out[i]` ga chap prefiks ko'paytmani yozing, teskari o'tishda o'ng suffiks ko'paytmaga ko'paytirib chiqing.",
+      ru: "На первом проходе заполните `out[i]` левым произведением, на обратном домножьте на накопленное правое.",
+      en: "Store running left products in `out[i]` on a forward pass, then multiply by running right products on a backward pass.",
+    },
+  ],
+  "spiral-matrix-scan": [
+    {
+      uz: "To'rtta harakatlanuvchi chegara: `top`, `bottom`, `left`, `right` ni e'lon qiling.",
+      ru: "Заведите четыре границы обхода: `top`, `bottom`, `left`, `right`.",
+      en: "Maintain four shrinking boundaries: `top`, `bottom`, `left`, and `right`.",
+    },
+    {
+      uz: "Yuqori qatorni va o'ng ustunni o'qib chegaralarni siljitgach, `top <= bottom` va `left <= right` shartlari hali ham o'rinli ekanini tekshiring.",
+      ru: "После прохода верха и правого края обязательно перепроверьте `top <= bottom` и `left <= right`.",
+      en: "After sweeping the top row and right column, re-check `top <= bottom` and `left <= right` before sweeping bottom and left.",
+    },
+    {
+      uz: "Bo'sh matritsa (`[]` yoki `[[]]`) ni boshida tekshirib, `[]` qaytaring.",
+      ru: "Сначала обработайте пустые матрицы (`[]` и `[[]]`), возвращая `[]`.",
+      en: "Guard empty matrices (`[]` or `[[]]`) at the top and return `[]`.",
+    },
+  ],
+  "min-jump-platforms": [
+    {
+      uz: "Har bir sakrashni qatlam (BFS qatlami) deb tasavvur qiling: joriy qatlam `end` indeksida tugaydi.",
+      ru: "Представьте каждый прыжок как уровень BFS: текущий уровень заканчивается на индексе `end`.",
+      en: "View each jump as a BFS layer whose reachable range ends at index `end`.",
+    },
+    {
+      uz: "Qatlam ichida yurish davomida `farthest = max(farthest, i + steps[i])` ni yangilab boring.",
+      ru: "Пока идёте внутри текущего слоя, обновляйте `farthest = max(farthest, i + steps[i])`.",
+      en: "While scanning inside the current layer, track `farthest = max(farthest, i + steps[i])`.",
+    },
+    {
+      uz: "`i == end` ga yetganda agar `farthest == i` bo'lsa oldinga yo'l yo'q (`-1`); aks holda `jumps += 1` va `end = farthest`.",
+      ru: "Когда `i == end`: если `farthest == i`, дальше пути нет (`-1`); иначе `jumps += 1` и `end = farthest`.",
+      en: "When `i == end`, if `farthest == i` return `-1` (stuck); else increment `jumps` and set `end = farthest`.",
+    },
+  ],
+  "first-missing-ticket": [
+    {
+      uz: "Uzunligi `n` bo'lgan ro'yxat uchun javob har doim `1..n + 1` oralig'ida bo'ladi — bundan katta yoki manfiy sonlar javobga ta'sir qilmaydi.",
+      ru: "Для списка длины `n` ответ всегда находится в `1..n + 1` — отрицательные числа и числа больше `n` можно игнорировать.",
+      en: "For length `n`, the answer is always in `1..n + 1`; negatives, zeros, and values `> n` cannot fill any slot.",
+    },
+    {
+      uz: "Har bir `1 <= val <= n` qiymatni o'zining uyiga (`tickets[val - 1]`) almashtirib joylashtiring.",
+      ru: "Поместите каждое значение `1 <= val <= n` на его целевую позицию `tickets[val - 1]`.",
+      en: "Swap every value `1 <= val <= n` into its home slot at index `val - 1`.",
+    },
+    {
+      uz: "Dublikatlarda cheksiz sikl bo'lmasligi uchun faqat `tickets[val - 1] != val` bo'lganda almashtiring, keyin birinchi `tickets[i] != i + 1` indeksni qaytaring.",
+      ru: "Меняйте местами только при `tickets[val - 1] != val` (защита от дубликатов), затем найдите первый `tickets[i] != i + 1`.",
+      en: "Guard swaps with `tickets[val - 1] != val` to avoid infinite loops on duplicates, then return the first `i + 1` mismatch (or `n + 1`).",
+    },
+  ],
+  "run-length-badge-encode": [
+    {
+      uz: "Umumiy chastotani emas, faqat ketma-ket bir xil kelgan belgilar guruhini sanash kerak (`\"ABA\"` -> `\"A1B1A1\"`).",
+      ru: "Нужно считать именно подряд идущие одинаковые символы, а не общую частоту (`\"ABA\"` -> `\"A1B1A1\"`).",
+      en: "Count consecutive runs only, not global character frequencies (`\"ABA\"` -> `\"A1B1A1\"`).",
+    },
+    {
+      uz: "`cur` va `count` o'zgaruvchilari bilan satrni bir marta aylanib chiqing va bo'laklarni ro'yxatga qo'shing.",
+      ru: "Пройдите строку один раз с переменными `cur` и `count`, складывая блоки в список.",
+      en: "Scan once with `cur` and `count`, pushing encoded chunks into a list for `\"\".join(...)`.",
+    },
+    {
+      uz: "Sikl tugagandan keyin oxirgi guruhni ro'yxatga qo'shishni unutmang (va bo'sh satrga `\"\"` qaytaring).",
+      ru: "Не забудьте добавить последнюю серию после цикла и вернуть `\"\"` для пустой строки.",
+      en: "Remember to append the final run after the loop finishes (and return `\"\"` for empty input).",
+    },
+  ],
+  "check-rotation-password": [
+    {
+      uz: "Avval `len(a) == len(b)` ekanini tekshiring — har xil uzunlikdagi satrlar siklik siljish bo'la olmaydi.",
+      ru: "Сначала проверьте `len(a) == len(b)` — строки разной длины не могут быть сдвигами друг друга.",
+      en: "First check `len(a) == len(b)` — strings of different lengths can never be rotations.",
+    },
+    {
+      uz: "`a` satrini o'ziga ulasangiz (`a + a`), unda `a` ning barcha siklik siljishlari uzluksiz qism satr bo'lib uchraydi.",
+      ru: "В удвоенной строке `a + a` содержатся все возможные циклические сдвиги строки `a`.",
+      en: "Concatenating `a + a` contains every possible cyclic shift of `a` as a contiguous substring.",
+    },
+    {
+      uz: "Natijani `len(a) == len(b) and b in (a + a)` ko'rinishida qaytaring (bu `(\"\", \"\")` holatini ham `True` qiladi).",
+      ru: "Верните `len(a) == len(b) and b in (a + a)` (корректно обрабатывает и `(\"\", \"\")`).",
+      en: "Return `len(a) == len(b) and b in (a + a)`, which also handles `(\"\", \"\") -> True`.",
+    },
+  ],
+  "longest-shared-prefix": [
+    {
+      uz: "Bo'sh ro'yxat `[]` bo'lsa darhol `\"\"` qaytaring.",
+      ru: "Если список пуст (`[]`), сразу верните `\"\"`.",
+      en: "Return `\"\"` immediately if `routes` is empty.",
+    },
+    {
+      uz: "Birinchi satrni namuna sifatida olib, har bir `i` ustundagi belgini qolgan barcha satrlar bilan solishtiring.",
+      ru: "Возьмите первую строку как образец и сравнивайте `i`-й символ со всеми остальными строками.",
+      en: "Use the first string as a reference and compare column `i` across every other string.",
+    },
+    {
+      uz: "`i >= len(word) or word[i] != ch` bo'lgan birinchi zahotiyoq `first[:i]` ni qaytaring.",
+      ru: "Как только встретится `i >= len(word) or word[i] != ch`, сразу верните `first[:i]`.",
+      en: "Return `first[:i]` at the first string where `i >= len(word)` or `word[i] != ch`.",
+    },
+  ],
+  "decode-nested-repeat": [
+    {
+      uz: "Ko'p xonali raqamlar (`12[x]`) bo'lishi mumkin, shuning uchun `num = num * 10 + int(ch)` bilan to'liq sonni yig'ing.",
+      ru: "Множитель может быть многозначным (`12[x]`), поэтому собирайте его через `num = num * 10 + int(ch)`.",
+      en: "Counts may have multiple digits (`12[x]`), so build the full integer via `num = num * 10 + int(ch)`.",
+    },
+    {
+      uz: "Ichma-ich qavslarni yechish uchun `(oldingi_belgilar, takror_soni)` juftligini stekda saqlang.",
+      ru: "Для вложенных скобок храните пары `(предыдущий_текст, множитель)` в стеке.",
+      en: "Use a stack storing `(previous_chars, repeat_count)` whenever you encounter `[`.",
+    },
+    {
+      uz: "`[` kelganda stekga joylab `curr = []`, `num = 0` qiling; `]` kelganda `prev, k = stack.pop()` qilib `curr = prev + curr * k` yangilang.",
+      ru: "На `[` сохраняйте и сбрасывайте `curr = []`, `num = 0`; на `]` извлекайте `prev, k` и обновляйте `curr = prev + curr * k`.",
+      en: "On `[`, push and reset `curr = []`, `num = 0`; on `]`, pop `(prev, k)` and set `curr = prev + curr * k`.",
+    },
+  ],
+  "format-message-lines": [
+    {
+      uz: "Avval `words = text.split()` orqali barcha ortiqcha bo'shliqlarni olib tashlang; bo'sh bo'lsa `[]` qaytaring.",
+      ru: "Сначала уберите лишние пробелы через `words = text.split()`; если слов нет, верните `[]`.",
+      en: "Split with `text.split()` to discard extra spaces; return `[]` if no words remain.",
+    },
+    {
+      uz: "Joriy qatorga yangi so'z qo'shilganda orasidagi bitta bo'shliqni ham hisoblang (`cur_len + 1 + len(w) <= width`).",
+      ru: "Учитывайте один пробел между словами при проверке лимита (`cur_len + 1 + len(w) <= width`).",
+      en: "Include the separating space in the width check: `cur_len + 1 + len(w) <= width`.",
+    },
+    {
+      uz: "Agar sig'masa joriy qatorni natijaga yozib, yangi qatorni `w` so'zidan boshlang (`w` ning o'zi `width` dan uzun bo'lsa ham alohida qatorga tushadi).",
+      ru: "Если слово не помещается, закройте текущую строку и начните новую со слова `w` (длинное слово останется на своей строке).",
+      en: "If it overflows, flush the current line and start the next line with `w` (naturally keeping overlong words intact on their own line).",
+    },
+  ],
 };
 
 export function getProblemHints(slug: string): LocalizedText[] {

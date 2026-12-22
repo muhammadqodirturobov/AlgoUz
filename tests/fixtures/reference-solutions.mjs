@@ -167,6 +167,199 @@ def reverse_linked_list(values):
         prev = prev.next
     return out
 `,
+  "equilibrium-district-index": `
+def find_equilibrium_index(loads):
+    total = sum(loads)
+    left = 0
+    for i, x in enumerate(loads):
+        if left == total - left - x:
+            return i
+        left += x
+    return -1
+`,
+  "daily-temp-peaks": `
+def count_strict_peaks(temps):
+    peaks = 0
+    for i in range(1, len(temps) - 1):
+        if temps[i] > temps[i - 1] and temps[i] > temps[i + 1]:
+            peaks += 1
+    return peaks
+`,
+  "rotate-shelf-codes": `
+def rotate_right(codes, k):
+    n = len(codes)
+    if n == 0:
+        return []
+    shift = k % n
+    if shift == 0:
+        return list(codes)
+    return codes[-shift:] + codes[:-shift]
+`,
+  "missing-parcel-id": `
+def find_missing_parcel(ids):
+    n = len(ids)
+    return n * (n + 1) // 2 - sum(ids)
+`,
+  "longest-upward-streak": `
+def longest_upward_streak(temps):
+    if not temps:
+        return 0
+    cur = best = 1
+    for i in range(1, len(temps)):
+        if temps[i] > temps[i - 1]:
+            cur += 1
+            if cur > best:
+                best = cur
+        else:
+            cur = 1
+    return best
+`,
+  "product-except-station": `
+def product_except_self(factors):
+    n = len(factors)
+    out = [1] * n
+    left = 1
+    for i in range(n):
+        out[i] = left
+        left *= factors[i]
+    right = 1
+    for i in range(n - 1, -1, -1):
+        out[i] *= right
+        right *= factors[i]
+    return out
+`,
+  "spiral-matrix-scan": `
+def spiral_scan(grid):
+    if not grid or not grid[0]:
+        return []
+    top, bottom = 0, len(grid) - 1
+    left, right = 0, len(grid[0]) - 1
+    out = []
+    while top <= bottom and left <= right:
+        for c in range(left, right + 1):
+            out.append(grid[top][c])
+        top += 1
+        for r in range(top, bottom + 1):
+            out.append(grid[r][right])
+        right -= 1
+        if top <= bottom:
+            for c in range(right, left - 1, -1):
+                out.append(grid[bottom][c])
+            bottom -= 1
+        if left <= right:
+            for r in range(bottom, top - 1, -1):
+                out.append(grid[r][left])
+            left += 1
+    return out
+`,
+  "min-jump-platforms": `
+def min_jumps(steps):
+    n = len(steps)
+    if n <= 1:
+        return 0
+    jumps = 0
+    end = 0
+    farthest = 0
+    for i in range(n - 1):
+        if i > farthest:
+            return -1
+        if i + steps[i] > farthest:
+            farthest = i + steps[i]
+        if i == end:
+            if farthest == i:
+                return -1
+            jumps += 1
+            end = farthest
+            if end >= n - 1:
+                return jumps
+    return jumps if end >= n - 1 else -1
+`,
+  "first-missing-ticket": `
+def first_missing_positive(tickets):
+    arr = list(tickets)
+    n = len(arr)
+    i = 0
+    while i < n:
+        val = arr[i]
+        if 1 <= val <= n and arr[val - 1] != val:
+            arr[i], arr[val - 1] = arr[val - 1], arr[i]
+        else:
+            i += 1
+    for i, val in enumerate(arr):
+        if val != i + 1:
+            return i + 1
+    return n + 1
+`,
+  "run-length-badge-encode": `
+def encode_runs(s):
+    if not s:
+        return ""
+    parts = []
+    cur = s[0]
+    count = 1
+    for ch in s[1:]:
+        if ch == cur:
+            count += 1
+        else:
+            parts.append(f"{cur}{count}")
+            cur = ch
+            count = 1
+    parts.append(f"{cur}{count}")
+    return "".join(parts)
+`,
+  "check-rotation-password": `
+def is_rotation(a, b):
+    return len(a) == len(b) and b in (a + a)
+`,
+  "longest-shared-prefix": `
+def longest_shared_prefix(routes):
+    if not routes:
+        return ""
+    first = routes[0]
+    for i, ch in enumerate(first):
+        for word in routes[1:]:
+            if i >= len(word) or word[i] != ch:
+                return first[:i]
+    return first
+`,
+  "decode-nested-repeat": `
+def decode_schedule(encoded):
+    stack = []
+    curr = []
+    num = 0
+    for ch in encoded:
+        if ch.isdigit():
+            num = num * 10 + int(ch)
+        elif ch == "[":
+            stack.append((curr, num))
+            curr = []
+            num = 0
+        elif ch == "]":
+            prev, k = stack.pop()
+            curr = prev + curr * k
+        else:
+            curr.append(ch)
+    return "".join(curr)
+`,
+  "format-message-lines": `
+def wrap_message_lines(text, width):
+    words = text.split()
+    if not words:
+        return []
+    lines = []
+    cur_words = [words[0]]
+    cur_len = len(words[0])
+    for w in words[1:]:
+        if cur_len + 1 + len(w) <= width:
+            cur_words.append(w)
+            cur_len += 1 + len(w)
+        else:
+            lines.append(" ".join(cur_words))
+            cur_words = [w]
+            cur_len = len(w)
+    lines.append(" ".join(cur_words))
+    return lines
+`,
 };
 
 /**
@@ -255,6 +448,77 @@ def max_subarray(nums):
         cur = max(0, cur + x)
         best = max(best, cur)
     return best
+`,
+  },
+  {
+    slug: "daily-temp-peaks",
+    label: "Uses >= instead of strict >, counting flat plateaus as peaks",
+    code: `
+def count_strict_peaks(temps):
+    return sum(
+        1 for i in range(1, len(temps) - 1)
+        if temps[i] >= temps[i - 1] and temps[i] >= temps[i + 1]
+    )
+`,
+  },
+  {
+    slug: "check-rotation-password",
+    label: "Checks b in (a + a) without verifying equal lengths",
+    code: `
+def is_rotation(a, b):
+    return b in (a + a)
+`,
+  },
+  {
+    slug: "decode-nested-repeat",
+    label: "Treats repeat count as a single digit (fails on '12[x]')",
+    code: `
+def decode_schedule(encoded):
+    stack = []
+    curr = []
+    num = 0
+    for ch in encoded:
+        if ch.isdigit():
+            num = int(ch)
+        elif ch == "[":
+            stack.append((curr, num))
+            curr = []
+            num = 0
+        elif ch == "]":
+            prev, k = stack.pop()
+            curr = prev + curr * k
+        else:
+            curr.append(ch)
+    return "".join(curr)
+`,
+  },
+  {
+    slug: "format-message-lines",
+    label: "Forgets the separating space (+1) when checking line width",
+    code: `
+def wrap_message_lines(text, width):
+    words = text.split()
+    if not words:
+        return []
+    lines = []
+    cur = words[0]
+    for w in words[1:]:
+        if len(cur) + len(w) <= width:
+            cur = cur + " " + w
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    return lines
+`,
+  },
+  {
+    slug: "run-length-badge-encode",
+    label: "Uses global Counter instead of consecutive runs (fails on 'ABA')",
+    code: `
+from collections import Counter
+def encode_runs(s):
+    return "".join(f"{ch}{cnt}" for ch, cnt in Counter(s).items())
 `,
   },
 ];

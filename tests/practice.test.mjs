@@ -20,10 +20,17 @@ import { DP_PROBLEMS } from "../src/lib/practice/problems/dp.ts";
 import { PRACTICE_CATALOG, PRACTICE_PROBLEM_COUNT } from "../src/lib/practice/catalog.ts";
 import { PROBLEM_HINTS } from "../src/lib/practice/hints.ts";
 import { PROBLEM_GUIDES, buildTwoSumTrace } from "../src/lib/practice/guides.ts";
+import { ARRAYS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/arrays.ts";
+import { STRINGS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/strings.ts";
 import {
   REFERENCE_SOLUTIONS,
   BUGGY_SOLUTIONS,
 } from "./fixtures/reference-solutions.mjs";
+
+const ALL_STUDY_GUIDES = {
+  ...ARRAYS_STUDY_GUIDES,
+  ...STRINGS_STUDY_GUIDES,
+};
 
 const PRACTICE_PROBLEMS = [
   ...ARRAYS_PROBLEMS,
@@ -353,8 +360,8 @@ test("Judge engine handles verdicts, malformed inputs, unexpected types, and run
   assert.equal(outputs[13].verdict, "runtime_error");
 });
 
-test("All 17 interactive algorithm guides and trace generators produce valid, line-synced steps", () => {
-  assert.equal(Object.keys(PROBLEM_GUIDES).length, PRACTICE_PROBLEMS.length);
+test("All 17 legacy animated guides and trace generators produce valid, line-synced steps", () => {
+  assert.equal(Object.keys(PROBLEM_GUIDES).length, 17);
 
   const checkLocalized = (loc, label) => {
     for (const lang of ["uz", "ru", "en"]) {
@@ -369,7 +376,7 @@ test("All 17 interactive algorithm guides and trace generators produce valid, li
     }
   };
 
-  for (const problem of PRACTICE_PROBLEMS) {
+  for (const problem of PRACTICE_PROBLEMS.filter((p) => Boolean(PROBLEM_GUIDES[p.slug]))) {
     const g = PROBLEM_GUIDES[problem.slug];
     assert.ok(g, `Missing guide for ${problem.slug}`);
     assert.equal(g.slug, problem.slug);
@@ -468,7 +475,7 @@ test("All 17 interactive algorithm guides and trace generators produce valid, li
 
   // Verify optimal & bruteForce Python code snippets in all 11 step-walkthrough guides pass the judge
   const codeRuns = [];
-  for (const problem of PRACTICE_PROBLEMS) {
+  for (const problem of PRACTICE_PROBLEMS.filter((p) => Boolean(PROBLEM_GUIDES[p.slug]))) {
     const g = PROBLEM_GUIDES[problem.slug];
     if (g.animation.kind === "step-walkthrough") {
       const cases = [...problem.sampleCases, ...problem.hiddenCases];
@@ -482,8 +489,62 @@ test("All 17 interactive algorithm guides and trace generators produce valid, li
   });
 });
 
-test("All 17 practice problems have 2-3 progressive hints in uz, ru, and en", () => {
-  assert.equal(PRACTICE_PROBLEMS.length, 17);
+test("All modular Batch 1+ study guides are localized, judge-verified, and free of markdown markers", () => {
+  const bySlug = new Map(PRACTICE_PROBLEMS.map((p) => [p.slug, p]));
+  const studySlugs = Object.keys(ALL_STUDY_GUIDES);
+  assert.ok(studySlugs.length >= 14, `Expected >= 14 modular study guides, got ${studySlugs.length}`);
+
+  const checkLocalized = (loc, label) => {
+    for (const lang of ["uz", "ru", "en"]) {
+      assert.ok(
+        typeof loc?.[lang] === "string" && loc[lang].trim().length >= 5,
+        `${label} missing or too short ${lang}`
+      );
+      assert.ok(
+        !loc[lang].includes("**"),
+        `${label} (${lang}) contains literal ** markdown marker`
+      );
+    }
+  };
+
+  const codeRuns = [];
+  for (const slug of studySlugs) {
+    const p = bySlug.get(slug);
+    const g = ALL_STUDY_GUIDES[slug];
+    assert.ok(p, `Study guide slug not found in catalog: ${slug}`);
+    assert.equal(g.slug, slug);
+    checkLocalized(g.intuition, `${slug}.intuition`);
+    checkLocalized(g.bruteForce.title, `${slug}.bruteForce.title`);
+    checkLocalized(g.bruteForce.summary, `${slug}.bruteForce.summary`);
+    checkLocalized(g.bruteForce.complexityNote, `${slug}.bruteForce.complexityNote`);
+    checkLocalized(g.optimal.title, `${slug}.optimal.title`);
+    checkLocalized(g.optimal.summary, `${slug}.optimal.summary`);
+    checkLocalized(g.optimal.complexityNote, `${slug}.optimal.complexityNote`);
+    assert.ok(g.edgeCases.length >= 2, `${slug} should have >= 2 edgeCases`);
+    g.edgeCases.forEach((ec, i) => checkLocalized(ec, `${slug}.edgeCases[${i}]`));
+    assert.ok(g.commonMistakes.length >= 2, `${slug} should have >= 2 commonMistakes`);
+    g.commonMistakes.forEach((m, i) => checkLocalized(m, `${slug}.commonMistakes[${i}]`));
+    for (const rel of g.relatedSlugs) {
+      assert.ok(bySlug.has(rel), `${slug} links to unknown relatedSlug: ${rel}`);
+    }
+
+    const cases = [...p.sampleCases, ...p.hiddenCases];
+    codeRuns.push({ slug: `${slug}:optimal`, code: g.optimal.code, functionName: p.functionName, cases });
+    codeRuns.push({ slug: `${slug}:brute`, code: g.bruteForce.code, functionName: p.functionName, cases });
+  }
+
+  const outputs = runPythonJudgeBatch(codeRuns);
+  outputs.forEach((res, idx) => {
+    assert.equal(
+      res.verdict,
+      "accepted",
+      `${codeRuns[idx].slug} failed Python judge: ${res.errorMessage || JSON.stringify(res.results?.find((r) => !r.passed))}`
+    );
+  });
+});
+
+test("All catalog practice problems have 2-3 progressive hints in uz, ru, and en", () => {
+  assert.ok(PRACTICE_PROBLEMS.length >= 31);
   for (const problem of PRACTICE_PROBLEMS) {
     const hints = PROBLEM_HINTS[problem.slug];
     assert.ok(Array.isArray(hints), `Missing hints array for ${problem.slug}`);

@@ -25,6 +25,7 @@ import AlgorithmAnimationPlayer, {
   type ActiveStepSnapshot,
 } from "@/components/practice/AlgorithmAnimationPlayer";
 import ProblemLearningGuide from "@/components/practice/ProblemLearningGuide";
+import ProblemStudyGuideView from "@/components/practice/ProblemStudyGuideView";
 import ProgressiveHintsPanel from "@/components/practice/ProgressiveHintsPanel";
 import AiProblemTutor from "@/components/practice/AiProblemTutor";
 import { useI18n } from "@/lib/I18nProvider";
@@ -32,6 +33,11 @@ import { InlineCodeText } from "@/components/ui/primitives";
 import { getDsaLesson } from "@/lib/dsa/lessons";
 import { getProblemGuide } from "@/lib/practice/guides";
 import { getProblemHints } from "@/lib/practice/hints";
+import {
+  hasStudyGuideCategory,
+  loadStudyGuideForProblem,
+} from "@/lib/practice/studyGuides/loader";
+import type { ProblemStudyGuide } from "@/lib/practice/studyGuides/types";
 import { usePythonJudge } from "@/lib/practice/usePythonJudge";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 import type {
@@ -77,12 +83,29 @@ export default function ProblemWorkspace({
 
   const guide = getProblemGuide(problem.slug);
   const dsaLesson = getDsaLesson(problem.slug);
+  const supportsStudyGuide = !guide && hasStudyGuideCategory(problem.category);
+  const hasLearnTab = Boolean(guide || supportsStudyGuide);
 
   const [code, setCode] = useState(problem.starterCode);
   const [activeTab, setActiveTab] = useState<LeftTab>("problem");
+  const [studyGuide, setStudyGuide] = useState<ProblemStudyGuide | null>(null);
   const [draftSavedNotice, setDraftSavedNotice] = useState(false);
   const [activeStep, setActiveStep] = useState<ActiveStepSnapshot | null>(null);
   const hydratedSlugRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!supportsStudyGuide || activeTab !== "learn") return;
+    let cancelled = false;
+    setStudyGuide((prev) => (prev?.slug === problem.slug ? prev : null));
+    loadStudyGuideForProblem(problem.category, problem.slug).then((loaded) => {
+      if (!cancelled) {
+        setStudyGuide(loaded ?? null);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [supportsStudyGuide, activeTab, problem.category, problem.slug]);
 
   useEffect(() => {
     if (hydratedSlugRef.current === problem.slug) return;
@@ -258,7 +281,7 @@ export default function ProblemWorkspace({
                 <span>{t("practiceLab.flagship.tabs.problem")}</span>
               </button>
 
-              {guide && (
+              {hasLearnTab && (
                 <button
                   type="button"
                   onClick={() => setActiveTab("learn")}
@@ -438,7 +461,7 @@ export default function ProblemWorkspace({
               </div>
             )}
 
-            {/* Tab 2: Learn & Animate */}
+            {/* Tab 2: Learn & Animate / Modular Study Guide */}
             {activeTab === "learn" && guide && (
               <div className="space-y-5">
                 <AlgorithmAnimationPlayer
@@ -450,6 +473,19 @@ export default function ProblemWorkspace({
                   guide={guide}
                   onLoadCode={handleLoadCodeIntoEditor}
                 />
+              </div>
+            )}
+            {activeTab === "learn" && !guide && studyGuide && (
+              <ProblemStudyGuideView
+                guide={studyGuide}
+                hints={getProblemHints(problem.slug)}
+                onLoadCode={handleLoadCodeIntoEditor}
+              />
+            )}
+            {activeTab === "learn" && !guide && !studyGuide && supportsStudyGuide && (
+              <div className="flex items-center gap-2 rounded-lg border border-[#252c37] bg-[#141920] p-5 text-xs text-zinc-400">
+                <Loader2 className="h-4 w-4 animate-spin text-[#10b981]" />
+                <span>{t("practiceLab.workspace.workerStatus.loading")}</span>
               </div>
             )}
 
