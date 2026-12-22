@@ -3,7 +3,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, CheckCircle2, ChevronDown, Clock, Search } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Clock,
+  Search,
+} from "lucide-react";
 import { useI18n } from "@/lib/I18nProvider";
 import { PRACTICE_PROBLEMS } from "@/lib/practice/problems";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
@@ -20,6 +27,18 @@ const CATEGORIES: ProblemCategory[] = [
   "hashing",
   "dp",
 ];
+
+const DIFFICULTY_PILL_STYLES: Record<Difficulty, string> = {
+  easy: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700",
+  medium: "border-amber-500/30 bg-amber-500/10 text-amber-700",
+  hard: "border-rose-500/30 bg-rose-500/10 text-rose-700",
+};
+
+const DIFFICULTY_DOT_STYLES: Record<Difficulty, string> = {
+  easy: "bg-emerald-500",
+  medium: "bg-amber-500",
+  hard: "bg-rose-500",
+};
 
 export default function PracticeCatalog() {
   const { t } = useTranslation("modules");
@@ -79,9 +98,9 @@ export default function PracticeCatalog() {
   }, [search, difficulty, category, status, progress, lang, t]);
 
   return (
-    <div className="space-y-6 pb-10">
+    <div className="space-y-4 pb-16 sm:space-y-6 sm:pb-10">
       {/* Header & Compact Progress Summary */}
-      <div className="flex flex-col gap-5 border-b border-[var(--border-hairline)] pb-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[var(--border-hairline)] pb-5 sm:gap-5 sm:pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)]">
             <span
@@ -98,23 +117,33 @@ export default function PracticeCatalog() {
           </p>
         </div>
 
-        <div className="w-full max-w-sm rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5">
-          <div className="flex items-center justify-between gap-4 font-mono text-xs">
-            <span className="text-[var(--text-secondary)]">
-              {t("practiceLab.stats.solved")}:{" "}
-              <strong className="text-emerald-600">
+        <div className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:max-w-sm sm:rounded-lg sm:p-3.5 sm:shadow-none">
+          <div className="flex items-center justify-between gap-4 text-xs">
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+              <span
+                className="h-2 w-2 rounded-full bg-emerald-500"
+                aria-hidden="true"
+              />
+              <span>{t("practiceLab.stats.solved")}:</span>
+              <strong className="font-mono font-semibold text-emerald-700">
                 {stats.solved}/{stats.total}
               </strong>
             </span>
-            <span className="text-[var(--text-secondary)]">
-              {t("practiceLab.stats.attempted")}:{" "}
-              <strong className="text-amber-600">{stats.attempted}</strong>
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+              <span
+                className="h-2 w-2 rounded-full bg-amber-500"
+                aria-hidden="true"
+              />
+              <span>{t("practiceLab.stats.attempted")}:</span>
+              <strong className="font-mono font-semibold text-amber-700">
+                {stats.attempted}
+              </strong>
             </span>
           </div>
           <ProgressBar
             value={stats.solved}
             max={stats.total}
-            className="mt-2.5"
+            className="mt-2.5 h-2 sm:h-1.5"
           />
         </div>
       </div>
@@ -143,8 +172,8 @@ export default function PracticeCatalog() {
       )}
 
       {/* Compact Filter Bar */}
-      <div className="grid grid-cols-1 gap-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="relative">
+      <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2.5 sm:grid-cols-2 sm:gap-2.5 sm:rounded-lg sm:p-3 lg:grid-cols-4">
+        <div className="relative col-span-2 sm:col-span-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
           <Input
             type="text"
@@ -156,12 +185,12 @@ export default function PracticeCatalog() {
           />
         </div>
 
-        <div className="relative">
+        <div className="relative min-w-0">
           <select
             value={difficulty}
             onChange={(e) => setDifficulty(e.target.value as Difficulty | "all")}
             aria-label={t("practiceLab.table.difficulty")}
-            className="block h-9 w-full appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-8 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
+            className="h-9 w-full min-w-0 appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-7 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
           >
             <option value="all">{t("practiceLab.filters.allDifficulties")}</option>
             <option value="easy">{t("practiceLab.filters.difficulty.easy")}</option>
@@ -169,19 +198,19 @@ export default function PracticeCatalog() {
             <option value="hard">{t("practiceLab.filters.difficulty.hard")}</option>
           </select>
           <ChevronDown
-            className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+            className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
             aria-hidden="true"
           />
         </div>
 
-        <div className="relative">
+        <div className="relative min-w-0">
           <select
             value={category}
             onChange={(e) =>
               setCategory(e.target.value as ProblemCategory | "all")
             }
             aria-label={t("practiceLab.table.category")}
-            className="block h-9 w-full appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-8 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
+            className="h-9 w-full min-w-0 appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-7 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
           >
             <option value="all">{t("practiceLab.filters.allCategories")}</option>
             {CATEGORIES.map((cat) => (
@@ -191,12 +220,12 @@ export default function PracticeCatalog() {
             ))}
           </select>
           <ChevronDown
-            className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+            className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
             aria-hidden="true"
           />
         </div>
 
-        <div className="relative">
+        <div className="relative col-span-2 min-w-0 sm:col-span-1">
           <select
             value={status}
             onChange={(e) =>
@@ -205,7 +234,7 @@ export default function PracticeCatalog() {
               )
             }
             aria-label={t("practiceLab.table.status")}
-            className="block h-9 w-full appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-8 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
+            className="h-9 w-full min-w-0 appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-7 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
           >
             <option value="all">{t("practiceLab.filters.allStatuses")}</option>
             <option value="solved">{t("practiceLab.filters.status.solved")}</option>
@@ -217,21 +246,21 @@ export default function PracticeCatalog() {
             </option>
           </select>
           <ChevronDown
-            className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+            className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
             aria-hidden="true"
           />
         </div>
       </div>
 
-      {/* Problem Table */}
+      {/* Problem Table (Desktop) & Cards (Mobile) */}
       {filteredProblems.length === 0 ? (
-        <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-12 text-center text-sm text-[var(--text-secondary)]">
+        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-12 text-center text-sm text-[var(--text-secondary)] sm:rounded-lg">
           {t("practiceLab.emptyState")}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+        <>
           {/* Desktop Table */}
-          <div className="hidden md:block">
+          <div className="hidden overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] md:block">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-sunken)] font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -317,48 +346,74 @@ export default function PracticeCatalog() {
             </table>
           </div>
 
-          {/* Mobile Rows */}
-          <div className="divide-y divide-[#242933] md:hidden">
+          {/* Mobile Cards */}
+          <div className="space-y-2.5 md:hidden">
             {filteredProblems.map((p) => {
               const entry = progress[p.slug];
               const isSolved = Boolean(entry?.solved);
               const isAttempted = Boolean(
                 !isSolved && entry && entry.attempts > 0
               );
+              const badgeClass = isSolved
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+                : isAttempted
+                  ? "border-amber-500/30 bg-amber-500/10 text-amber-700"
+                  : "border-[var(--border-hairline)] bg-[var(--bg-sunken)] text-[var(--text-secondary)]";
               return (
                 <Link
                   key={p.slug}
                   href={`/practice/${p.slug}`}
-                  className="block p-4 transition-colors hover:bg-[var(--bg-surface-hover)]"
+                  className="group flex items-center gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-[var(--accent-border)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.99] active:border-[var(--accent-border)] active:bg-[var(--bg-surface-hover)]"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span className="font-mono text-xs text-[var(--text-muted)]">
-                        #{p.id}
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold ${badgeClass}`}
+                    aria-hidden="true"
+                  >
+                    {String(p.id).padStart(2, "0")}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-[14px] font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)]">
+                      {p.title[lang]}
+                    </h2>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-none ${DIFFICULTY_PILL_STYLES[p.difficulty]}`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${DIFFICULTY_DOT_STYLES[p.difficulty]}`}
+                          aria-hidden="true"
+                        />
+                        {t(`practiceLab.filters.difficulty.${p.difficulty}`)}
                       </span>
-                      <h2 className="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">
-                        {p.title[lang]}
-                      </h2>
+                      <span className="inline-flex items-center rounded-full bg-[var(--bg-sunken)] px-2 py-0.5 text-[11px] font-medium leading-none text-[var(--text-secondary)]">
+                        {t(`practiceLab.filters.category.${p.category}`)}
+                      </span>
                     </div>
-                    {isSolved ? (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                    ) : isAttempted ? (
-                      <Clock className="h-4 w-4 shrink-0 text-amber-600" />
-                    ) : null}
                   </div>
-                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                    <Badge tone={p.difficulty}>
-                      {t(`practiceLab.filters.difficulty.${p.difficulty}`)}
-                    </Badge>
-                    <Badge tone="neutral">
-                      {t(`practiceLab.filters.category.${p.category}`)}
-                    </Badge>
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {isSolved ? (
+                      <CheckCircle2
+                        className="h-4 w-4 text-emerald-600"
+                        aria-label={t("practiceLab.filters.status.solved")}
+                      />
+                    ) : isAttempted ? (
+                      <Clock
+                        className="h-4 w-4 text-amber-600"
+                        aria-label={t("practiceLab.filters.status.attempted")}
+                      />
+                    ) : null}
+                    <ChevronRight
+                      className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent-text)]"
+                      aria-hidden="true"
+                    />
                   </div>
                 </Link>
               );
             })}
           </div>
-        </div>
+        </>
       )}
     </div>
   );
