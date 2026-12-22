@@ -505,9 +505,9 @@ export const ARRAYS_PROBLEMS: PracticeProblem[] = [
       en: "Product Except Station",
     },
     statement: {
-      uz: "Metro stansiyalarining signal koeffitsientlari `factors` ro'yxati berilgan. Har bir `i` indeks uchun `factors[i]` dan tashqari barcha qolgan elementlar ko'paytmasiga teng bo'lgan ro'yxatni **bo'lish amalini ishlatmasdan** `O(n)` vaqtda qaytaring.",
-      ru: "Дан список коэффициентов `factors` для станций метро. Верните список, где на позиции `i` стоит произведение всех элементов списка кроме `factors[i]`, **не используя деление**, за время `O(n)`.",
-      en: "Given signal multipliers `factors` for each station, return a list where position `i` holds the product of all elements except `factors[i]`, solved in `O(n)` time **without using division**.",
+      uz: "Metro stansiyalarining signal koeffitsientlari `factors` ro'yxati berilgan. Har bir `i` indeks uchun `factors[i]` dan tashqari barcha qolgan elementlar ko'paytmasiga teng bo'lgan ro'yxatni bo'lish amalini ishlatmasdan `O(n)` vaqtda qaytaring.",
+      ru: "Дан список коэффициентов `factors` для станций метро. Верните список, где на позиции `i` стоит произведение всех элементов списка кроме `factors[i]`, не используя деление, за время `O(n)`.",
+      en: "Given signal multipliers `factors` for each station, return a list where position `i` holds the product of all elements except `factors[i]`, solved in `O(n)` time without using division.",
     },
     constraints: {
       uz: "2 <= len(factors) <= 2000, -10 <= factors[i] <= 10",
@@ -743,6 +743,438 @@ export const ARRAYS_PROBLEMS: PracticeProblem[] = [
         expectedJson: "778",
         displayInput: "tickets = [1..1500] with 778 replaced by 99999",
         displayExpected: "778",
+      },
+    ],
+  },
+  {
+    id: 32,
+    slug: "second-largest-distinct",
+    difficulty: "easy",
+    category: "arrays",
+    functionName: "find_second_largest",
+    title: {
+      uz: "Ikkinchi eng katta noyob natija",
+      ru: "Второй по величине уникальный результат",
+      en: "Second Largest Distinct Score",
+    },
+    statement: {
+      uz: "Musobaqa ishtirokchilarining ballari `scores` ro'yxatida berilgan (manfiy va takroriy ballar bo'lishi mumkin). Ro'yxatdagi ikkinchi eng katta takrorlanmas ballni qaytaring. Agar kamida ikkita har xil ball bo'lmasa, `None` qaytaring.",
+      ru: "Дан список баллов участников `scores` (возможны отрицательные значения и дубликаты). Верните второе по величине различное значение, либо `None`, если различных значений меньше двух.",
+      en: "Given a list of participant `scores` (may contain negatives and duplicates), return the second largest distinct score, or `None` if fewer than two distinct scores exist.",
+    },
+    constraints: {
+      uz: "0 <= len(scores) <= 10^4, -10^6 <= scores[i] <= 10^6",
+      ru: "0 <= len(scores) <= 10^4, -10^6 <= scores[i] <= 10^6",
+      en: "0 <= len(scores) <= 10^4, -10^6 <= scores[i] <= 10^6",
+    },
+    starterCode: `def find_second_largest(scores):
+    # Write your solution here
+    pass
+`,
+    editorialMeta: {
+      patternTag: "single-pass-top-two",
+      inspiredConcepts: ["robocontest:beginner-arrays", "codeforces:implementation-800"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[12, 35, 1, 10, 34, 35]]", expectedJson: "34", displayInput: "scores = [12, 35, 1, 10, 34, 35]", displayExpected: "34" },
+      { id: "s2", argsJson: "[[7, 7, 7]]", expectedJson: "null", displayInput: "scores = [7, 7, 7]", displayExpected: "None" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[]]", expectedJson: "null", displayInput: "scores = []", displayExpected: "None" },
+      { id: "h2", argsJson: "[[42]]", expectedJson: "null", displayInput: "scores = [42]", displayExpected: "None" },
+      { id: "h3", argsJson: "[[-10, -2, -5, -2]]", expectedJson: "-5", displayInput: "scores = [-10, -2, -5, -2]", displayExpected: "-5" },
+      { id: "h4", argsJson: "[[0, -1]]", expectedJson: "-1", displayInput: "scores = [0, -1]", displayExpected: "-1" },
+      { id: "h5", argsJson: "[[1, 2, 3, 4, 5]]", expectedJson: "4", displayInput: "scores = [1, 2, 3, 4, 5]", displayExpected: "4" },
+      { id: "h6", argsJson: "[[5, 5, 4, 4, 3]]", expectedJson: "4", displayInput: "scores = [5, 5, 4, 4, 3]", displayExpected: "4" },
+      {
+        id: "h7",
+        argsJson: JSON.stringify([Array.from({ length: 2000 }, (_, i) => i % 50)]),
+        expectedJson: "48",
+        displayInput: "scores = [i % 50 for i in range(2000)]",
+        displayExpected: "48",
+      },
+    ],
+  },
+  {
+    id: 33,
+    slug: "majority-vote-candidate",
+    difficulty: "easy",
+    category: "arrays",
+    functionName: "majority_candidate",
+    title: {
+      uz: "Ko'pchilik ovoz olgan nomzod",
+      ru: "Кандидат с большинством голосов",
+      en: "Majority Vote Candidate",
+    },
+    statement: {
+      uz: "Ovozlar ro'yxati `votes` berilgan. Ro'yxatda qat'iy yarmidan ko'p (`> len(votes) // 2`) marta uchraydigan nomzod ID sini toping (bunday nomzod har doim mavjud). `O(n)` vaqt va `O(1)` qo'shimcha xotirada yeching.",
+      ru: "Дан список голосов `votes`. Гарантируется, что существует кандидат, встречающийся строго больше `len(votes) // 2` раз. Найдите его ID за `O(n)` времени и `O(1)` дополнительной памяти.",
+      en: "Given a list of `votes`, find the candidate ID that appears strictly more than `len(votes) // 2` times (guaranteed to exist). Target `O(n)` time and `O(1)` extra space.",
+    },
+    constraints: {
+      uz: "1 <= len(votes) <= 10^4, -10^6 <= votes[i] <= 10^6",
+      ru: "1 <= len(votes) <= 10^4, -10^6 <= votes[i] <= 10^6",
+      en: "1 <= len(votes) <= 10^4, -10^6 <= votes[i] <= 10^6",
+    },
+    starterCode: `def majority_candidate(votes):
+    # Write your solution using Boyer-Moore voting
+    pass
+`,
+    editorialMeta: {
+      patternTag: "boyer-moore-voting",
+      inspiredConcepts: ["algomaster:majority-element", "leetcode:majority-element"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[3, 2, 3]]", expectedJson: "3", displayInput: "votes = [3, 2, 3]", displayExpected: "3" },
+      { id: "s2", argsJson: "[[2, 2, 1, 1, 1, 2, 2]]", expectedJson: "2", displayInput: "votes = [2, 2, 1, 1, 1, 2, 2]", displayExpected: "2" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[9]]", expectedJson: "9", displayInput: "votes = [9]", displayExpected: "9" },
+      { id: "h2", argsJson: "[[-1, -1, -1, 2, 3]]", expectedJson: "-1", displayInput: "votes = [-1, -1, -1, 2, 3]", displayExpected: "-1" },
+      { id: "h3", argsJson: "[[0, 0, 1]]", expectedJson: "0", displayInput: "votes = [0, 0, 1]", displayExpected: "0" },
+      { id: "h4", argsJson: "[[5, 6, 5, 7, 5, 8, 5]]", expectedJson: "5", displayInput: "votes = [5, 6, 5, 7, 5, 8, 5]", displayExpected: "5" },
+      { id: "h5", argsJson: "[[10, 20, 20]]", expectedJson: "20", displayInput: "votes = [10, 20, 20]", displayExpected: "20" },
+      { id: "h6", argsJson: "[[1, 2, 3, 4, 4, 4, 4, 4, 4]]", expectedJson: "4", displayInput: "votes = [1, 2, 3, 4, 4, 4, 4, 4, 4]", displayExpected: "4" },
+      {
+        id: "h7",
+        argsJson: JSON.stringify([Array.from({ length: 2001 }, (_, i) => (i % 2 === 0 ? 77 : i))]),
+        expectedJson: "77",
+        displayInput: "votes = alternating 77 majority (len 2001)",
+        displayExpected: "77",
+      },
+    ],
+  },
+  {
+    id: 34,
+    slug: "max-single-trade-profit",
+    difficulty: "easy",
+    category: "arrays",
+    functionName: "max_trade_profit",
+    title: {
+      uz: "Bitta savdodan maksimal foyda",
+      ru: "Максимальная прибыль от одной сделки",
+      en: "Maximum Single Trade Profit",
+    },
+    statement: {
+      uz: "Kunlar bo'yicha tovar narxlari `prices` ro'yxatida berilgan. Faqat bir marta sotib olib, keyingi kunda sotish orqali olish mumkin bo'lgan maksimal foydani qaytaring. Foyda olish imkoni bo'lmasa `0` qaytaring.",
+      ru: "Дан список цен товара по дням `prices`. Вы можете один раз купить товар и позже продать его. Верните максимально возможную прибыль, либо `0`, если прибыль невозможна.",
+      en: "Given daily commodity `prices`, choose one day to buy and a later day to sell to maximize profit. Return `0` if no positive profit is possible.",
+    },
+    constraints: {
+      uz: "0 <= len(prices) <= 10^4, 0 <= prices[i] <= 10^6",
+      ru: "0 <= len(prices) <= 10^4, 0 <= prices[i] <= 10^6",
+      en: "0 <= len(prices) <= 10^4, 0 <= prices[i] <= 10^6",
+    },
+    starterCode: `def max_trade_profit(prices):
+    # Write your solution here
+    pass
+`,
+    editorialMeta: {
+      patternTag: "running-min-profit",
+      inspiredConcepts: ["algomaster:buy-sell-stock", "leetcode:best-time-stock"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[7, 1, 5, 3, 6, 4]]", expectedJson: "5", displayInput: "prices = [7, 1, 5, 3, 6, 4]", displayExpected: "5" },
+      { id: "s2", argsJson: "[[9, 7, 4, 2, 1]]", expectedJson: "0", displayInput: "prices = [9, 7, 4, 2, 1]", displayExpected: "0" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[]]", expectedJson: "0", displayInput: "prices = []", displayExpected: "0" },
+      { id: "h2", argsJson: "[[10]]", expectedJson: "0", displayInput: "prices = [10]", displayExpected: "0" },
+      { id: "h3", argsJson: "[[3, 3, 3, 3]]", expectedJson: "0", displayInput: "prices = [3, 3, 3, 3]", displayExpected: "0" },
+      { id: "h4", argsJson: "[[2, 10, 1, 4]]", expectedJson: "8", displayInput: "prices = [2, 10, 1, 4]", displayExpected: "8" },
+      { id: "h5", argsJson: "[[0, 5]]", expectedJson: "5", displayInput: "prices = [0, 5]", displayExpected: "5" },
+      { id: "h6", argsJson: "[[5, 2, 8, 1, 9]]", expectedJson: "8", displayInput: "prices = [5, 2, 8, 1, 9]", displayExpected: "8" },
+      {
+        id: "h7",
+        argsJson: JSON.stringify([Array.from({ length: 2000 }, (_, i) => i)]),
+        expectedJson: "1999",
+        displayInput: "prices = [0, 1, ..., 1999]",
+        displayExpected: "1999",
+      },
+    ],
+  },
+  {
+    id: 35,
+    slug: "merge-sorted-ledgers",
+    difficulty: "easy",
+    category: "arrays",
+    functionName: "merge_sorted_ledgers",
+    title: {
+      uz: "Ikki saralangan ro'yxatni birlashtirish",
+      ru: "Слияние двух отсортированных списков",
+      en: "Merge Sorted Ledgers",
+    },
+    statement: {
+      uz: "Ikkita o'sish tartibida saralangan `a` va `b` butun sonlar ro'yxati berilgan. Ularning barcha elementlarini o'sish tartibida birlashtirib, yangi ro'yxat qaytaring (`O(n + m)` vaqtda).",
+      ru: "Даны два отсортированных по возрастанию списка целых чисел `a` и `b`. Объедините их в один отсортированный по возрастанию список за `O(n + m)`.",
+      en: "Given two ascending sorted integer lists `a` and `b`, merge them into a single ascending sorted list in `O(n + m)` time.",
+    },
+    constraints: {
+      uz: "0 <= len(a), len(b) <= 5000, -10^5 <= val <= 10^5",
+      ru: "0 <= len(a), len(b) <= 5000, -10^5 <= val <= 10^5",
+      en: "0 <= len(a), len(b) <= 5000, -10^5 <= val <= 10^5",
+    },
+    starterCode: `def merge_sorted_ledgers(a, b):
+    # Write your solution in O(len(a) + len(b))
+    pass
+`,
+    editorialMeta: {
+      patternTag: "two-list-merge",
+      inspiredConcepts: ["usaco:sorting-basics", "algomaster:merge-sort-step"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[1, 3, 5], [2, 4, 6]]", expectedJson: "[1, 2, 3, 4, 5, 6]", displayInput: "a = [1, 3, 5], b = [2, 4, 6]", displayExpected: "[1, 2, 3, 4, 5, 6]" },
+      { id: "s2", argsJson: "[[-5, 0, 2], [-3, 2, 8]]", expectedJson: "[-5, -3, 0, 2, 2, 8]", displayInput: "a = [-5, 0, 2], b = [-3, 2, 8]", displayExpected: "[-5, -3, 0, 2, 2, 8]" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[], []]", expectedJson: "[]", displayInput: "a = [], b = []", displayExpected: "[]" },
+      { id: "h2", argsJson: "[[], [1, 2]]", expectedJson: "[1, 2]", displayInput: "a = [], b = [1, 2]", displayExpected: "[1, 2]" },
+      { id: "h3", argsJson: "[[4, 5], []]", expectedJson: "[4, 5]", displayInput: "a = [4, 5], b = []", displayExpected: "[4, 5]" },
+      { id: "h4", argsJson: "[[1, 1, 1], [1, 1]]", expectedJson: "[1, 1, 1, 1, 1]", displayInput: "a = [1, 1, 1], b = [1, 1]", displayExpected: "[1, 1, 1, 1, 1]" },
+      { id: "h5", argsJson: "[[1, 2, 3], [10, 20]]", expectedJson: "[1, 2, 3, 10, 20]", displayInput: "a = [1, 2, 3], b = [10, 20]", displayExpected: "[1, 2, 3, 10, 20]" },
+      { id: "h6", argsJson: "[[10], [1, 2, 3]]", expectedJson: "[1, 2, 3, 10]", displayInput: "a = [10], b = [1, 2, 3]", displayExpected: "[1, 2, 3, 10]" },
+      {
+        id: "h7",
+        argsJson: JSON.stringify([Array.from({ length: 1000 }, (_, i) => i * 2), Array.from({ length: 1000 }, (_, i) => i * 2 + 1)]),
+        expectedJson: JSON.stringify(Array.from({ length: 2000 }, (_, i) => i)),
+        displayInput: "evens(1000), odds(1000)",
+        displayExpected: "[0, 1, ..., 1999]",
+      },
+    ],
+  },
+  {
+    id: 36,
+    slug: "rotate-grid-clockwise",
+    difficulty: "medium",
+    category: "arrays",
+    functionName: "rotate_grid_90",
+    title: {
+      uz: "Kvadrat matritsani 90° burish",
+      ru: "Поворот квадратной матрицы на 90°",
+      en: "Rotate Grid 90° Clockwise",
+    },
+    statement: {
+      uz: "`n x n` o'lchamli kvadrat `matrix` berilgan. Uni soat strelkasi bo'ylab `90` darajaga burib, yangi (yoki joyida yangilangan) matritsani qaytaring.",
+      ru: "Дана квадратная матрица `matrix` размером `n x n`. Поверните её на `90` градусов по часовой стрелке и верните результат.",
+      en: "Given an `n x n` square `matrix`, rotate it `90` degrees clockwise and return the rotated matrix.",
+    },
+    constraints: {
+      uz: "0 <= n <= 100, -10^4 <= matrix[r][c] <= 10^4",
+      ru: "0 <= n <= 100, -10^4 <= matrix[r][c] <= 10^4",
+      en: "0 <= n <= 100, -10^4 <= matrix[r][c] <= 10^4",
+    },
+    starterCode: `def rotate_grid_90(matrix):
+    # Write your solution here
+    pass
+`,
+    editorialMeta: {
+      patternTag: "matrix-transpose-reverse",
+      inspiredConcepts: ["leetcode:rotate-image", "algomaster:matrix-ops"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[[1, 2, 3], [4, 5, 6], [7, 8, 9]]]", expectedJson: "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]", displayInput: "matrix = [[1,2,3],[4,5,6],[7,8,9]]", displayExpected: "[[7,4,1],[8,5,2],[9,6,3]]" },
+      { id: "s2", argsJson: "[[[1, 2], [3, 4]]]", expectedJson: "[[3, 1], [4, 2]]", displayInput: "matrix = [[1,2],[3,4]]", displayExpected: "[[3,1],[4,2]]" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[]]", expectedJson: "[]", displayInput: "matrix = []", displayExpected: "[]" },
+      { id: "h2", argsJson: "[[[5]]]", expectedJson: "[[5]]", displayInput: "matrix = [[5]]", displayExpected: "[[5]]" },
+      { id: "h3", argsJson: "[[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]]", expectedJson: "[[13, 9, 5, 1], [14, 10, 6, 2], [15, 11, 7, 3], [16, 12, 8, 4]]", displayInput: "4x4 sequential matrix", displayExpected: "rotated 4x4 matrix" },
+      { id: "h4", argsJson: "[[[-1, 0], [0, -2]]]", expectedJson: "[[0, -1], [-2, 0]]", displayInput: "matrix = [[-1,0],[0,-2]]", displayExpected: "[[0,-1],[-2,0]]" },
+      { id: "h5", argsJson: "[[[1, 1], [1, 1]]]", expectedJson: "[[1, 1], [1, 1]]", displayInput: "matrix = [[1,1],[1,1]]", displayExpected: "[[1,1],[1,1]]" },
+      { id: "h6", argsJson: "[[[1, 0, 0], [0, 2, 0], [0, 0, 3]]]", expectedJson: "[[0, 0, 1], [0, 2, 0], [3, 0, 0]]", displayInput: "3x3 diagonal matrix", displayExpected: "anti-diagonal matrix" },
+      { id: "h7", argsJson: "[[[0, 1, 2], [3, 4, 5], [6, 7, 8]]]", expectedJson: "[[6, 3, 0], [7, 4, 1], [8, 5, 2]]", displayInput: "3x3 zero-based matrix", displayExpected: "[[6,3,0],[7,4,1],[8,5,2]]" },
+    ],
+  },
+  {
+    id: 37,
+    slug: "next-lex-arrangement",
+    difficulty: "medium",
+    category: "arrays",
+    functionName: "next_arrangement",
+    title: {
+      uz: "Keyingi leksikografik tartib",
+      ru: "Следующая лексикографическая перестановка",
+      en: "Next Lexicographic Arrangement",
+    },
+    statement: {
+      uz: "Butun sonlar ro'yxati `nums` berilgan. Leksikografik tartibda undan keyin keladigan eng kichik almashtirishni (permutation) qaytaring. Agar `nums` allaqachon eng katta (kamayuvchi) tartibda bo'lsa, eng kichik (o'suvchi) tartibni qaytaring.",
+      ru: "Дан список целых чисел `nums`. Верните следующую в лексикографическом порядке перестановку. Если текущая перестановка максимальна (не возрастает), верните минимальную (отсортированную по возрастанию).",
+      en: "Given an integer list `nums`, return its next lexicographically greater permutation. If `nums` is already in descending order, wrap around and return the ascending order.",
+    },
+    constraints: {
+      uz: "0 <= len(nums) <= 10^3, -10^4 <= nums[i] <= 10^4",
+      ru: "0 <= len(nums) <= 10^3, -10^4 <= nums[i] <= 10^4",
+      en: "0 <= len(nums) <= 10^3, -10^4 <= nums[i] <= 10^4",
+    },
+    starterCode: `def next_arrangement(nums):
+    # Write your solution here in O(n) time
+    pass
+`,
+    editorialMeta: {
+      patternTag: "pivot-swap-reverse",
+      inspiredConcepts: ["leetcode:next-permutation", "cses:permutations"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[1, 2, 3]]", expectedJson: "[1, 3, 2]", displayInput: "nums = [1, 2, 3]", displayExpected: "[1, 3, 2]" },
+      { id: "s2", argsJson: "[[3, 2, 1]]", expectedJson: "[1, 2, 3]", displayInput: "nums = [3, 2, 1]", displayExpected: "[1, 2, 3]" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[]]", expectedJson: "[]", displayInput: "nums = []", displayExpected: "[]" },
+      { id: "h2", argsJson: "[[7]]", expectedJson: "[7]", displayInput: "nums = [7]", displayExpected: "[7]" },
+      { id: "h3", argsJson: "[[1, 1, 5]]", expectedJson: "[1, 5, 1]", displayInput: "nums = [1, 1, 5]", displayExpected: "[1, 5, 1]" },
+      { id: "h4", argsJson: "[[1, 3, 2]]", expectedJson: "[2, 1, 3]", displayInput: "nums = [1, 3, 2]", displayExpected: "[2, 1, 3]" },
+      { id: "h5", argsJson: "[[2, 3, 1, 3, 3]]", expectedJson: "[2, 3, 3, 1, 3]", displayInput: "nums = [2, 3, 1, 3, 3]", displayExpected: "[2, 3, 3, 1, 3]" },
+      { id: "h6", argsJson: "[[5, 5, 5]]", expectedJson: "[5, 5, 5]", displayInput: "nums = [5, 5, 5]", displayExpected: "[5, 5, 5]" },
+      { id: "h7", argsJson: "[[1, 5, 8, 4, 7, 6, 5, 3, 1]]", expectedJson: "[1, 5, 8, 5, 1, 3, 4, 6, 7]", displayInput: "nums = [1,5,8,4,7,6,5,3,1]", displayExpected: "[1,5,8,5,1,3,4,6,7]" },
+    ],
+  },
+  {
+    id: 38,
+    slug: "insert-maintenance-window",
+    difficulty: "medium",
+    category: "arrays",
+    functionName: "insert_interval",
+    title: {
+      uz: "Yangi oraliqni joylashtirish",
+      ru: "Вставка нового интервала",
+      en: "Insert Maintenance Window",
+    },
+    statement: {
+      uz: "Boshlanish vaqti bo'yicha saralangan va kesishmaydigan `intervals` ro'yxati hamda yangi `new_interval = [start, end]` berilgan. Yangi oraliqni qo'shib, kerak bo'lsa kesishuvchi oraliqlarni birlashtiring va saralangan ro'yxatni qaytaring.",
+      ru: "Дан отсортированный список непересекающихся интервалов `intervals` и новый интервал `new_interval = [start, end]`. Вставьте новый интервал, объединив все пересечения, и верните отсортированный список.",
+      en: "Given sorted non-overlapping `intervals` and a `new_interval = [start, end]`, insert `new_interval`, merge any overlapping intervals, and return the sorted result.",
+    },
+    constraints: {
+      uz: "0 <= len(intervals) <= 5000, start <= end",
+      ru: "0 <= len(intervals) <= 5000, start <= end",
+      en: "0 <= len(intervals) <= 5000, start <= end",
+    },
+    starterCode: `def insert_interval(intervals, new_interval):
+    # Write your solution in O(n) time
+    pass
+`,
+    editorialMeta: {
+      patternTag: "interval-insertion",
+      inspiredConcepts: ["algomaster:merge-intervals", "leetcode:insert-interval"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[[1, 3], [6, 9]], [2, 5]]", expectedJson: "[[1, 5], [6, 9]]", displayInput: "intervals = [[1,3],[6,9]], new_interval = [2,5]", displayExpected: "[[1,5],[6,9]]" },
+      { id: "s2", argsJson: "[[[1, 2], [3, 5], [6, 7], [8, 10]], [4, 8]]", expectedJson: "[[1, 2], [3, 10]]", displayInput: "intervals = [[1,2],[3,5],[6,7],[8,10]], new_interval = [4,8]", displayExpected: "[[1,2],[3,10]]" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[], [5, 7]]", expectedJson: "[[5, 7]]", displayInput: "intervals = [], new_interval = [5,7]", displayExpected: "[[5,7]]" },
+      { id: "h2", argsJson: "[[[5, 8]], [1, 2]]", expectedJson: "[[1, 2], [5, 8]]", displayInput: "intervals = [[5,8]], new_interval = [1,2]", displayExpected: "[[1,2],[5,8]]" },
+      { id: "h3", argsJson: "[[[1, 3]], [6, 9]]", expectedJson: "[[1, 3], [6, 9]]", displayInput: "intervals = [[1,3]], new_interval = [6,9]", displayExpected: "[[1,3],[6,9]]" },
+      { id: "h4", argsJson: "[[[1, 5]], [2, 3]]", expectedJson: "[[1, 5]]", displayInput: "intervals = [[1,5]], new_interval = [2,3]", displayExpected: "[[1,5]]" },
+      { id: "h5", argsJson: "[[[1, 4], [7, 10]], [4, 7]]", expectedJson: "[[1, 10]]", displayInput: "intervals = [[1,4],[7,10]], new_interval = [4,7]", displayExpected: "[[1,10]]" },
+      { id: "h6", argsJson: "[[[2, 4], [6, 8]], [1, 10]]", expectedJson: "[[1, 10]]", displayInput: "intervals = [[2,4],[6,8]], new_interval = [1,10]", displayExpected: "[[1,10]]" },
+      { id: "h7", argsJson: "[[[1, 2], [5, 6]], [3, 4]]", expectedJson: "[[1, 2], [3, 4], [5, 6]]", displayInput: "intervals = [[1,2],[5,6]], new_interval = [3,4]", displayExpected: "[[1,2],[3,4],[5,6]]" },
+    ],
+  },
+  {
+    id: 39,
+    slug: "minimum-platform-peaks",
+    difficulty: "hard",
+    category: "arrays",
+    functionName: "min_station_platforms",
+    title: {
+      uz: "Eng kam poyezd platformalari",
+      ru: "Минимум железнодорожных платформ",
+      en: "Minimum Station Platforms",
+    },
+    statement: {
+      uz: "Poyezdlarning kelish (`arrivals`) va jo'nash (`departures`) vaqtlari ro'yxatlari berilgan (`arrivals[i] <= departures[i]`). Birorta ham poyezd kutib qolmasligi uchun zarur bo'ladigan eng kam platformalar sonini toping. Agar bir poyezd kelishi boshqasining jo'nashiga teng bo'lsa (`arr == dep`), ikkalasiga alohida platforma kerak.",
+      ru: "Даны списки времени прибытия `arrivals` и отправления `departures` поездов (`arrivals[i] <= departures[i]`). Найдите минимальное число платформ, чтобы ни один поезд не ждал. Если прибытие совпадает с отправлением (`arr == dep`), нужны две разные платформы.",
+      en: "Given `arrivals` and `departures` times for trains (`arrivals[i] <= departures[i]`), return the minimum number of platforms required so no train waits. If an arrival equals a departure (`arr == dep`), separate platforms are required.",
+    },
+    constraints: {
+      uz: "0 <= len(arrivals) == len(departures) <= 10^4",
+      ru: "0 <= len(arrivals) == len(departures) <= 10^4",
+      en: "0 <= len(arrivals) == len(departures) <= 10^4",
+    },
+    starterCode: `def min_station_platforms(arrivals, departures):
+    # Write your solution here
+    pass
+`,
+    editorialMeta: {
+      patternTag: "sweep-line-platforms",
+      inspiredConcepts: ["cses:restaurant-customers", "algomaster:sweep-line"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[900, 940, 950, 1100, 1500, 1800], [910, 1200, 1120, 1130, 1900, 2000]]", expectedJson: "3", displayInput: "arr = [900,940,950,1100,1500,1800], dep = [910,1200,1120,1130,1900,2000]", displayExpected: "3" },
+      { id: "s2", argsJson: "[[100, 200], [200, 300]]", expectedJson: "2", displayInput: "arr = [100,200], dep = [200,300]", displayExpected: "2" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[], []]", expectedJson: "0", displayInput: "arr = [], dep = []", displayExpected: "0" },
+      { id: "h2", argsJson: "[[500], [600]]", expectedJson: "1", displayInput: "arr = [500], dep = [600]", displayExpected: "1" },
+      { id: "h3", argsJson: "[[100, 200, 300], [150, 250, 350]]", expectedJson: "1", displayInput: "non-overlapping schedule", displayExpected: "1" },
+      { id: "h4", argsJson: "[[100, 100, 100], [200, 200, 200]]", expectedJson: "3", displayInput: "all 3 simultaneous", displayExpected: "3" },
+      { id: "h5", argsJson: "[[100, 110, 120, 130], [500, 115, 125, 135]]", expectedJson: "2", displayInput: "one long train + 3 short", displayExpected: "2" },
+      { id: "h6", argsJson: "[[10, 20, 15, 5], [25, 30, 18, 12]]", expectedJson: "2", displayInput: "unsorted arrival order", displayExpected: "2" },
+      {
+        id: "h7",
+        argsJson: JSON.stringify([Array.from({ length: 1000 }, (_, i) => i), Array.from({ length: 1000 }, (_, i) => i + 50)]),
+        expectedJson: "51",
+        displayInput: "1000 trains each spanning 50 units",
+        displayExpected: "51",
+      },
+    ],
+  },
+  {
+    id: 40,
+    slug: "max-circular-gain",
+    difficulty: "hard",
+    category: "arrays",
+    functionName: "max_circular_subarray",
+    title: {
+      uz: "Doiraviy massivda maksimal yig'indi",
+      ru: "Максимальная сумма в циклическом массиве",
+      en: "Maximum Circular Subarray Gain",
+    },
+    statement: {
+      uz: "Bo'sh bo'lmagan doiraviy `nums` ro'yxati berilgan (oxirgi element birinchi elementga ulanadi). Har bir elementni ko'pi bilan bir marta ishlatib, eng katta uzluksiz bo'sh bo'lmagan qism massiv yig'indisini toping.",
+      ru: "Дан непустой циклический список целых чисел `nums` (конец соединён с началом). Найдите максимальную сумму непрерывного непустого подмассива, используя каждый элемент не более одного раза.",
+      en: "Given a non-empty circular integer list `nums` (end wraps to start), return the maximum sum of any non-empty contiguous subarray using each element at most once.",
+    },
+    constraints: {
+      uz: "1 <= len(nums) <= 10^4, -10^5 <= nums[i] <= 10^5",
+      ru: "1 <= len(nums) <= 10^4, -10^5 <= nums[i] <= 10^5",
+      en: "1 <= len(nums) <= 10^4, -10^5 <= nums[i] <= 10^5",
+    },
+    starterCode: `def max_circular_subarray(nums):
+    # Write your solution in O(n) time
+    pass
+`,
+    editorialMeta: {
+      patternTag: "circular-kadane",
+      inspiredConcepts: ["algomaster:kadane-variants", "leetcode:max-sum-circular"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: "[[5, -3, 5]]", expectedJson: "10", displayInput: "nums = [5, -3, 5]", displayExpected: "10" },
+      { id: "s2", argsJson: "[[-3, -2, -5]]", expectedJson: "-2", displayInput: "nums = [-3, -2, -5]", displayExpected: "-2" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: "[[7]]", expectedJson: "7", displayInput: "nums = [7]", displayExpected: "7" },
+      { id: "h2", argsJson: "[[-9]]", expectedJson: "-9", displayInput: "nums = [-9]", displayExpected: "-9" },
+      { id: "h3", argsJson: "[[1, -2, 3, -2]]", expectedJson: "3", displayInput: "nums = [1, -2, 3, -2]", displayExpected: "3" },
+      { id: "h4", argsJson: "[[3, -1, 2, -1]]", expectedJson: "4", displayInput: "nums = [3, -1, 2, -1]", displayExpected: "4" },
+      { id: "h5", argsJson: "[[8, -1, 3, 4]]", expectedJson: "15", displayInput: "nums = [8, -1, 3, 4]", displayExpected: "15" },
+      { id: "h6", argsJson: "[[0, 0, 0]]", expectedJson: "0", displayInput: "nums = [0, 0, 0]", displayExpected: "0" },
+      {
+        id: "h7",
+        argsJson: JSON.stringify([[100, ...Array(1000).fill(-1), 100]]),
+        expectedJson: "200",
+        displayInput: "nums = [100] + [-1]*1000 + [100]",
+        displayExpected: "200",
       },
     ],
   },

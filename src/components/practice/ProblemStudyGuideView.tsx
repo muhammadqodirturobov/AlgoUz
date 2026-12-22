@@ -105,7 +105,7 @@ export default function ProblemStudyGuideView({
         </div>
 
         <h3 className="text-sm font-semibold text-white">
-          {selected.title[lang]}
+          <InlineCodeText text={selected.title[lang]} />
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-zinc-300">
           <InlineCodeText text={selected.summary[lang]} />

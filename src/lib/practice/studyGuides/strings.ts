@@ -469,4 +469,292 @@ def decode_schedule(encoded):
     ],
     relatedSlugs: ["reverse-words-order", "longest-shared-prefix"],
   },
+  "check-subsequence-code": {
+    slug: "check-subsequence-code",
+    intuition: {
+      uz: "`full` bo'ylab chapdan o'ngga yurishda `small[i]` ga duch kelgan birinchi imkoniyatda uni olish (ochko'zlik) har doim optimal, chunki keyingi belgilarga ko'proq joy qoladi.",
+      ru: "При проходе `full` слева направо жадно брать первое совпадение для `small[i]` всегда оптимально — это оставляет максимум хвоста для оставшихся символов.",
+      en: "Greedily matching `small[i]` at its earliest occurrence in `full` is always optimal because it leaves the longest remaining suffix.",
+    },
+    bruteForce: {
+      title: { uz: "Iterator bilan qidirish", ru: "Поиск через `full.find`", en: "Repeated Index Find" },
+      summary: { uz: "Har bir `ch in small` uchun `pos = full.find(ch, pos)` bilan keyingi o'rnini izlaymiz.", ru: "Для каждого символа `small` вызываем `full.find(ch, pos)`.", en: "Search sequentially for each character using `full.find(ch, pos)`." },
+      timeComplexity: "O(len(full))",
+      spaceComplexity: "O(1)",
+      complexityNote: { uz: "Qisqa va amalda juda tez ishlaydi.", ru: "Коротко и быстро на практике.", en: "Concise and fast in CPython." },
+      code: `def is_subsequence(small, full):
+    pos = 0
+    for ch in small:
+        found = full.find(ch, pos)
+        if found == -1:
+            return False
+        pos = found + 1
+    return True`,
+    },
+    optimal: {
+      title: { uz: "Ikki ko'rsatkichli skanerlash", ru: "Сканирование двумя указателями", en: "Two-Pointer Scan" },
+      summary: { uz: "`small` dagi `i` ko'rsatkichi `len(small)` ga yetgan zahoti `True` qaytaramiz.", ru: "Как только указатель `i` дойдёт до `len(small)`, сразу возвращаем `True`.", en: "Advance `i` on match and exit early as soon as `i == len(small)`." },
+      timeComplexity: "O(len(full))",
+      spaceComplexity: "O(1)",
+      complexityNote: { uz: "Qo'shimcha xotira sarflanmaydi.", ru: "Работает без дополнительной памяти.", en: "Single pass, constant extra space." },
+      code: `def is_subsequence(small, full):
+    if not small:
+        return True
+    i = 0
+    target = len(small)
+    for ch in full:
+        if ch == small[i]:
+            i += 1
+            if i == target:
+                return True
+    return False`,
+    },
+    edgeCases: [
+      { uz: "Bo'sh `small = \"\"` har qanday satrning (jumladan `\"\"`) qism ketma-ketligidir (`True`).", ru: "Пустая `small` всегда является подпоследовательностью (`True`).", en: "Empty `small` is always a subsequence (`True`)." },
+      { uz: "Takrorlangan belgilar (`\"aaa\"`, `\"aa\"` -> `False`).", ru: "Дубликаты (`\"aaa\"`, `\"aa\"` -> `False`).", en: "Repeated chars must each match distinct indices (`\"aaa\"`, `\"aa\"` -> `False`)." },
+    ],
+    commonMistakes: [
+      { uz: "`set(small) <= set(full)` deb tekshirish tartib va takrorlanishni yo'qotadi.", ru: "Проверка через множества игнорирует порядок и кратность.", en: "Using sets ignores both character order and multiplicity." },
+      { uz: "Bo'sh `small` uchun `small[0]` ga murojaat qilib `IndexError` olish.", ru: "Обращение к `small[0]` при пустой строке `small`.", en: "Indexing `small[0]` before checking `if not small`." },
+    ],
+    relatedSlugs: ["is-palindrome-clean", "longest-shared-prefix"],
+  },
+  "isomorphic-cipher-check": {
+    slug: "isomorphic-cipher-check",
+    intuition: {
+      uz: "Izomorflik ikki tomonlama bir-biriga bog'lanishni (biyeksiya) talab qiladi: `a` dagi bitta belgi doim `b` dagi bitta belgiga, va aksincha `b` dagi bitta belgi doim `a` dagi bitta belgiga mos kelishi shart.",
+      ru: "Изоморфность требует биекции: каждый символ `a` всегда переходит в один символ `b`, и наоборот — разные символы `a` не могут переходить в один символ `b`.",
+      en: "Isomorphism requires a bijection: each character in `a` maps to a unique character in `b`, and no two characters in `a` share the same target in `b`.",
+    },
+    bruteForce: {
+      title: { uz: "Kanonik indeks imzosini solishtirish", ru: "Сравнение канонических сигнатур", en: "First-Occurrence Signature" },
+      summary: { uz: "Har ikkala satrni har bir belgining birinchi uchragan indeksiga aylantirib solishtiramiz.", ru: "Кодируем каждую строку индексами первых вхождений символов и сравниваем списки.", en: "Encode both strings as lists of first-seen indices and compare them." },
+      timeComplexity: "O(n)",
+      spaceComplexity: "O(n)",
+      complexityNote: { uz: "Juda sodda, lekin ikkita to'liq ro'yxat ajratadi.", ru: "Наглядно, но строит два полных списка.", en: "Clear idea, allocating two signature lists." },
+      code: `def are_isomorphic(a, b):
+    if len(a) != len(b):
+        return False
+    def sig(s):
+        idx = {}
+        out = []
+        for ch in s:
+            if ch not in idx:
+                idx[ch] = len(idx)
+            out.append(idx[ch])
+        return out
+    return sig(a) == sig(b)`,
+    },
+    optimal: {
+      title: { uz: "Ikki tomonlama lug'at bilan erta chiqish", ru: "Два словаря с ранним выходом", en: "Dual-Map Bijection Check" },
+      summary: { uz: "`ab` va `ba` lug'atlarini parallel yurgizib, birinchi ziddiyatda darhol `False` qaytaramiz.", ru: "Ведём словари `ab` и `ba` одновременно и выходим при первом конфликте.", en: "Maintain `ab` and `ba` maps simultaneously and return `False` on the first conflict." },
+      timeComplexity: "O(n)",
+      spaceComplexity: "O(k)",
+      complexityNote: { uz: "`k` — noyob belgilar soni; darhol to'xtaydi.", ru: "`k` — число уникальных символов; поддерживает ранний выход.", en: "Space is bounded by distinct characters `k`, with early exit on mismatch." },
+      code: `def are_isomorphic(a, b):
+    if len(a) != len(b):
+        return False
+    ab = {}
+    ba = {}
+    for x, y in zip(a, b):
+        if x in ab and ab[x] != y:
+            return False
+        if y in ba and ba[y] != x:
+            return False
+        ab[x] = y
+        ba[y] = x
+    return True`,
+    },
+    edgeCases: [
+      { uz: "Bir tomonlama ziddiyat (`\"ab\"`, `\"aa\"` -> `False`) va ikki tomonlama chalkashlik (`\"badc\"`, `\"baba\"` -> `False`).", ru: "Конфликты вида `\"ab\"`/`\"aa\"` и `\"badc\"`/`\"baba\"` должны давать `False`.", en: "Catch one-way collisions (`\"ab\"`, `\"aa\"`) and swapped conflicts (`\"badc\"`, `\"baba\"`)." },
+      { uz: "Har xil uzunliklar `False`, ikkita bo'sh satr `True`.", ru: "Разные длины дают `False`, две пустые строки — `True`.", en: "Unequal lengths return `False`; `(\"\", \"\")` returns `True`." },
+    ],
+    commonMistakes: [
+      { uz: "Faqat `a -> b` lug'atini tekshirib `b -> a` ni unutish.", ru: "Проверять только одностороннее соответствие `a -> b`.", en: "Checking only `a -> b` lets multiple characters map to the same target." },
+      { uz: "`len(a) != len(b)` tekshiruvini unutish (`zip` uzun satr oxirini kesib tashlaydi).", ru: "Забыть проверку длин (`zip` обрежет более длинную строку).", en: "Omitting `len(a) != len(b)` because `zip` silently truncates the longer string." },
+    ],
+    relatedSlugs: ["first-unique-char", "check-rotation-password"],
+  },
+  "count-palindromic-slices": {
+    slug: "count-palindromic-slices",
+    intuition: {
+      uz: "Barcha `n^2` qism satrni kesib tekshirish o'rniga, har bir markazdan (bitta belgi yoki ikkita qo'shni belgi) tashqariga qarab teng belgilar davom etguncha kengayamiz.",
+      ru: "Вместо проверки всех `n^2` срезов расширяемся от каждого центра (один символ или пара соседних), пока края совпадают.",
+      en: "Instead of slicing and reversing all `n^2` substrings, expand outward from each of the `2n - 1` centers while outer characters match.",
+    },
+    bruteForce: {
+      title: { uz: "Har bir qism satrni teskari solishtirish", ru: "Проверка всех подстрок через срез", en: "Slice & Reverse Every Substring" },
+      summary: { uz: "Barcha `(i, j)` juftliklari uchun `sub == sub[::-1]` ni tekshiramiz.", ru: "Для каждой пары `(i, j)` проверяем `sub == sub[::-1]`.", en: "Check `s[i:j] == s[i:j][::-1]` for every substring." },
+      timeComplexity: "O(n³)",
+      spaceComplexity: "O(n)",
+      complexityNote: { uz: "Kesma yaratish va solishtirish tufayli kubik vaqt.", ru: "Кубическая сложность из-за создания срезов.", en: "Cubic time due to slicing and reversing." },
+      code: `def count_palindromes(s):
+    n = len(s)
+    total = 0
+    for i in range(n):
+        for j in range(i + 1, n + 1):
+            sub = s[i:j]
+            if sub == sub[::-1]:
+                total += 1
+    return total`,
+    },
+    optimal: {
+      title: { uz: "Markazlardan kengaytirish (O(n²), O(1))", ru: "Расширение от центра (O(n²), O(1))", en: "Expand Around Centers" },
+      summary: { uz: "Toq markaz `(i, i)` va juft markaz `(i, i + 1)` dan tashqariga kengaytirib, har qadamda hisoblagichni oshiramiz.", ru: "Для каждого `i` расширяем центры `(i, i)` и `(i, i + 1)`, увеличивая счётчик при каждом совпадении.", en: "Expand both `(i, i)` and `(i, i + 1)` for every index `i` with zero substring allocation." },
+      timeComplexity: "O(n²)",
+      spaceComplexity: "O(1)",
+      complexityNote: { uz: "Har bir kengayish `O(1)` vaqt va xotirasiz.", ru: "Без выделения памяти под подстроки.", en: "Zero extra space and an order of magnitude faster than brute force." },
+      code: `def count_palindromes(s):
+    n = len(s)
+    total = 0
+    for i in range(n):
+        for left, right in ((i, i), (i, i + 1)):
+            while left >= 0 and right < n and s[left] == s[right]:
+                total += 1
+                left -= 1
+                right += 1
+    return total`,
+    },
+    edgeCases: [
+      { uz: "Bo'sh satr `\"\"` -> `0`, bitta belgi `\"z\"` -> `1`.", ru: "Пустая строка `\"\"` -> `0`, один символ -> `1`.", en: "Empty string returns `0`; single char returns `1`." },
+      { uz: "Juft uzunlikdagi palindromlar (`\"abba\"` -> `6`) uchun `(i, i + 1)` markazi shart.", ru: "Для чётных палиндромов (`\"abba\"` -> `6`) необходим центр `(i, i + 1)`.", en: "Even-length palindromes (`\"abba\"` -> `6`) require the `(i, i + 1)` center." },
+    ],
+    commonMistakes: [
+      { uz: "Faqat toq markaz `(i, i)` ni tekshirib, `\"aa\"`, `\"abba\"` larni o'tkazib yuborish.", ru: "Забыть чётные центры `(i, i + 1)`.", en: "Checking only `(i, i)` misses all even-length palindromes." },
+      { uz: "Bir xil matnli turli pozitsiyalarni `set` ga solib qo'shib yuborish.", ru: "Складывать палиндромы в `set`, теряя вхождения на разных позициях.", en: "Deduplicating palindromes in a `set` undercounts repeated slices at different indices." },
+    ],
+    relatedSlugs: ["is-palindrome-clean", "smallest-window-covering"],
+  },
+  "compare-version-tags": {
+    slug: "compare-version-tags",
+    intuition: {
+      uz: "Versiyalarni `.` bo'yicha ajratib, har bir qismini butun songa (`int`) aylantiramiz — shunda `\"02\"` avtomatik `2` bo'ladi va `10 > 2` to'g'ri ishlaydi. Yetishmagan qismlarni `0` deb olamiz.",
+      ru: "Разбиваем версии по точке и приводим сегменты к `int` — ведущие нули исчезают и `10 > 2` работает корректно. Отсутствующие хвосты считаются `0`.",
+      en: "Split on `'.'` and parse segments as integers so leading zeros vanish and `10 > 2`. Default missing trailing segments to `0`.",
+    },
+    bruteForce: {
+      title: { uz: "Qisqa ro'yxatni `0` lar bilan to'ldirish", ru: "Дополнение короткого списка нулями", en: "Zero-Pad Both Lists" },
+      summary: { uz: "Ikkala ro'yxatni teng uzunlikka `0` bilan to'ldirib, Python'ning ro'yxat solishtirishidan foydalanamiz.", ru: "Дополняем более короткий список нулями и сравниваем списки напрямую.", en: "Pad the shorter segment list with trailing zeros and compare list order." },
+      timeComplexity: "O(n + m)",
+      spaceComplexity: "O(n + m)",
+      complexityNote: { uz: "Sodda, ammo qo'shimcha nol elementlar qo'shiladi.", ru: "Просто, но выделяет место под добавленные нули.", en: "Clean and linear." },
+      code: `def compare_versions(v1, v2):
+    a = [int(x) for x in v1.split(".")]
+    b = [int(x) for x in v2.split(".")]
+    m = max(len(a), len(b))
+    a.extend([0] * (m - len(a)))
+    b.extend([0] * (m - len(b)))
+    if a < b:
+        return -1
+    if a > b:
+        return 1
+    return 0`,
+    },
+    optimal: {
+      title: { uz: "To'ldirishsiz indeks bo'ylab solishtirish", ru: "Сравнение по индексам без дополнения", en: "Direct Segment Comparison" },
+      summary: { uz: "Har bir `i` da `0` ga default qilib birinchi farqda darhol `-1` yoki `1` qaytaramiz.", ru: "Подставляем `0` на лету и выходим при первом различии.", en: "Default out-of-bounds segments to `0` and return immediately on first mismatch." },
+      timeComplexity: "O(n + m)",
+      spaceComplexity: "O(n + m)",
+      complexityNote: { uz: "Barcha versiyalarni bir marta o'qiydi.", ru: "Один проход по сегментам обеих версий.", en: "Linear time with early exit." },
+      code: `def compare_versions(v1, v2):
+    a = [int(x) for x in v1.split(".")]
+    b = [int(x) for x in v2.split(".")]
+    for i in range(max(len(a), len(b))):
+        x = a[i] if i < len(a) else 0
+        y = b[i] if i < len(b) else 0
+        if x < y:
+            return -1
+        if x > y:
+            return 1
+    return 0`,
+    },
+    edgeCases: [
+      { uz: "Oldingi nollar (`\"1.02\"` == `\"1.2\"`) va uzunlik farqi (`\"1.0\"` == `\"1.0.0.0\"`).", ru: "Ведущие нули (`\"1.02\"` == `\"1.2\"`) и разное число сегментов (`\"1.0\"` == `\"1.0.0.0\"`).", en: "Leading zeros (`\"1.02\" == \"1.2\"`) and trailing zeros (`\"1.0\" == \"1.0.0.0\"`)." },
+      { uz: "Ko'p xonali raqamlar (`\"1.10\"` > `\"1.2\"`).", ru: "Многозначные сегменты (`\"1.10\"` > `\"1.2\"`).", en: "Multi-digit segments (`\"1.10\" > \"1.2\"`)." },
+    ],
+    commonMistakes: [
+      { uz: "Segmentlarni satr sifatida solishtirish (`\"10\" < \"2\"`).", ru: "Сравнение строк вместо чисел (`\"10\" < \"2\"`).", en: "Comparing string tokens lexicographically (`\"10\" < \"2\"`)." },
+      { uz: "`min(len(a), len(b))` gacha yurib, oxiridagi `.1` qismini tekshirmay qolish.", ru: "Использовать `min` вместо `max` и потерять хвостовой сегмент `.1`.", en: "Iterating to `min(len(a), len(b))` misses trailing non-zero revisions." },
+    ],
+    relatedSlugs: ["longest-shared-prefix", "format-message-lines"],
+  },
+  "smallest-window-covering": {
+    slug: "smallest-window-covering",
+    intuition: {
+      uz: "O'ng ko'rsatkich `right` ni barcha kerakli belgilar (chastotasi bilan) yig'ilguncha kengaytiramiz. Oyna yaroqli bo'lganda esa eng qisqa natijani saqlab, chap ko'rsatkich `left` ni iloji boricha qisqartiramiz.",
+      ru: "Расширяем `right`, пока окно не покроет все нужные символы с учётом кратности. Как только окно валидно, обновляем минимум и сужаем `left`, пока покрытие сохраняется.",
+      en: "Expand `right` until every required character meets its multiplicity in `needed`. Once valid, record the shortest span and shrink `left` as far as possible.",
+    },
+    bruteForce: {
+      title: { uz: "Har bir qism satrda chastotalarni tekshirish", ru: "Проверка частот всех подстрок", en: "Check Every Substring Frequency" },
+      summary: { uz: "Har bir `i` dan boshlab barcha `needed` belgilari yig'ilgan birinchi `j` ni topamiz.", ru: "От каждого старта `i` ищем первый `j`, где покрыты все частоты `needed`.", en: "From every start `i`, expand `j` until all required counts are satisfied." },
+      timeComplexity: "O(n²)",
+      spaceComplexity: "O(k)",
+      complexityNote: { uz: "Katta `n = 10^4` satrlarda juda sekin.", ru: "Слишком медленно при `n = 10^4`.", en: "Quadratic time degrades badly on long strings." },
+      code: `from collections import Counter
+
+def min_covering_substring(text, needed):
+    if not text or not needed:
+        return ""
+    need = Counter(needed)
+    best = ""
+    n = len(text)
+    for i in range(n):
+        have = {}
+        formed = 0
+        for j in range(i, n):
+            ch = text[j]
+            have[ch] = have.get(ch, 0) + 1
+            if ch in need and have[ch] == need[ch]:
+                formed += 1
+            if formed == len(need):
+                cand = text[i:j + 1]
+                if not best or len(cand) < len(best):
+                    best = cand
+                break
+    return best`,
+    },
+    optimal: {
+      title: { uz: "Sirpanuvchi oyna + `formed` hisoblagichi", ru: "Скользящее окно + счётчик `formed`", en: "Sliding Window with `formed` Counter" },
+      summary: { uz: "`right` va `left` ko'rsatkichlarning har biri satr bo'ylab ko'pi bilan `n` marta yuradi.", ru: "Оба указателя `left` и `right` проходят строку не более одного раза.", en: "Both `right` and `left` move forward monotonically, guaranteeing linear time." },
+      timeComplexity: "O(n + m)",
+      spaceComplexity: "O(k)",
+      complexityNote: { uz: "`formed` yordamida oynaning yaroqliligi `O(1)` vaqtda tekshiriladi.", ru: "Счётчик `formed` проверяет покрытие за `O(1)`.", en: "Tracking `formed` checks window validity in `O(1)` per step." },
+      code: `from collections import Counter
+
+def min_covering_substring(text, needed):
+    if not text or not needed:
+        return ""
+    need = Counter(needed)
+    have = {}
+    formed = 0
+    required = len(need)
+    left = 0
+    best_len = len(text) + 1
+    best_l = 0
+    for right, ch in enumerate(text):
+        have[ch] = have.get(ch, 0) + 1
+        if ch in need and have[ch] == need[ch]:
+            formed += 1
+        while formed == required:
+            if right - left + 1 < best_len:
+                best_len = right - left + 1
+                best_l = left
+            lch = text[left]
+            have[lch] -= 1
+            if lch in need and have[lch] < need[lch]:
+                formed -= 1
+            left += 1
+    return "" if best_len > len(text) else text[best_l:best_l + best_len]`,
+    },
+    edgeCases: [
+      { uz: "Bo'sh `text` yoki bo'sh `needed` uchun `\"\"` qaytaring.", ru: "Пустой `text` или `needed` дают `\"\"`.", en: "Return `\"\"` if either `text` or `needed` is empty." },
+      { uz: "Takrorlangan talablar (`\"a\"`, `\"aa\"` -> `\"\"` va `\"aaflslflsldkalskaaa\"`, `\"aaa\"` -> `\"aaa\"`).", ru: "Кратность символов (`\"a\"`, `\"aa\"` -> `\"\"`).", en: "Duplicate requirements in `needed` must all be met simultaneously." },
+    ],
+    commonMistakes: [
+      { uz: "`have[ch] >= need[ch]` deb yozib `formed` ni bir belgi uchun bir necha marta oshirish.", ru: "Увеличивать `formed` при `>=` вместо точного равенства `==`.", en: "Incrementing `formed` on `>=` instead of `==` double-counts surplus characters." },
+      { uz: "`needed` dagi dublikatlarni `set(needed)` bilan yo'qotib yuborish.", ru: "Превращать `needed` в `set` и терять дубликаты.", en: "Converting `needed` to a `set` drops required multiplicities." },
+    ],
+    relatedSlugs: ["longest-unique-substring", "count-palindromic-slices"],
+  },
 };

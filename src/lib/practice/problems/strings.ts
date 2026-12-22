@@ -424,4 +424,230 @@ export const STRINGS_PROBLEMS: PracticeProblem[] = [
       { id: "h7", argsJson: '["a b c", 1]', expectedJson: '["a", "b", "c"]', displayInput: 'text = "a b c", width = 1', displayExpected: '["a", "b", "c"]' },
     ],
   },
+  {
+    id: 41,
+    slug: "check-subsequence-code",
+    difficulty: "easy",
+    category: "strings",
+    functionName: "is_subsequence",
+    title: {
+      uz: "Qism ketma-ketlikni tekshirish",
+      ru: "Проверка подпоследовательности",
+      en: "Check Subsequence Code",
+    },
+    statement: {
+      uz: "Ikkita `small` va `full` satri berilgan. Agar `small` satridagi barcha belgilarni tartibini o'zgartirmasdan (uzluksiz bo'lishi shart emas) `full` satridan olish mumkin bo'lsa `True`, aks holda `False` qaytaring.",
+      ru: "Даны две строки `small` и `full`. Верните `True`, если символы `small` встречаются в `full` в том же порядке (не обязательно подряд), иначе `False`.",
+      en: "Given strings `small` and `full`, return `True` if every character of `small` appears in `full` in order (not necessarily contiguous); otherwise return `False`.",
+    },
+    constraints: {
+      uz: "0 <= len(small), len(full) <= 10^4",
+      ru: "0 <= len(small), len(full) <= 10^4",
+      en: "0 <= len(small), len(full) <= 10^4",
+    },
+    starterCode: `def is_subsequence(small, full):
+    # Write your solution here
+    pass
+`,
+    editorialMeta: {
+      patternTag: "two-string-scan",
+      inspiredConcepts: ["algomaster:two-pointers-strings", "leetcode:is-subsequence"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: '["uzb", "algouzlab"]', expectedJson: "true", displayInput: 'small = "uzb", full = "algouzlab"', displayExpected: "True" },
+      { id: "s2", argsJson: '["zbu", "algouzlab"]', expectedJson: "false", displayInput: 'small = "zbu", full = "algouzlab"', displayExpected: "False" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: '["", "anything"]', expectedJson: "true", displayInput: 'small = "", full = "anything"', displayExpected: "True" },
+      { id: "h2", argsJson: '["", ""]', expectedJson: "true", displayInput: 'small = "", full = ""', displayExpected: "True" },
+      { id: "h3", argsJson: '["a", ""]', expectedJson: "false", displayInput: 'small = "a", full = ""', displayExpected: "False" },
+      { id: "h4", argsJson: '["abc", "abc"]', expectedJson: "true", displayInput: 'small = "abc", full = "abc"', displayExpected: "True" },
+      { id: "h5", argsJson: '["aaa", "aa"]', expectedJson: "false", displayInput: 'small = "aaa", full = "aa"', displayExpected: "False" },
+      { id: "h6", argsJson: '["ace", "abcde"]', expectedJson: "true", displayInput: 'small = "ace", full = "abcde"', displayExpected: "True" },
+      { id: "h7", argsJson: '["ab", "baab"]', expectedJson: "true", displayInput: 'small = "ab", full = "baab"', displayExpected: "True" },
+    ],
+  },
+  {
+    id: 42,
+    slug: "isomorphic-cipher-check",
+    difficulty: "easy",
+    category: "strings",
+    functionName: "are_isomorphic",
+    title: {
+      uz: "Izomorf satrlarni tekshirish",
+      ru: "Проверка изоморфности строк",
+      en: "Isomorphic Cipher Check",
+    },
+    statement: {
+      uz: "Ikkita `a` va `b` satri berilgan. Agar `a` dagi har bir belgini aniq bitta boshqa (yoki o'sha) belgiga o'zaro bir qiymatli (biyectiv) almashtirish orqali `b` ni hosil qilish mumkin bo'lsa `True`, aks holda `False` qaytaring. Ikki xil belgi bitta belgiga mos tusha olmaydi.",
+      ru: "Даны две строки `a` и `b`. Верните `True`, если существует взаимно однозначное (биективное) соответствие между символами `a` и `b`, сохраняющее порядок; разные символы не могут переходить в один и тот же.",
+      en: "Given strings `a` and `b`, return `True` if there is a one-to-one (bijective) character mapping from `a` to `b` preserving order. Two distinct characters may not map to the same character.",
+    },
+    constraints: {
+      uz: "0 <= len(a), len(b) <= 10^4",
+      ru: "0 <= len(a), len(b) <= 10^4",
+      en: "0 <= len(a), len(b) <= 10^4",
+    },
+    starterCode: `def are_isomorphic(a, b):
+    # Write your solution here
+    pass
+`,
+    editorialMeta: {
+      patternTag: "bijective-mapping",
+      inspiredConcepts: ["leetcode:isomorphic-strings", "algomaster:string-mapping"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: '["paper", "title"]', expectedJson: "true", displayInput: 'a = "paper", b = "title"', displayExpected: "True" },
+      { id: "s2", argsJson: '["ab", "aa"]', expectedJson: "false", displayInput: 'a = "ab", b = "aa"', displayExpected: "False" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: '["", ""]', expectedJson: "true", displayInput: 'a = "", b = ""', displayExpected: "True" },
+      { id: "h2", argsJson: '["a", "ab"]', expectedJson: "false", displayInput: 'a = "a", b = "ab"', displayExpected: "False" },
+      { id: "h3", argsJson: '["foo", "bar"]', expectedJson: "false", displayInput: 'a = "foo", b = "bar"', displayExpected: "False" },
+      { id: "h4", argsJson: '["egg", "add"]', expectedJson: "true", displayInput: 'a = "egg", b = "add"', displayExpected: "True" },
+      { id: "h5", argsJson: '["badc", "baba"]', expectedJson: "false", displayInput: 'a = "badc", b = "baba"', displayExpected: "False" },
+      { id: "h6", argsJson: '["abc", "bca"]', expectedJson: "true", displayInput: 'a = "abc", b = "bca"', displayExpected: "True" },
+      { id: "h7", argsJson: '["xxyy", "aabb"]', expectedJson: "true", displayInput: 'a = "xxyy", b = "aabb"', displayExpected: "True" },
+    ],
+  },
+  {
+    id: 43,
+    slug: "count-palindromic-slices",
+    difficulty: "medium",
+    category: "strings",
+    functionName: "count_palindromes",
+    title: {
+      uz: "Palindrom qism satrlar soni",
+      ru: "Количество палиндромных подстрок",
+      en: "Count Palindromic Slices",
+    },
+    statement: {
+      uz: "`s` satri berilgan. Undagi barcha bo'sh bo'lmagan uzluksiz palindrom qism satrlar sonini qaytaring. Boshlanish yoki tugash indeksi farqli bo'lgan bir xil matnlar alohida sanaladi.",
+      ru: "Дана строка `s`. Посчитайте общее количество непустых непрерывных подстрок-палиндромов. Одинаковые подстроки на разных позициях считаются отдельно.",
+      en: "Given a string `s`, return the total count of non-empty contiguous palindromic substrings. Substrings with different start or end indices count separately.",
+    },
+    constraints: {
+      uz: "0 <= len(s) <= 1000",
+      ru: "0 <= len(s) <= 1000",
+      en: "0 <= len(s) <= 1000",
+    },
+    starterCode: `def count_palindromes(s):
+    # Write your solution expanding around centers
+    pass
+`,
+    editorialMeta: {
+      patternTag: "expand-around-center",
+      inspiredConcepts: ["algomaster:palindrome-centers", "leetcode:palindromic-substrings"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: '["aaa"]', expectedJson: "6", displayInput: 's = "aaa"', displayExpected: "6" },
+      { id: "s2", argsJson: '["abc"]', expectedJson: "3", displayInput: 's = "abc"', displayExpected: "3" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: '[""]', expectedJson: "0", displayInput: 's = ""', displayExpected: "0" },
+      { id: "h2", argsJson: '["z"]', expectedJson: "1", displayInput: 's = "z"', displayExpected: "1" },
+      { id: "h3", argsJson: '["abba"]', expectedJson: "6", displayInput: 's = "abba"', displayExpected: "6" },
+      { id: "h4", argsJson: '["racecar"]', expectedJson: "10", displayInput: 's = "racecar"', displayExpected: "10" },
+      { id: "h5", argsJson: '["abac"]', expectedJson: "5", displayInput: 's = "abac"', displayExpected: "5" },
+      { id: "h6", argsJson: '["aabb"]', expectedJson: "6", displayInput: 's = "aabb"', displayExpected: "6" },
+      {
+        id: "h7",
+        argsJson: JSON.stringify(["a".repeat(80)]),
+        expectedJson: "3240",
+        displayInput: 's = "a" * 80',
+        displayExpected: "3240",
+      },
+    ],
+  },
+  {
+    id: 44,
+    slug: "compare-version-tags",
+    difficulty: "medium",
+    category: "strings",
+    functionName: "compare_versions",
+    title: {
+      uz: "Versiya raqamlarini solishtirish",
+      ru: "Сравнение номеров версий",
+      en: "Compare Version Tags",
+    },
+    statement: {
+      uz: "Nuqta bilan ajratilgan raqamlardan iborat `v1` va `v2` versiya satrlari berilgan. Oldingi nollarga e'tibor bermasdan va yetishmayotgan bo'laklarni `0` deb olib solishtiring: `v1 < v2` bo'lsa `-1`, `v1 > v2` bo'lsa `1`, teng bo'lsa `0` qaytaring.",
+      ru: "Даны две строки версий `v1` и `v2`, разделённые точками. Сравните числовые сегменты, игнорируя ведущие нули и считая отсутствующие сегменты равными `0`: верните `-1` если `v1 < v2`, `1` если `v1 > v2`, и `0` при равенстве.",
+      en: "Given dot-separated numeric version strings `v1` and `v2`, compare segments as integers (ignoring leading zeros, treating missing trailing segments as `0`). Return `-1` if `v1 < v2`, `1` if `v1 > v2`, or `0` if equal.",
+    },
+    constraints: {
+      uz: "1 <= len(v1), len(v2) <= 500",
+      ru: "1 <= len(v1), len(v2) <= 500",
+      en: "1 <= len(v1), len(v2) <= 500",
+    },
+    starterCode: `def compare_versions(v1, v2):
+    # Write your solution here
+    pass
+`,
+    editorialMeta: {
+      patternTag: "numeric-token-compare",
+      inspiredConcepts: ["leetcode:compare-version", "kattis:version-parsing"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: '["1.02", "1.2"]', expectedJson: "0", displayInput: 'v1 = "1.02", v2 = "1.2"', displayExpected: "0" },
+      { id: "s2", argsJson: '["1.10", "1.2"]', expectedJson: "1", displayInput: 'v1 = "1.10", v2 = "1.2"', displayExpected: "1" },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: '["1.0", "1.0.0.0"]', expectedJson: "0", displayInput: 'v1 = "1.0", v2 = "1.0.0.0"', displayExpected: "0" },
+      { id: "h2", argsJson: '["0.1", "1.1"]', expectedJson: "-1", displayInput: 'v1 = "0.1", v2 = "1.1"', displayExpected: "-1" },
+      { id: "h3", argsJson: '["2.0.1", "2.0"]', expectedJson: "1", displayInput: 'v1 = "2.0.1", v2 = "2.0"', displayExpected: "1" },
+      { id: "h4", argsJson: '["00.00", "0"]', expectedJson: "0", displayInput: 'v1 = "00.00", v2 = "0"', displayExpected: "0" },
+      { id: "h5", argsJson: '["1.2.3", "1.2.4"]', expectedJson: "-1", displayInput: 'v1 = "1.2.3", v2 = "1.2.4"', displayExpected: "-1" },
+      { id: "h6", argsJson: '["10.0", "2.99.99"]', expectedJson: "1", displayInput: 'v1 = "10.0", v2 = "2.99.99"', displayExpected: "1" },
+      { id: "h7", argsJson: '["1.000", "1.00.01"]', expectedJson: "-1", displayInput: 'v1 = "1.000", v2 = "1.00.01"', displayExpected: "-1" },
+    ],
+  },
+  {
+    id: 45,
+    slug: "smallest-window-covering",
+    difficulty: "hard",
+    category: "strings",
+    functionName: "min_covering_substring",
+    title: {
+      uz: "Barcha kerakli belgilarni qamragan eng qisqa qism satr",
+      ru: "Минимальная подстрока со всеми нужными символами",
+      en: "Smallest Covering Substring",
+    },
+    statement: {
+      uz: "`text` va `needed` satrlari berilgan. `needed` satridagi barcha belgilarni (takrorlanishlari bilan birga) o'z ichiga oladigan `text` ning eng qisqa uzluksiz qism satrini qaytaring. Bunday qism satr mavjud bo'lmasa `\"\"` qaytaring.",
+      ru: "Даны строки `text` и `needed`. Верните самую короткую непрерывную подстроку `text`, содержащую все символы `needed` (с учётом кратности). Если такой подстроки нет, верните `\"\"`.",
+      en: "Given strings `text` and `needed`, return the shortest contiguous substring of `text` that contains every character of `needed` (including duplicates). Return `\"\"` if no such substring exists.",
+    },
+    constraints: {
+      uz: "0 <= len(text), len(needed) <= 10^4",
+      ru: "0 <= len(text), len(needed) <= 10^4",
+      en: "0 <= len(text), len(needed) <= 10^4",
+    },
+    starterCode: `def min_covering_substring(text, needed):
+    # Write your solution in O(len(text) + len(needed))
+    pass
+`,
+    editorialMeta: {
+      patternTag: "minimum-window-cover",
+      inspiredConcepts: ["algomaster:sliding-window-hard", "leetcode:min-window-substring"],
+      authorVerifiedAt: "2026-12-22",
+    },
+    sampleCases: [
+      { id: "s1", argsJson: '["ADOBECODEBANC", "ABC"]', expectedJson: '"BANC"', displayInput: 'text = "ADOBECODEBANC", needed = "ABC"', displayExpected: '"BANC"' },
+      { id: "s2", argsJson: '["a", "aa"]', expectedJson: '""', displayInput: 'text = "a", needed = "aa"', displayExpected: '""' },
+    ],
+    hiddenCases: [
+      { id: "h1", argsJson: '["abc", ""]', expectedJson: '""', displayInput: 'text = "abc", needed = ""', displayExpected: '""' },
+      { id: "h2", argsJson: '["", "a"]', expectedJson: '""', displayInput: 'text = "", needed = "a"', displayExpected: '""' },
+      { id: "h3", argsJson: '["a", "a"]', expectedJson: '"a"', displayInput: 'text = "a", needed = "a"', displayExpected: '"a"' },
+      { id: "h4", argsJson: '["aaflslflsldkalskaaa", "aaa"]', expectedJson: '"aaa"', displayInput: 'text = "aaflslflsldkalskaaa", needed = "aaa"', displayExpected: '"aaa"' },
+      { id: "h5", argsJson: '["ab", "b"]', expectedJson: '"b"', displayInput: 'text = "ab", needed = "b"', displayExpected: '"b"' },
+      { id: "h6", argsJson: '["bba", "ab"]', expectedJson: '"ba"', displayInput: 'text = "bba", needed = "ab"', displayExpected: '"ba"' },
+      { id: "h7", argsJson: '["XYZabc", "abc"]', expectedJson: '"abc"', displayInput: 'text = "XYZabc", needed = "abc"', displayExpected: '"abc"' },
+    ],
+  },
 ];

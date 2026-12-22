@@ -360,6 +360,215 @@ def wrap_message_lines(text, width):
     lines.append(" ".join(cur_words))
     return lines
 `,
+  "second-largest-distinct": `
+def find_second_largest(scores):
+    first = None
+    second = None
+    for x in scores:
+        if first is None or x > first:
+            second = first
+            first = x
+        elif x != first and (second is None or x > second):
+            second = x
+    return second
+`,
+  "majority-vote-candidate": `
+def majority_candidate(votes):
+    candidate = None
+    count = 0
+    for x in votes:
+        if count == 0:
+            candidate = x
+        count += 1 if x == candidate else -1
+    return candidate
+`,
+  "max-single-trade-profit": `
+def max_trade_profit(prices):
+    if not prices:
+        return 0
+    min_price = prices[0]
+    best = 0
+    for p in prices[1:]:
+        if p - min_price > best:
+            best = p - min_price
+        if p < min_price:
+            min_price = p
+    return best
+`,
+  "merge-sorted-ledgers": `
+def merge_sorted_ledgers(a, b):
+    i = j = 0
+    out = []
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            out.append(a[i])
+            i += 1
+        else:
+            out.append(b[j])
+            j += 1
+    out.extend(a[i:])
+    out.extend(b[j:])
+    return out
+`,
+  "rotate-grid-clockwise": `
+def rotate_grid_90(matrix):
+    n = len(matrix)
+    if n == 0:
+        return []
+    return [[matrix[n - 1 - r][c] for r in range(n)] for c in range(n)]
+`,
+  "next-lex-arrangement": `
+def next_arrangement(nums):
+    arr = list(nums)
+    n = len(arr)
+    i = n - 2
+    while i >= 0 and arr[i] >= arr[i + 1]:
+        i -= 1
+    if i >= 0:
+        j = n - 1
+        while arr[j] <= arr[i]:
+            j -= 1
+        arr[i], arr[j] = arr[j], arr[i]
+    left, right = i + 1, n - 1
+    while left < right:
+        arr[left], arr[right] = arr[right], arr[left]
+        left += 1
+        right -= 1
+    return arr
+`,
+  "insert-maintenance-window": `
+def insert_interval(intervals, new_interval):
+    out = []
+    ns, ne = new_interval
+    i = 0
+    n = len(intervals)
+    while i < n and intervals[i][1] < ns:
+        out.append(list(intervals[i]))
+        i += 1
+    while i < n and intervals[i][0] <= ne:
+        ns = min(ns, intervals[i][0])
+        ne = max(ne, intervals[i][1])
+        i += 1
+    out.append([ns, ne])
+    while i < n:
+        out.append(list(intervals[i]))
+        i += 1
+    return out
+`,
+  "minimum-platform-peaks": `
+def min_station_platforms(arrivals, departures):
+    arr = sorted(arrivals)
+    dep = sorted(departures)
+    i = j = 0
+    cur = best = 0
+    n = len(arr)
+    while i < n:
+        if arr[i] <= dep[j]:
+            cur += 1
+            if cur > best:
+                best = cur
+            i += 1
+        else:
+            cur -= 1
+            j += 1
+    return best
+`,
+  "max-circular-gain": `
+def max_circular_subarray(nums):
+    total = nums[0]
+    cur_max = max_sum = nums[0]
+    cur_min = min_sum = nums[0]
+    for x in nums[1:]:
+        total += x
+        cur_max = max(x, cur_max + x)
+        max_sum = max(max_sum, cur_max)
+        cur_min = min(x, cur_min + x)
+        min_sum = min(min_sum, cur_min)
+    if max_sum < 0:
+        return max_sum
+    return max(max_sum, total - min_sum)
+`,
+  "check-subsequence-code": `
+def is_subsequence(small, full):
+    i = 0
+    n = len(small)
+    if n == 0:
+        return True
+    for ch in full:
+        if ch == small[i]:
+            i += 1
+            if i == n:
+                return True
+    return False
+`,
+  "isomorphic-cipher-check": `
+def are_isomorphic(a, b):
+    if len(a) != len(b):
+        return False
+    ab = {}
+    ba = {}
+    for x, y in zip(a, b):
+        if x in ab and ab[x] != y:
+            return False
+        if y in ba and ba[y] != x:
+            return False
+        ab[x] = y
+        ba[y] = x
+    return True
+`,
+  "count-palindromic-slices": `
+def count_palindromes(s):
+    n = len(s)
+    total = 0
+    for i in range(n):
+        for l, r in ((i, i), (i, i + 1)):
+            while l >= 0 and r < n and s[l] == s[r]:
+                total += 1
+                l -= 1
+                r += 1
+    return total
+`,
+  "compare-version-tags": `
+def compare_versions(v1, v2):
+    a = [int(x) for x in v1.split(".")]
+    b = [int(x) for x in v2.split(".")]
+    m = max(len(a), len(b))
+    for i in range(m):
+        x = a[i] if i < len(a) else 0
+        y = b[i] if i < len(b) else 0
+        if x < y:
+            return -1
+        if x > y:
+            return 1
+    return 0
+`,
+  "smallest-window-covering": `
+from collections import Counter
+def min_covering_substring(text, needed):
+    if not text or not needed:
+        return ""
+    need = Counter(needed)
+    have = {}
+    formed = 0
+    required = len(need)
+    left = 0
+    best_len = len(text) + 1
+    best_l = 0
+    for right, ch in enumerate(text):
+        have[ch] = have.get(ch, 0) + 1
+        if ch in need and have[ch] == need[ch]:
+            formed += 1
+        while formed == required:
+            if right - left + 1 < best_len:
+                best_len = right - left + 1
+                best_l = left
+            lch = text[left]
+            have[lch] -= 1
+            if lch in need and have[lch] < need[lch]:
+                formed -= 1
+            left += 1
+    return "" if best_len > len(text) else text[best_l:best_l + best_len]
+`,
 };
 
 /**
@@ -519,6 +728,102 @@ def wrap_message_lines(text, width):
 from collections import Counter
 def encode_runs(s):
     return "".join(f"{ch}{cnt}" for ch, cnt in Counter(s).items())
+`,
+  },
+  {
+    slug: "second-largest-distinct",
+    label: "Does not deduplicate max values (fails on [12, 35, 35])",
+    code: `
+def find_second_largest(scores):
+    if len(scores) < 2:
+        return None
+    return sorted(scores)[-2]
+`,
+  },
+  {
+    slug: "minimum-platform-peaks",
+    label: "Uses strict < instead of <= on arr==dep ties",
+    code: `
+def min_station_platforms(arrivals, departures):
+    arr = sorted(arrivals)
+    dep = sorted(departures)
+    i = j = cur = best = 0
+    while i < len(arr):
+        if arr[i] < dep[j]:
+            cur += 1
+            best = max(best, cur)
+            i += 1
+        else:
+            cur -= 1
+            j += 1
+    return best
+`,
+  },
+  {
+    slug: "max-circular-gain",
+    label: "Forgets all-negative guard and returns 0 instead of max_sum",
+    code: `
+def max_circular_subarray(nums):
+    total = sum(nums)
+    cur_max = max_sum = cur_min = min_sum = nums[0]
+    for x in nums[1:]:
+        cur_max = max(x, cur_max + x)
+        max_sum = max(max_sum, cur_max)
+        cur_min = min(x, cur_min + x)
+        min_sum = min(min_sum, cur_min)
+    return max(max_sum, total - min_sum)
+`,
+  },
+  {
+    slug: "isomorphic-cipher-check",
+    label: "Checks only one-way mapping a->b (fails on 'ab', 'aa')",
+    code: `
+def are_isomorphic(a, b):
+    if len(a) != len(b):
+        return False
+    mp = {}
+    for x, y in zip(a, b):
+        if x in mp and mp[x] != y:
+            return False
+        mp[x] = y
+    return True
+`,
+  },
+  {
+    slug: "compare-version-tags",
+    label: "Compares version segments as strings instead of ints (fails on '1.10' vs '1.2')",
+    code: `
+def compare_versions(v1, v2):
+    a = v1.split(".")
+    b = v2.split(".")
+    for i in range(max(len(a), len(b))):
+        x = a[i] if i < len(a) else "0"
+        y = b[i] if i < len(b) else "0"
+        if x < y:
+            return -1
+        if x > y:
+            return 1
+    return 0
+`,
+  },
+  {
+    slug: "smallest-window-covering",
+    label: "Ignores duplicate multiplicity in needed (fails on 'a', 'aa')",
+    code: `
+def min_covering_substring(text, needed):
+    need = set(needed)
+    best = ""
+    for i in range(len(text)):
+        seen = set()
+        for j in range(i, len(text)):
+            if text[j] in need:
+                seen.add(text[j])
+            if len(seen) == len(need) and need:
+                cand = text[i:j + 1]
+                if not best or len(cand) < len(best):
+                    best = cand
+                break
+    return best
 `,
   },
 ];

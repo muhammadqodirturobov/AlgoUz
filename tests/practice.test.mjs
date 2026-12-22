@@ -115,6 +115,9 @@ test("Problem catalog schema, translations, and test-case JSON validity", () => 
       assert.ok(p.title[lang]?.trim(), `Missing title.${lang} for ${p.slug}`);
       assert.ok(p.statement[lang]?.trim(), `Missing statement.${lang} for ${p.slug}`);
       assert.ok(p.constraints[lang]?.trim(), `Missing constraints.${lang} for ${p.slug}`);
+      assert.ok(!p.title[lang].includes("**"), `title.${lang} for ${p.slug} contains literal **`);
+      assert.ok(!p.statement[lang].includes("**"), `statement.${lang} for ${p.slug} contains literal **`);
+      assert.ok(!p.constraints[lang].includes("**"), `constraints.${lang} for ${p.slug} contains literal **`);
       assert.ok(
         localeCategories[lang].has(p.category),
         `Category '${p.category}' for ${p.slug} missing in ${lang}/modules.json`

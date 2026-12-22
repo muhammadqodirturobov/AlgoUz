@@ -528,6 +528,244 @@ export const PROBLEM_HINTS: Record<string, LocalizedText[]> = {
       en: "If it overflows, flush the current line and start the next line with `w` (naturally keeping overlong words intact on their own line).",
     },
   ],
+  "second-largest-distinct": [
+    {
+      uz: "Takrorlangan maksimal ballar (`[35, 35, 34]`) ikkinchi eng katta ballni ham `35` qilib yubormasligi kerak.",
+      ru: "Дубликаты максимума (`[35, 35, 34]`) не должны считаться вторым по величине результатом.",
+      en: "Duplicate maximums (`[35, 35, 34]`) must not be counted as the second largest distinct score.",
+    },
+    {
+      uz: "Ikkita o'zgaruvchi (`first`, `second`, boshida `None`) yordamida ro'yxatni saralamasdan `O(n)` da topish mumkin.",
+      ru: "Поддерживайте две переменные `first` и `second` (изначально `None`) для решения за `O(n)` без сортировки.",
+      en: "Track `first = None` and `second = None` in one pass instead of sorting.",
+    },
+    {
+      uz: "`x > first` bo'lsa `second = first; first = x`, aks holda `x != first` va `(second is None or x > second)` bo'lsa `second = x`.",
+      ru: "Если `x > first`, обновите `second = first; first = x`; иначе при `x != first` и `x > second` обновите `second = x`.",
+      en: "If `first is None or x > first`, shift `second = first; first = x`; else if `x != first` and `(second is None or x > second)`, set `second = x`.",
+    },
+  ],
+  "majority-vote-candidate": [
+    {
+      uz: "Har xil ikki ovozni o'zaro bekor qilsak ham, yarmidan ko'p uchraydigan nomzod oxirida baribir omon qoladi.",
+      ru: "Если попарно сокращать разные голоса, кандидат с большинством всегда останется последним.",
+      en: "Canceling pairs of distinct votes leaves the strict-majority candidate standing at the end.",
+    },
+    {
+      uz: "Boyer-Moore algoritmida `candidate` va `count = 0` o'zgaruvchilarini ushlab turing.",
+      ru: "Используйте алгоритм Бойера-Мура с переменными `candidate` и `count = 0`.",
+      en: "Maintain a `candidate` and a running `count = 0` (Boyer-Moore majority vote).",
+    },
+    {
+      uz: "`count == 0` bo'lsa `candidate = x` deb belgilang; so'ng `count += 1 if x == candidate else -1`.",
+      ru: "Когда `count == 0`, задайте `candidate = x`; затем обновите `count += 1 if x == candidate else -1`.",
+      en: "Whenever `count == 0`, adopt `candidate = x`; then update `count += 1 if x == candidate else -1`.",
+    },
+  ],
+  "max-single-trade-profit": [
+    {
+      uz: "Sotish kuni har doim sotib olish kunidan keyin bo'lishi kerak — shuning uchun chapdan o'ngga yurishda shu kungacha bo'lgan minimal narxni bilish kifoya.",
+      ru: "Продажа возможна только после покупки, поэтому достаточно знать минимальную цену до текущего дня.",
+      en: "You must buy before you sell, so at each day you only need the lowest price seen so far.",
+    },
+    {
+      uz: "`min_price` va `best_profit = 0` ni saqlang.",
+      ru: "Поддерживайте `min_price` и `best_profit = 0`.",
+      en: "Track `min_price` and `best_profit = 0` in a single pass.",
+    },
+    {
+      uz: "Har bir `price` uchun avval `best_profit = max(best_profit, price - min_price)`, keyin `min_price = min(min_price, price)` ni yangilang.",
+      ru: "Для каждой цены обновляйте `best_profit = max(best_profit, price - min_price)` и `min_price = min(min_price, price)`.",
+      en: "For each price, update `best_profit = max(best_profit, price - min_price)` and `min_price = min(min_price, price)`.",
+    },
+  ],
+  "merge-sorted-ledgers": [
+    {
+      uz: "Ikkala ro'yxat allaqachon saralangan, shuning uchun `sorted(a + b)` o'rniga ikki ko'rsatkich bilan `O(n + m)` da birlashtirish mumkin.",
+      ru: "Оба списка уже отсортированы — используйте два указателя для слияния за `O(n + m)` вместо полной сортировки.",
+      en: "Since both lists are sorted, two pointers merge them in `O(n + m)` without calling `sorted`.",
+    },
+    {
+      uz: "`i = j = 0` dan boshlab `a[i]` va `b[j]` dan kichigini natijaga qo'shing va tegishli ko'rsatkichni oshiring.",
+      ru: "С индексами `i = j = 0` добавляйте меньший из `a[i]` и `b[j]` и сдвигайте нужный указатель.",
+      en: "Compare `a[i]` and `b[j]`, append the smaller one, and advance that pointer.",
+    },
+    {
+      uz: "Sikl tugagach qolgan elementlarni `out.extend(a[i:])` va `out.extend(b[j:])` bilan qo'shing.",
+      ru: "После цикла допишите остатки через `out.extend(a[i:])` и `out.extend(b[j:])`.",
+      en: "After the loop finishes, extend the result with `a[i:]` and `b[j:]`.",
+    },
+  ],
+  "rotate-grid-clockwise": [
+    {
+      uz: "Soat strelkasi bo'ylab `90°` burish ikkita sodda amalga bo'linadi: transponirlash va qatorlarni teskari qilish.",
+      ru: "Поворот на `90°` по часовой стрелке равен транспонированию матрицы с последующим разворотом каждой строки.",
+      en: "A `90°` clockwise rotation decomposes into two steps: transpose, then reverse each row.",
+    },
+    {
+      uz: "Transponirlashda `matrix[r][c]` element `matrix[c][r]` ga o'tadi.",
+      ru: "При транспонировании элемент `matrix[r][c]` переходит в `matrix[c][r]`.",
+      en: "Transposing swaps row and column positions: `(r, c) -> (c, r)`.",
+    },
+    {
+      uz: "Har bir qatorni `row[::-1]` (yoki `row.reverse()`) bilan teskari qiling; bo'sh matritsaga `[]` qaytaring.",
+      ru: "Разверните каждую строку через `row[::-1]`; для пустой матрицы верните `[]`.",
+      en: "Reverse each transposed row; return `[]` if `matrix` is empty.",
+    },
+  ],
+  "next-lex-arrangement": [
+    {
+      uz: "O'ngdan chapga yurib, `nums[i] < nums[i + 1]` bo'lgan birinchi pasayish nuqtasini (`pivot`) toping.",
+      ru: "Идите справа налево и найдите первую точку убывания `nums[i] < nums[i + 1]` (`pivot`).",
+      en: "Scan from the right to find the first pivot index `i` where `nums[i] < nums[i + 1]`.",
+    },
+    {
+      uz: "Agar bunday indeks topilmasa, ro'yxat eng katta tartibda — uni to'liq teskari aylantiring.",
+      ru: "Если такого индекса нет, массив уже максимален — просто разверните его целиком.",
+      en: "If no pivot exists, the entire list is descending; reverse it and return.",
+    },
+    {
+      uz: "O'ng tomondan `nums[i]` dan katta eng kichik elementni topib `nums[i]` bilan almashtiring, keyin `i + 1` dan oxirigacha teskari aylantiring.",
+      ru: "Справа найдите элемент, чуть больший `nums[i]`, поменяйте местами, затем разверните суффикс `i + 1..`.",
+      en: "Swap `nums[i]` with the rightmost element strictly greater than it, then reverse the suffix starting at `i + 1`.",
+    },
+  ],
+  "insert-maintenance-window": [
+    {
+      uz: "Natijani uch bosqichda yig'ish juda oson: yangi oraliqdan oldin tugaydiganlar, kesishuvchilar va undan keyin boshlanadiganlar.",
+      ru: "Проще всего разделить процесс на три части: интервалы до нового, пересекающиеся и интервалы после.",
+      en: "Split the single scan into three clean phases: strictly before, overlapping, and strictly after `new_interval`.",
+    },
+    {
+      uz: "`end < ns` bo'lsa o'zgartirmay qo'shing; `start > ne` bo'lsa yangi oraliqni qo'yib qolganini qo'shing.",
+      ru: "Если `end < ns`, добавьте как есть; при `start > ne` вставьте объединённый интервал и допишите хвост.",
+      en: "While `end < ns`, append directly; while `start <= ne`, expand `ns = min(ns, start)` and `ne = max(ne, end)`.",
+    },
+    {
+      uz: "Sikl oxirida `[ns, ne]` ni qo'shib, qolgan kesishmaydigan oraliqlarni `extend` qiling.",
+      ru: "После слияния добавьте `[ns, ne]` и оставшиеся интервалы справа.",
+      en: "Append the merged `[ns, ne]` and then append all remaining intervals.",
+    },
+  ],
+  "minimum-platform-peaks": [
+    {
+      uz: "Qaysi poyezd qaysi jo'nashga tegishli ekani muhim emas — faqat bir vaqtning o'zida stansiyada turgan poyezdlar soni muhim.",
+      ru: "Неважно, какое отправление к какому поезду относится — важно лишь максимальное число поездов одновременно.",
+      en: "Train identities don't matter — only the peak count of simultaneously occupied platforms matters.",
+    },
+    {
+      uz: "`arrivals` va `departures` ro'yxatlarini alohida saralab, ikkita ko'rsatkich (`i`, `j`) bilan yurib chiqing.",
+      ru: "Отсортируйте `arrivals` и `departures` по отдельности и обойдите их двумя указателями `i` и `j`.",
+      en: "Sort `arrivals` and `departures` independently and sweep with two pointers `i` and `j`.",
+    },
+    {
+      uz: "`arr[i] <= dep[j]` bo'lsa platforma band qilinadi (`cur += 1; i += 1`), aks holda bittasi bo'shaydi (`cur -= 1; j += 1`).",
+      ru: "При `arr[i] <= dep[j]` нужна новая платформа (`cur += 1; i += 1`), иначе одна освобождается (`cur -= 1; j += 1`).",
+      en: "If `arr[i] <= dep[j]`, increment `cur` and `i` (ties need separate platforms); else decrement `cur` and increment `j`.",
+    },
+  ],
+  "max-circular-gain": [
+    {
+      uz: "Eng katta doiraviy qism massiv yoki odatiy chiziqli qism massiv bo'ladi, yoki `total - eng_kichik_ichki_qism_massiv` ga teng.",
+      ru: "Максимум либо лежит внутри обычного массива, либо равен `total - минимальный_внутренний_подмассив`.",
+      en: "The best circular subarray is either a standard max subarray or `total - min_subarray` (wrapping around).",
+    },
+    {
+      uz: "Bitta o'tishda Kadane algoritmini ham `max_sum`, ham `min_sum` uchun parallel hisoblang.",
+      ru: "За один проход вычислите алгоритм Кадане одновременно для `max_sum` и `min_sum`.",
+      en: "Run Kadane's algorithm for both `max_sum` and `min_sum` in a single pass alongside `total`.",
+    },
+    {
+      uz: "Barcha sonlar manfiy bo'lsa (`max_sum < 0`), `total - min_sum` `0` (bo'sh qism) berib qo'yadi — bunday holatda `max_sum` ni qaytaring!",
+      ru: "Если все числа отрицательны (`max_sum < 0`), `total - min_sum` даст пустой подмассив (`0`) — верните `max_sum`!",
+      en: "When all numbers are negative (`max_sum < 0`), `total - min_sum` would pick an empty subarray (`0`); return `max_sum` instead.",
+    },
+  ],
+  "check-subsequence-code": [
+    {
+      uz: "Belgilar ketma-ket bo'lishi shart emas, faqat tartibi saqlanishi kerak.",
+      ru: "Символы не обязаны идти подряд, но должны сохранять исходный порядок.",
+      en: "Characters need not be adjacent, only in the same relative order.",
+    },
+    {
+      uz: "`small` uchun `i = 0` ko'rsatkichini ushlab, `full` bo'ylab yurishda mos kelganda `i` ni `1` ga oshiring.",
+      ru: "Ведите индекс `i = 0` по строке `small` и продвигайте его при каждом совпадении во время обхода `full`.",
+      en: "Maintain pointer `i = 0` into `small` and advance `i` whenever the current character of `full` matches `small[i]`.",
+    },
+    {
+      uz: "`i == len(small)` ga yetgan zahoti `True` qaytaring; sikl tugaganda `i == len(small)` natijasini qaytaring.",
+      ru: "Верните `True`, как только `i == len(small)`; после цикла проверьте `i == len(small)`.",
+      en: "Return `True` early once `i == len(small)`; otherwise check `i == len(small)` at the end.",
+    },
+  ],
+  "isomorphic-cipher-check": [
+    {
+      uz: "Faqat `a -> b` xaritasini tekshirish yetarli emas (`\"ab\"` va `\"aa\"` da ikkala belgi `'a'` ga bog'lanib qoladi).",
+      ru: "Проверки только `a -> b` недостаточно (`\"ab\"` и `\"aa\"` ошибочно совпадут).",
+      en: "Checking only `a -> b` allows two different characters in `a` to collide on the same character in `b`.",
+    },
+    {
+      uz: "Ikkala yo'nalishda ham lug'at (`ab_map` va `ba_map`) saqlang va avval `len(a) == len(b)` ekanini tekshiring.",
+      ru: "Поддерживайте два словаря (`ab_map` и `ba_map`), предварительно проверив `len(a) == len(b)`.",
+      en: "Verify `len(a) == len(b)` and maintain two maps (`ab_map` and `ba_map`) to enforce a bijection.",
+    },
+    {
+      uz: "Agar `x in ab_map` bo'lsa `ab_map[x] == y`, agar `y in ba_map` bo'lsa `ba_map[y] == x` shartlarini tekshiring.",
+      ru: "При повторе проверяйте оба направления: `ab_map[x] == y` и `ba_map[y] == x`.",
+      en: "If `x` or `y` was seen before, assert `ab_map.get(x) == y` and `ba_map.get(y) == x`.",
+    },
+  ],
+  "count-palindromic-slices": [
+    {
+      uz: "Har bir palindrom o'z markaziga ega: toq uzunlikda bitta belgi `(i, i)`, juft uzunlikda ikkita qo'shni belgi `(i, i + 1)`.",
+      ru: "У каждого палиндрома есть центр: один символ `(i, i)` для нечётной длины или пара `(i, i + 1)` для чётной.",
+      en: "Every palindrome expands from a center: `(i, i)` for odd length or `(i, i + 1)` for even length.",
+    },
+    {
+      uz: "`left >= 0 and right < len(s) and s[left] == s[right]` bo'lguncha kengaytirib, har qadamda hisoblagichni `1` ga oshiring.",
+      ru: "Расширяйте границы, пока `left >= 0 and right < len(s) and s[left] == s[right]`, увеличивая счётчик на каждом шаге.",
+      en: "Expand outward while `left >= 0 and right < len(s) and s[left] == s[right]`, adding `1` per expansion.",
+    },
+    {
+      uz: "Har bir `i` uchun toq va juft markazlar natijalarini jamlang — bu `O(n^2)` vaqt va `O(1)` xotirada ishlaydi.",
+      ru: "Суммируйте результаты нечётного и чётного центров для каждого `i` (`O(n^2)` времени, `O(1)` памяти).",
+      en: "Sum odd and even expansions for every index `i` (`O(n^2)` time, `O(1)` space).",
+    },
+  ],
+  "compare-version-tags": [
+    {
+      uz: "Satr sifatida solishtirish (`\"1.10\" < \"1.2\"`) xato beradi — bo'laklarni `int` ga aylantirish kerak.",
+      ru: "Сравнение строк (`\"1.10\" < \"1.2\"`) неверно — преобразуйте сегменты в числа `int`.",
+      en: "Lexicographic string comparison fails (`\"1.10\" < \"1.2\"`); parse each dot-separated part as an `int`.",
+    },
+    {
+      uz: "`a = [int(x) for x in v1.split('.')]` va `b = [int(x) for x in v2.split('.')]` ko'rinishida ajrating.",
+      ru: "Разбейте обе версии на списки целых чисел через `.split('.')` и `int(...)`.",
+      en: "Split both versions on `'.'` and convert each segment with `int(...)` (automatically stripping leading zeros).",
+    },
+    {
+      uz: "`max(len(a), len(b))` gacha yurib, qisqa ro'yxatning yetishmagan qismini `0` deb oling va birinchi farqda `-1` yoki `1` qaytaring.",
+      ru: "Пройдите до `max(len(a), len(b))`, подставляя `0` для отсутствующих сегментов, и верните `-1` или `1` при первом отличии.",
+      en: "Iterate up to `max(len(a), len(b))`, defaulting missing entries to `0`, and return `-1` or `1` at the first mismatch.",
+    },
+  ],
+  "smallest-window-covering": [
+    {
+      uz: "Sirpanuvchi oyna (`left`, `right`) va `needed` belgilari chastotasini saqlaydigan lug'atdan foydalaning.",
+      ru: "Используйте скользящее окно (`left`, `right`) и словарь частот нужных символов из `needed`.",
+      en: "Use a sliding window `(left, right)` with a frequency map tracking counts required by `needed`.",
+    },
+    {
+      uz: "`formed` o'zgaruvchisi nechta noyob belgi kerakli miqdorda yig'ilganini ko'rsatadi; `formed == len(need)` bo'lganda oyna yaroqli.",
+      ru: "Счётчик `formed` отслеживает, сколько уникальных символов набрали нужную частоту; окно валидно при `formed == len(need)`.",
+      en: "Track how many distinct required characters have met their target count (`formed == len(need)`).",
+    },
+    {
+      uz: "Oyna yaroqli bo'lganda eng qisqa natijani yangilab, `left` ni o'ngga siljitib oynani imkon qadar qisqartiring.",
+      ru: "Пока окно валидно, обновляйте лучший ответ и сужайте окно слева (`left += 1`).",
+      en: "While the window is valid, update the shortest span and shrink `left` rightward until validity breaks.",
+    },
+  ],
 };
 
 export function getProblemHints(slug: string): LocalizedText[] {
