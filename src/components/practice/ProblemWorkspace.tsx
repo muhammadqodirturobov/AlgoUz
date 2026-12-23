@@ -32,7 +32,7 @@ import { useI18n } from "@/lib/I18nProvider";
 import { InlineCodeText } from "@/components/ui/primitives";
 import { getDsaLesson } from "@/lib/dsa/lessons";
 import { getProblemGuide } from "@/lib/practice/guides";
-import { getProblemHints } from "@/lib/practice/hints";
+import { loadHintsForProblem } from "@/lib/practice/hints/loader";
 import {
   hasStudyGuideCategory,
   loadStudyGuideForProblem,
@@ -43,6 +43,7 @@ import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
 import type {
   Difficulty,
   JudgeWorkerState,
+  LocalizedText,
   PracticeProblem,
 } from "@/lib/practice/types";
 
@@ -89,9 +90,34 @@ export default function ProblemWorkspace({
   const [code, setCode] = useState(problem.starterCode);
   const [activeTab, setActiveTab] = useState<LeftTab>("problem");
   const [studyGuide, setStudyGuide] = useState<ProblemStudyGuide | null>(null);
+  const [hintsState, setHintsState] = useState<{
+    slug: string;
+    hints: LocalizedText[];
+  }>({ slug: "", hints: [] });
   const [draftSavedNotice, setDraftSavedNotice] = useState(false);
   const [activeStep, setActiveStep] = useState<ActiveStepSnapshot | null>(null);
   const hydratedSlugRef = useRef<string | null>(null);
+
+  const currentHints =
+    hintsState.slug === problem.slug ? hintsState.hints : [];
+
+  useEffect(() => {
+    let cancelled = false;
+    loadHintsForProblem(problem.category, problem.slug)
+      .then((loaded) => {
+        if (!cancelled) {
+          setHintsState({ slug: problem.slug, hints: loaded });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setHintsState({ slug: problem.slug, hints: [] });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [problem.category, problem.slug]);
 
   useEffect(() => {
     if (!supportsStudyGuide || activeTab !== "learn") return;
@@ -342,7 +368,7 @@ export default function ProblemWorkspace({
 
                 <ProgressiveHintsPanel
                   key={problem.slug}
-                  hints={getProblemHints(problem.slug)}
+                  hints={currentHints}
                 />
 
                 <section className="rounded-lg border border-[#252c37] bg-[#141920] p-5">
@@ -478,7 +504,7 @@ export default function ProblemWorkspace({
             {activeTab === "learn" && !guide && studyGuide && (
               <ProblemStudyGuideView
                 guide={studyGuide}
-                hints={getProblemHints(problem.slug)}
+                hints={currentHints}
                 onLoadCode={handleLoadCodeIntoEditor}
               />
             )}

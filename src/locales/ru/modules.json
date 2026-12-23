@@ -330,6 +330,12 @@
       "solve": "Решить"
     },
     "emptyState": "Задачи по вашему запросу или фильтру не найдены.",
+    "resetFilters": "Сбросить фильтры",
+    "pagination": {
+      "showing": "Показано {{shown}} из {{total}}",
+      "showMore": "Показать ещё (+{{count}})",
+      "showAll": "Показать все"
+    },
     "workspace": {
       "backToCatalog": "Назад к каталогу задач",
       "statement": "Условие задачи",

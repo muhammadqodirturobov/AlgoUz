@@ -50,6 +50,8 @@ const DIFFICULTY_DOT_STYLES: Record<Difficulty, string> = {
   hard: "bg-rose-500",
 };
 
+const PAGE_SIZE = 25;
+
 export default function PracticeCatalog() {
   const { t } = useTranslation("modules");
   const { lang } = useI18n();
@@ -67,6 +69,21 @@ export default function PracticeCatalog() {
   const [status, setStatus] = useState<
     "all" | "solved" | "attempted" | "unsolved"
   >("all");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const hasActiveFilters =
+    search.trim() !== "" ||
+    difficulty !== "all" ||
+    category !== "all" ||
+    status !== "all";
+
+  const resetFilters = () => {
+    setSearch("");
+    setDifficulty("all");
+    setCategory("all");
+    setStatus("all");
+    setVisibleCount(PAGE_SIZE);
+  };
 
   const stats = useMemo(() => {
     let solved = 0;
@@ -106,6 +123,16 @@ export default function PracticeCatalog() {
       return true;
     });
   }, [search, difficulty, category, status, progress, lang, t]);
+
+  const visibleProblems = useMemo(
+    () => filteredProblems.slice(0, visibleCount),
+    [filteredProblems, visibleCount]
+  );
+  const remainingCount = Math.max(
+    0,
+    filteredProblems.length - visibleProblems.length
+  );
+  const nextBatchCount = Math.min(PAGE_SIZE, remainingCount);
 
   return (
     <div className="space-y-4 pb-16 sm:space-y-6 sm:pb-10">
@@ -188,7 +215,10 @@ export default function PracticeCatalog() {
           <Input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setVisibleCount(PAGE_SIZE);
+            }}
             placeholder={t("practiceLab.searchPlaceholder")}
             aria-label={t("practiceLab.searchPlaceholder")}
             className="pl-8 text-xs"
@@ -198,7 +228,10 @@ export default function PracticeCatalog() {
         <div className="relative min-w-0">
           <select
             value={difficulty}
-            onChange={(e) => setDifficulty(e.target.value as Difficulty | "all")}
+            onChange={(e) => {
+              setDifficulty(e.target.value as Difficulty | "all");
+              setVisibleCount(PAGE_SIZE);
+            }}
             aria-label={t("practiceLab.table.difficulty")}
             className="h-9 w-full min-w-0 appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-7 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
           >
@@ -216,9 +249,10 @@ export default function PracticeCatalog() {
         <div className="relative min-w-0">
           <select
             value={category}
-            onChange={(e) =>
-              setCategory(e.target.value as ProblemCategory | "all")
-            }
+            onChange={(e) => {
+              setCategory(e.target.value as ProblemCategory | "all");
+              setVisibleCount(PAGE_SIZE);
+            }}
             aria-label={t("practiceLab.table.category")}
             className="h-9 w-full min-w-0 appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-7 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
           >
@@ -238,11 +272,12 @@ export default function PracticeCatalog() {
         <div className="relative col-span-2 min-w-0 sm:col-span-1">
           <select
             value={status}
-            onChange={(e) =>
+            onChange={(e) => {
               setStatus(
                 e.target.value as "all" | "solved" | "attempted" | "unsolved"
-              )
-            }
+              );
+              setVisibleCount(PAGE_SIZE);
+            }}
             aria-label={t("practiceLab.table.status")}
             className="h-9 w-full min-w-0 appearance-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] pl-3 pr-7 text-xs text-[var(--text-primary)] outline-none transition-colors hover:border-[var(--accent-border)] focus:border-[var(--accent)]"
           >
@@ -264,8 +299,17 @@ export default function PracticeCatalog() {
 
       {/* Problem Table (Desktop) & Cards (Mobile) */}
       {filteredProblems.length === 0 ? (
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-12 text-center text-sm text-[var(--text-secondary)] sm:rounded-lg">
-          {t("practiceLab.emptyState")}
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-12 text-center text-sm text-[var(--text-secondary)] sm:rounded-lg">
+          <p>{t("practiceLab.emptyState")}</p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex min-h-[34px] items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent-text)] sm:rounded-md"
+            >
+              {t("practiceLab.resetFilters")}
+            </button>
+          )}
         </div>
       ) : (
         <>
@@ -290,7 +334,7 @@ export default function PracticeCatalog() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#242933]">
-                {filteredProblems.map((p) => {
+                {visibleProblems.map((p) => {
                   const entry = progress[p.slug];
                   const isSolved = Boolean(entry?.solved);
                   const isAttempted = Boolean(
@@ -358,7 +402,7 @@ export default function PracticeCatalog() {
 
           {/* Mobile Cards */}
           <div className="space-y-2.5 md:hidden">
-            {filteredProblems.map((p) => {
+            {visibleProblems.map((p) => {
               const entry = progress[p.slug];
               const isSolved = Boolean(entry?.solved);
               const isAttempted = Boolean(
@@ -422,6 +466,36 @@ export default function PracticeCatalog() {
                 </Link>
               );
             })}
+          </div>
+
+          {/* Compact Pagination Footer */}
+          <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:flex-row sm:rounded-lg">
+            <span className="font-mono text-[var(--text-secondary)]">
+              {t("practiceLab.pagination.showing", {
+                shown: visibleProblems.length,
+                total: filteredProblems.length,
+              })}
+            </span>
+            {remainingCount > 0 && (
+              <div className="flex w-full flex-wrap items-center justify-center gap-2 sm:w-auto sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                  className="inline-flex min-h-[36px] flex-1 items-center justify-center whitespace-nowrap rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/20 sm:min-h-[32px] sm:flex-none sm:rounded-md sm:py-1.5"
+                >
+                  {t("practiceLab.pagination.showMore", {
+                    count: nextBatchCount,
+                  })}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredProblems.length)}
+                  className="inline-flex min-h-[36px] items-center justify-center whitespace-nowrap rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-sunken)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent-border)] hover:text-[var(--text-primary)] sm:min-h-[32px] sm:rounded-md sm:py-1.5"
+                >
+                  {t("practiceLab.pagination.showAll")}
+                </button>
+              </div>
+            )}
           </div>
         </>
       )}

@@ -330,6 +330,12 @@
       "solve": "Solve"
     },
     "emptyState": "No problems match your search or filter criteria.",
+    "resetFilters": "Reset filters",
+    "pagination": {
+      "showing": "Showing {{shown}} of {{total}}",
+      "showMore": "Show more (+{{count}})",
+      "showAll": "Show all"
+    },
     "workspace": {
       "backToCatalog": "Back to Problem Catalog",
       "statement": "Problem Statement",

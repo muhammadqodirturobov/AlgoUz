@@ -18,7 +18,15 @@ import { GRAPHS_PROBLEMS } from "../src/lib/practice/problems/graphs.ts";
 import { GREEDY_BACKTRACKING_PROBLEMS } from "../src/lib/practice/problems/greedyBacktracking.ts";
 import { DP_PROBLEMS } from "../src/lib/practice/problems/dp.ts";
 import { PRACTICE_CATALOG, PRACTICE_PROBLEM_COUNT } from "../src/lib/practice/catalog.ts";
-import { PROBLEM_HINTS } from "../src/lib/practice/hints.ts";
+import { ARRAYS_HINTS } from "../src/lib/practice/hints/arrays.ts";
+import { STRINGS_HINTS } from "../src/lib/practice/hints/strings.ts";
+import { HASHING_HINTS } from "../src/lib/practice/hints/hashing.ts";
+import { TWO_POINTERS_HINTS } from "../src/lib/practice/hints/twoPointers.ts";
+import { SLIDING_WINDOW_HINTS } from "../src/lib/practice/hints/slidingWindow.ts";
+import { BINARY_SEARCH_HINTS } from "../src/lib/practice/hints/binarySearch.ts";
+import { LINKED_LIST_HINTS } from "../src/lib/practice/hints/linkedList.ts";
+import { STACK_HINTS } from "../src/lib/practice/hints/stack.ts";
+import { DP_HINTS } from "../src/lib/practice/hints/dp.ts";
 import { PROBLEM_GUIDES, buildTwoSumTrace } from "../src/lib/practice/guides.ts";
 import { ARRAYS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/arrays.ts";
 import { STRINGS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/strings.ts";
@@ -552,10 +560,41 @@ test("All modular Batch 1+ study guides are localized, judge-verified, and free 
   });
 });
 
-test("All catalog practice problems have 2-3 progressive hints in uz, ru, and en", () => {
-  assert.ok(PRACTICE_PROBLEMS.length >= 31);
+const HINTS_BY_CATEGORY = {
+  arrays: ARRAYS_HINTS,
+  strings: STRINGS_HINTS,
+  hashing: HASHING_HINTS,
+  twoPointers: TWO_POINTERS_HINTS,
+  slidingWindow: SLIDING_WINDOW_HINTS,
+  binarySearch: BINARY_SEARCH_HINTS,
+  linkedList: LINKED_LIST_HINTS,
+  stack: STACK_HINTS,
+  dp: DP_HINTS,
+};
+
+test("All modular per-topic hints cover every catalog problem in uz, ru, and en without markdown markers", () => {
+  assert.ok(PRACTICE_PROBLEMS.length >= 71);
+  const catalogBySlug = new Map(PRACTICE_PROBLEMS.map((p) => [p.slug, p]));
+  const seenSlugs = new Set();
+
+  for (const [category, map] of Object.entries(HINTS_BY_CATEGORY)) {
+    for (const slug of Object.keys(map)) {
+      const problem = catalogBySlug.get(slug);
+      assert.ok(problem, `Orphaned hint slug "${slug}" in hints/${category}.ts`);
+      assert.equal(
+        problem.category,
+        category,
+        `Hint "${slug}" is in hints/${category}.ts but problem category is "${problem.category}"`
+      );
+      assert.ok(!seenSlugs.has(slug), `Duplicate hint slug "${slug}" across topic modules`);
+      seenSlugs.add(slug);
+    }
+  }
+
   for (const problem of PRACTICE_PROBLEMS) {
-    const hints = PROBLEM_HINTS[problem.slug];
+    const categoryHints = HINTS_BY_CATEGORY[problem.category];
+    assert.ok(categoryHints, `Missing hints module for category "${problem.category}"`);
+    const hints = categoryHints[problem.slug];
     assert.ok(Array.isArray(hints), `Missing hints array for ${problem.slug}`);
     assert.ok(
       hints.length >= 2 && hints.length <= 3,
@@ -567,7 +606,17 @@ test("All catalog practice problems have 2-3 progressive hints in uz, ru, and en
           typeof hint[lang] === "string" && hint[lang].trim().length > 10,
           `Hint #${idx + 1} for ${problem.slug} missing ${lang} text`
         );
+        assert.ok(
+          !hint[lang].includes("**"),
+          `Hint #${idx + 1} for ${problem.slug} (${lang}) contains literal "**" markdown marker`
+        );
       }
     }
   }
+
+  assert.equal(
+    seenSlugs.size,
+    PRACTICE_PROBLEMS.length,
+    `Hint count (${seenSlugs.size}) does not match catalog size (${PRACTICE_PROBLEMS.length})`
+  );
 });

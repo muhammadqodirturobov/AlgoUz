@@ -330,6 +330,12 @@
       "solve": "Yechish"
     },
     "emptyState": "Qidiruv yoki filtr shartlariga mos masala topilmadi.",
+    "resetFilters": "Filtrlarni tozalash",
+    "pagination": {
+      "showing": "{{total}} tadan {{shown}} tasi ko'rsatilmoqda",
+      "showMore": "Yana ko'rsatish (+{{count}})",
+      "showAll": "Barchasini ko'rsatish"
+    },
     "workspace": {
       "backToCatalog": "Masalalar ro'yxatiga qaytish",
       "statement": "Masala sharti",
