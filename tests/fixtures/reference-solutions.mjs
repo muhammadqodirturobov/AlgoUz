@@ -660,6 +660,291 @@ def count_four_sum_zero(a, b, c, d):
             total += ab_sums.get(-(z + w), 0)
     return total
 `,
+  "sorted-pair-target": `
+def sorted_two_sum(nums, target):
+    left, right = 0, len(nums) - 1
+    while left < right:
+        s = nums[left] + nums[right]
+        if s == target:
+            return [left, right]
+        if s < target:
+            left += 1
+        else:
+            right -= 1
+    return []
+`,
+  "deduplicate-sorted-length": `
+def unique_sorted_count(nums):
+    if not nums:
+        return 0
+    write = 0
+    for read in range(1, len(nums)):
+        if nums[read] != nums[read - 1]:
+            write += 1
+    return write + 1
+`,
+  "sorted-squares-array": `
+def sorted_squares(nums):
+    n = len(nums)
+    out = [0] * n
+    left, right = 0, n - 1
+    pos = n - 1
+    while left <= right:
+        ls = nums[left] * nums[left]
+        rs = nums[right] * nums[right]
+        if ls >= rs:
+            out[pos] = ls
+            left += 1
+        else:
+            out[pos] = rs
+            right -= 1
+        pos -= 1
+    return out
+`,
+  "max-water-basin": `
+def max_water_area(heights):
+    left, right = 0, len(heights) - 1
+    best = 0
+    while left < right:
+        h = heights[left] if heights[left] < heights[right] else heights[right]
+        area = h * (right - left)
+        if area > best:
+            best = area
+        if heights[left] < heights[right]:
+            left += 1
+        else:
+            right -= 1
+    return best
+`,
+  "partition-three-colors": `
+def sort_three_zones(codes):
+    arr = list(codes)
+    low = mid = 0
+    high = len(arr) - 1
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+`,
+  "count-unique-triplets-zero": `
+def three_sum_zero_triplets(nums):
+    arr = sorted(nums)
+    n = len(arr)
+    out = []
+    for i in range(n - 2):
+        if arr[i] > 0:
+            break
+        if i > 0 and arr[i] == arr[i - 1]:
+            continue
+        left, right = i + 1, n - 1
+        while left < right:
+            s = arr[i] + arr[left] + arr[right]
+            if s < 0:
+                left += 1
+            elif s > 0:
+                right -= 1
+            else:
+                out.append([arr[i], arr[left], arr[right]])
+                left += 1
+                right -= 1
+                while left < right and arr[left] == arr[left - 1]:
+                    left += 1
+                while left < right and arr[right] == arr[right + 1]:
+                    right -= 1
+    return out
+`,
+  "rainwater-trapped-units": `
+def trap_rainwater(heights):
+    if len(heights) < 3:
+        return 0
+    left, right = 0, len(heights) - 1
+    lmax = rmax = water = 0
+    while left < right:
+        if heights[left] <= heights[right]:
+            if heights[left] >= lmax:
+                lmax = heights[left]
+            else:
+                water += lmax - heights[left]
+            left += 1
+        else:
+            if heights[right] >= rmax:
+                rmax = heights[right]
+            else:
+                water += rmax - heights[right]
+            right -= 1
+    return water
+`,
+  "closest-triplet-sum": `
+def three_sum_closest_val(nums, target):
+    arr = sorted(nums)
+    n = len(arr)
+    best = arr[0] + arr[1] + arr[2]
+    for i in range(n - 2):
+        left, right = i + 1, n - 1
+        while left < right:
+            s = arr[i] + arr[left] + arr[right]
+            if s == target:
+                return target
+            if (abs(s - target), s) < (abs(best - target), best):
+                best = s
+            if s < target:
+                left += 1
+            else:
+                right -= 1
+    return best
+`,
+  "max-window-sum-k": `
+def max_sum_window(nums, k):
+    if k <= 0 or k > len(nums):
+        return 0
+    cur = best = sum(nums[:k])
+    for i in range(k, len(nums)):
+        cur += nums[i] - nums[i - k]
+        if cur > best:
+            best = cur
+    return best
+`,
+  "count-threshold-windows": `
+def count_avg_at_least(nums, k, threshold):
+    if k <= 0 or k > len(nums):
+        return 0
+    target = threshold * k
+    cur = sum(nums[:k])
+    count = 1 if cur >= target else 0
+    for i in range(k, len(nums)):
+        cur += nums[i] - nums[i - k]
+        if cur >= target:
+            count += 1
+    return count
+`,
+  "max-vowels-in-window": `
+def max_vowels_window(s, k):
+    if k <= 0 or k > len(s):
+        return 0
+    vowels = set("aeiouAEIOU")
+    cur = best = sum(1 for ch in s[:k] if ch in vowels)
+    for i in range(k, len(s)):
+        if s[i] in vowels:
+            cur += 1
+        if s[i - k] in vowels:
+            cur -= 1
+        if cur > best:
+            best = cur
+            if best == k:
+                return best
+    return best
+`,
+  "min-subarray-sum-ge": `
+def min_length_subarray_sum(nums, target):
+    left = cur = 0
+    n = len(nums)
+    best = n + 1
+    for right, x in enumerate(nums):
+        cur += x
+        while cur >= target:
+            if right - left + 1 < best:
+                best = right - left + 1
+            cur -= nums[left]
+            left += 1
+    return 0 if best > n else best
+`,
+  "max-consecutive-ones-flips": `
+def longest_ones_with_flips(bits, k):
+    left = zeros = best = 0
+    for right, b in enumerate(bits):
+        if b == 0:
+            zeros += 1
+        while zeros > k:
+            if bits[left] == 0:
+                zeros -= 1
+            left += 1
+        if right - left + 1 > best:
+            best = right - left + 1
+    return best
+`,
+  "longest-k-distinct-chars": `
+def longest_k_distinct(s, k):
+    if k <= 0 or not s:
+        return 0
+    freq = {}
+    left = best = 0
+    for right, ch in enumerate(s):
+        freq[ch] = freq.get(ch, 0) + 1
+        while len(freq) > k:
+            lch = s[left]
+            freq[lch] -= 1
+            if freq[lch] == 0:
+                del freq[lch]
+            left += 1
+        if right - left + 1 > best:
+            best = right - left + 1
+    return best
+`,
+  "has-anagram-window": `
+def contains_permutation(pattern, text):
+    m, n = len(pattern), len(text)
+    if m == 0:
+        return True
+    if m > n:
+        return False
+    need = [0] * 26
+    win = [0] * 26
+    base = ord("a")
+    for i in range(m):
+        need[ord(pattern[i]) - base] += 1
+        win[ord(text[i]) - base] += 1
+    if need == win:
+        return True
+    for i in range(m, n):
+        win[ord(text[i]) - base] += 1
+        win[ord(text[i - m]) - base] -= 1
+        if need == win:
+            return True
+    return False
+`,
+  "sliding-window-maximums": `
+from collections import deque
+def window_maximums(nums, k):
+    if k <= 0 or k > len(nums):
+        return []
+    dq = deque()
+    out = []
+    for i, x in enumerate(nums):
+        while dq and dq[0] <= i - k:
+            dq.popleft()
+        while dq and nums[dq[-1]] <= x:
+            dq.pop()
+        dq.append(i)
+        if i >= k - 1:
+            out.append(nums[dq[0]])
+    return out
+`,
+  "subarrays-exactly-k-distinct": `
+def count_exact_k_distinct(nums, k):
+    if k <= 0 or not nums:
+        return 0
+    def at_most(limit):
+        freq = {}
+        left = total = 0
+        for right, x in enumerate(nums):
+            freq[x] = freq.get(x, 0) + 1
+            while len(freq) > limit:
+                lx = nums[left]
+                freq[lx] -= 1
+                if freq[lx] == 0:
+                    del freq[lx]
+                left += 1
+            total += right - left + 1
+        return total
+    return at_most(k) - at_most(k - 1)
+`,
 };
 
 /**
@@ -960,6 +1245,104 @@ def count_distinct_k_diff_pairs(nums, k):
 def count_four_sum_zero(a, b, c, d):
     ab = {x + y for x in a for y in b}
     return sum(1 for z in c for w in d if -(z + w) in ab)
+`,
+  },
+  {
+    slug: "partition-three-colors",
+    label: "Advances mid after swapping with high, skipping unexamined values",
+    code: `
+def sort_three_zones(codes):
+    arr = list(codes)
+    low = mid = 0
+    high = len(arr) - 1
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+            mid += 1
+    return arr
+`,
+  },
+  {
+    slug: "max-window-sum-k",
+    label: "Initializes best = 0, failing all-negative windows",
+    code: `
+def max_sum_window(nums, k):
+    if k <= 0 or k > len(nums):
+        return 0
+    cur = sum(nums[:k])
+    best = 0
+    for i in range(k, len(nums)):
+        cur += nums[i] - nums[i - k]
+        best = max(best, cur)
+    return best
+`,
+  },
+  {
+    slug: "longest-k-distinct-chars",
+    label: "Leaves zero-count keys in freq map, breaking len(freq)",
+    code: `
+def longest_k_distinct(s, k):
+    if k <= 0:
+        return 0
+    freq = {}
+    left = best = 0
+    for right, ch in enumerate(s):
+        freq[ch] = freq.get(ch, 0) + 1
+        while len(freq) > k and left <= right:
+            freq[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+`,
+  },
+  {
+    slug: "closest-triplet-sum",
+    label: "Picks larger sum on tie instead of smaller sum",
+    code: `
+def three_sum_closest_val(nums, target):
+    arr = sorted(nums)
+    best = arr[0] + arr[1] + arr[2]
+    for i in range(len(arr) - 2):
+        l, r = i + 1, len(arr) - 1
+        while l < r:
+            s = arr[i] + arr[l] + arr[r]
+            if abs(s - target) < abs(best - target) or (abs(s - target) == abs(best - target) and s > best):
+                best = s
+            if s < target:
+                l += 1
+            else:
+                r -= 1
+    return best
+`,
+  },
+  {
+    slug: "subarrays-exactly-k-distinct",
+    label: "Adds 1 instead of right - left + 1 inside at_most",
+    code: `
+def count_exact_k_distinct(nums, k):
+    if k <= 0:
+        return 0
+    def at_most(limit):
+        freq = {}
+        left = total = 0
+        for right, x in enumerate(nums):
+            freq[x] = freq.get(x, 0) + 1
+            while len(freq) > limit:
+                lx = nums[left]
+                freq[lx] -= 1
+                if freq[lx] == 0:
+                    del freq[lx]
+                left += 1
+            total += 1
+        return total
+    return at_most(k) - at_most(k - 1)
 `,
   },
 ];

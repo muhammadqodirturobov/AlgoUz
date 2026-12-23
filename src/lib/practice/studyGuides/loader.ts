@@ -32,6 +32,16 @@ export async function loadStudyGuideForProblem(
       map = mod.HASHING_STUDY_GUIDES;
       break;
     }
+    case "twoPointers": {
+      const mod = await import("./twoPointers");
+      map = mod.TWO_POINTERS_STUDY_GUIDES;
+      break;
+    }
+    case "slidingWindow": {
+      const mod = await import("./slidingWindow");
+      map = mod.SLIDING_WINDOW_STUDY_GUIDES;
+      break;
+    }
     default:
       map = {};
   }
@@ -42,6 +52,10 @@ export async function loadStudyGuideForProblem(
 
 export function hasStudyGuideCategory(category: ProblemCategory): boolean {
   return (
-    category === "arrays" || category === "strings" || category === "hashing"
+    category === "arrays" ||
+    category === "strings" ||
+    category === "hashing" ||
+    category === "twoPointers" ||
+    category === "slidingWindow"
   );
 }

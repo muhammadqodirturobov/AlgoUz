@@ -919,6 +919,91 @@ export const PROBLEM_HINTS: Record<string, LocalizedText[]> = {
       en: "For each `z in c` and `w in d`, add `ab_sums.get(-(z + w), 0)` to `total`.",
     },
   ],
+  "sorted-pair-target": [
+    { uz: "Ro'yxat saralangan bo'lgani uchun chap va o'ng uchdan boshlang (`left = 0`, `right = len(nums) - 1`).", ru: "Так как список отсортирован, начните с концов: `left = 0`, `right = len(nums) - 1`.", en: "Since `nums` is sorted, start at both ends (`left = 0`, `right = len(nums) - 1`)." },
+    { uz: "Agar `nums[left] + nums[right] < target` bo'lsa `left` ni oshiring; katta bo'lsa `right` ni kamaytiring.", ru: "Если сумма меньше `target`, сдвигайте `left += 1`; если больше — `right -= 1`.", en: "If the sum is smaller than `target`, increment `left`; if larger, decrement `right`." },
+    { uz: "Teng bo'lganda `[left, right]` ni qaytaring; `left < right` tugasa `[]` qaytaring.", ru: "При равенстве верните `[left, right]`; иначе после цикла верните `[]`.", en: "Return `[left, right]` on match, or `[]` when the pointers meet." },
+  ],
+  "deduplicate-sorted-length": [
+    { uz: "Saralangan massivda bir xil qiymatlar doim yonma-yon turadi.", ru: "В отсортированном списке дубликаты всегда стоят рядом.", en: "Equal elements are always adjacent in a sorted list." },
+    { uz: "Bo'sh ro'yxatda `0` qaytaring; aks holda `write = 0` deb boshlang.", ru: "Для пустого списка верните `0`; иначе начните с `write = 0`.", en: "Return `0` if empty; otherwise start with `write = 0`." },
+    { uz: "`read` indeks `1..n-1` oralig'ida yurib, `nums[read] != nums[read - 1]` bo'lganda `write += 1` qiling; javob `write + 1`.", ru: "При `nums[read] != nums[read - 1]` увеличивайте `write`; ответ равен `write + 1`.", en: "Increment `write` whenever `nums[read] != nums[read - 1]`, and return `write + 1`." },
+  ],
+  "sorted-squares-array": [
+    { uz: "Eng katta kvadrat har doim chap (`left`) yoki o'ng (`right`) uchda bo'ladi.", ru: "Наибольший квадрат всегда находится на одном из краёв.", en: "The largest square is always at either `left` or `right`." },
+    { uz: "`out = [0] * len(nums)` ochib, `pos = n - 1` dan orqaga qarab to'ldiring.", ru: "Создайте `out = [0] * len(nums)` и заполняйте с конца (`pos = n - 1`).", en: "Allocate `out = [0] * len(nums)` and fill backwards from `pos = n - 1`." },
+    { uz: "`left <= right` sharti bilan kattaroq kvadratni joylab tegishli ko'rsatkichni suring.", ru: "Пока `left <= right`, ставьте больший квадрат и сдвигайте его указатель.", en: "While `left <= right`, place the larger square at `out[pos]` and step that pointer inward." },
+  ],
+  "max-water-basin": [
+    { uz: "Maydonni ikki ustundan pastrog'i cheklaydi: `min(heights[left], heights[right]) * (right - left)`.", ru: "Площадь ограничена меньшей стенкой: `min(heights[left], heights[right]) * (right - left)`.", en: "Area is limited by the shorter wall: `min(heights[left], heights[right]) * (right - left)`." },
+    { uz: "Kenglik kamayganda natija faqat pastroq devorni ichkariga surganda oshishi mumkin.", ru: "Улучшить площадь можно, только сдвинув более низкую границу.", en: "Only moving the shorter wall inward can potentially improve the area." },
+    { uz: "Har qadamda `best` ni yangilab, `heights[left] < heights[right]` bo'lsa `left += 1`, aks holda `right -= 1`.", ru: "Обновляйте `best` и двигайте более низкий край к центру.", en: "Update `best`, then move `left += 1` if `heights[left] < heights[right]`, else `right -= 1`." },
+  ],
+  "partition-three-colors": [
+    { uz: "Uchta ko'rsatkich saqlang: `low` (`0` lar chegarasi), `mid` (joriy), `high` (`2` lar chegarasi).", ru: "Заведите три указателя: `low` (граница нулей), `mid` (текущий), `high` (граница двоек).", en: "Keep three pointers: `low` (0s boundary), `mid` (current), `high` (2s boundary)." },
+    { uz: "`arr[mid] == 0` bo'lsa `low` bilan almashtirib ikkalasini oshiring; `1` bo'lsa faqat `mid += 1`.", ru: "Для `0` меняйте с `low` и сдвигайте оба; для `1` сдвигайте только `mid`.", en: "On `0`, swap with `low` and advance both; on `1`, advance `mid`." },
+    { uz: "`arr[mid] == 2` bo'lsa `high` bilan almashtirib faqat `high -= 1` qiling (kelgan elementni qayta tekshiring!).", ru: "Для `2` меняйте с `high` и сдвигайте только `high -= 1`.", en: "On `2`, swap with `high` and decrement only `high` so the swapped-in item is inspected." },
+  ],
+  "count-unique-triplets-zero": [
+    { uz: "Avval ro'yxatni saralang va `i` indeksdagi birinchi elementni qotiring (`arr[i] > 0` da to'xtang).", ru: "Сначала отсортируйте массив и фиксируйте `arr[i]` (остановитесь при `arr[i] > 0`).", en: "Sort `nums` first and fix `arr[i]` (break early once `arr[i] > 0`)." },
+    { uz: "`left = i + 1`, `right = n - 1` bilan `arr[i] + arr[left] + arr[right] == 0` juftliklarini qidiring.", ru: "Запустите два указателя `left = i + 1`, `right = n - 1`.", en: "Sweep `left = i + 1` and `right = n - 1` targeting zero sum." },
+    { uz: "Takrorlanmas uchliklar uchun `i`, `left` va `right` dagi bir xil qo'shni qiymatlarni o'tkazib yuboring.", ru: "Пропускайте повторяющиеся значения для `i`, `left` и `right`.", en: "Skip duplicate adjacent values for `i`, `left`, and `right`." },
+  ],
+  "rainwater-trapped-units": [
+    { uz: "Har bir ustun ustidagi suv chap va o'ng maksimumlarning kichigiga bog'liq.", ru: "Вода над столбцом ограничена минимумом левого и правого максимумов.", en: "Water above any bar is bounded by `min(left_max, right_max) - height`." },
+    { uz: "Chap va o'ng uchdan `lmax`, `rmax` ni saqlab yurish `O(1)` xotira beradi.", ru: "Поддерживайте `lmax` и `rmax` с двух концов для `O(1)` памяти.", en: "Track `lmax` and `rmax` from both ends for `O(1)` space." },
+    { uz: "`heights[left] <= heights[right]` bo'lganda chap ustunni qayta ishlab `left += 1`, aks holda o'ngni.", ru: "Обрабатывайте сторону с меньшей высотой стены и сдвигайте её к центру.", en: "Process whichever side has the smaller bar height and advance that pointer." },
+  ],
+  "closest-triplet-sum": [
+    { uz: "Ro'yxatni saralab `best = arr[0] + arr[1] + arr[2]` deb boshlang.", ru: "Отсортируйте список и задайте `best = arr[0] + arr[1] + arr[2]`.", en: "Sort `nums` and initialize `best = arr[0] + arr[1] + arr[2]`." },
+    { uz: "Har bir `i` uchun ikki ko'rsatkich bilan `s` ni `target` ga yaqinlashtiring.", ru: "Для каждого `i` двумя указателями приближайте сумму `s` к `target`.", en: "For each `i`, sweep two pointers moving `s` closer to `target`." },
+    { uz: "Teng masofada kichikroq yig'indini tanlash uchun `(abs(s - target), s) < (abs(best - target), best)` dan foydalaning.", ru: "Сравнивайте кортежи `(abs(s - target), s)` для выбора меньшей суммы при равенстве.", en: "Compare `(abs(s - target), s)` tuples to enforce the smaller-sum tie-break." },
+  ],
+  "max-window-sum-k": [
+    { uz: "`k <= 0` yoki `k > len(nums)` bo'lganda `0` qaytaring.", ru: "При `k <= 0` или `k > len(nums)` верните `0`.", en: "Return `0` if `k <= 0` or `k > len(nums)`." },
+    { uz: "Birinchi oyna yig'indisini `cur = best = sum(nums[:k])` deb hisoblang.", ru: "Начните с `cur = best = sum(nums[:k])`.", en: "Start with `cur = best = sum(nums[:k])`." },
+    { uz: "Har qadamda `cur += nums[i] - nums[i - k]` qilib `best` ni yangilang.", ru: "На каждом шаге обновляйте `cur += nums[i] - nums[i - k]` и `best`.", en: "Slide via `cur += nums[i] - nums[i - k]` and update `best`." },
+  ],
+  "count-threshold-windows": [
+    { uz: "Kasr bo'lish o'rniga `target = threshold * k` butun sonli chegaradan foydalaning.", ru: "Вместо деления используйте целочисленный порог `target = threshold * k`.", en: "Avoid floats by comparing the window sum directly to `target = threshold * k`." },
+    { uz: "Birinchi oynani ham tekshirib `count` ni `1` yoki `0` dan boshlang.", ru: "Обязательно проверьте первое окно `[0..k-1]`.", en: "Initialize `count` based on whether the first window meets `target`." },
+    { uz: "Oynani `cur += nums[i] - nums[i - k]` bilan siljitib `cur >= target` larni sanang.", ru: "Сдвигайте окно `cur += nums[i] - nums[i - k]` и считайте `cur >= target`.", en: "Slide `cur += nums[i] - nums[i - k]` and count windows with `cur >= target`." },
+  ],
+  "max-vowels-in-window": [
+    { uz: "Unli harflarni katta va kichik registr bilan `set(\"aeiouAEIOU\")` da saqlang.", ru: "Храните гласные обоих регистров в `set(\"aeiouAEIOU\")`.", en: "Store both cases in `set(\"aeiouAEIOU\")` for `O(1)` checks." },
+    { uz: "Oynaga kirgan belgi unli bo'lsa `+1`, chiqqan belgi unli bo'lsa `-1` qiling.", ru: "Добавляйте `1` за входящую гласную и вычитайте `1` за выходящую.", en: "Add `1` if the entering character is a vowel; subtract `1` if the leaving one is." },
+    { uz: "`best == k` ga yetganda darhol qaytarishingiz mumkin.", ru: "При достижении `best == k` можно вернуть ответ досрочно.", en: "Exit early as soon as `best == k`." },
+  ],
+  "min-subarray-sum-ge": [
+    { uz: "Barcha sonlar musbat bo'lgani uchun oynani o'ngga kengaytirish yig'indini oshiradi.", ru: "Из-за положительных чисел сумма растёт при расширении вправо.", en: "Positive numbers guarantee monotonic sums as the window expands or shrinks." },
+    { uz: "`cur >= target` bo'lganda `while` siklida eng qisqa uzunlikni yangilab `left` ni o'ngga siljiting.", ru: "Пока `cur >= target`, обновляйте минимум и двигайте `left` вправо.", en: "While `cur >= target`, update `best` and shrink `left` rightward." },
+    { uz: "Agar birorta mos oyna topilmasa `0` qaytaring.", ru: "Если ни одно окно не подошло, верните `0`.", en: "Return `0` if no window ever reached `target`." },
+  ],
+  "max-consecutive-ones-flips": [
+    { uz: "Ko'pi bilan `k` ta `0` ni o'z ichiga oladigan eng uzun oynani topish yetarli.", ru: "Найдите самое длинное окно, содержащее не более `k` нулей.", en: "Find the longest contiguous window containing at most `k` zeros." },
+    { uz: "`zeros > k` bo'lganda `while` sikli bilan `left` ni surib `zeros` ni kamaytiring.", ru: "Пока `zeros > k`, сдвигайте `left` и уменьшайте `zeros` на уходящих нулях.", en: "While `zeros > k`, decrement `zeros` if `bits[left] == 0` and advance `left`." },
+    { uz: "Har qadamda `best = max(best, right - left + 1)` ni yangilang.", ru: "Обновляйте `best = max(best, right - left + 1)` на каждом шаге.", en: "Update `best = max(best, right - left + 1)` at each `right`." },
+  ],
+  "longest-k-distinct-chars": [
+    { uz: "Oynadagi belgilar chastotasini `freq` lug'atida saqlang (`k <= 0` -> `0`).", ru: "Храните частоты символов окна в словаре `freq` (`k <= 0` -> `0`).", en: "Keep window character counts in `freq` (return `0` if `k <= 0`)." },
+    { uz: "`len(freq) > k` bo'lganda `freq[s[left]]` ni kamaytirib, `0` bo'lsa kalitni `del` qiling.", ru: "Пока `len(freq) > k`, уменьшайте частоту `s[left]` и удаляйте ключ при `0`.", en: "While `len(freq) > k`, decrement `s[left]` and delete the key if its count hits `0`." },
+    { uz: "Yaroqli oynaning `right - left + 1` uzunligidan maksimumini oling.", ru: "Обновляйте максимум по `right - left + 1`.", en: "Update `best` with `right - left + 1` after restoring validity." },
+  ],
+  "has-anagram-window": [
+    { uz: "`len(pattern) == 0` -> `True`, `len(pattern) > len(text)` -> `False`.", ru: "Пустой `pattern` -> `True`, шаблон длиннее текста -> `False`.", en: "Return `True` for empty `pattern`, `False` when `len(pattern) > len(text)`." },
+    { uz: "`26` talik `need` va `win` chastota massivlarini `pattern` uzunligidagi oynada yuriting.", ru: "Ведите два массива на `26` частот для окна длины `len(pattern)`.", en: "Maintain 26-bucket `need` and `win` frequency arrays across a window of size `len(pattern)`." },
+    { uz: "Har qadamda kiruvchi harfni `+1`, chiquvchini `-1` qilib `need == win` ni tekshiring.", ru: "При сдвиге обновляйте входящую и выходящую буквы и сравнивайте `need == win`.", en: "Increment the entering letter, decrement the leaving letter, and check `need == win`." },
+  ],
+  "sliding-window-maximums": [
+    { uz: "`collections.deque` ichida qiymatlarni emas, indekslarni kamayuvchi tartibda saqlang.", ru: "Храните в `collections.deque` индексы элементов в порядке убывания значений.", en: "Store indices (not values) in a decreasing `collections.deque`." },
+    { uz: "Oldindan oynadan chiqqan indekslarni (`dq[0] <= i - k`), orqadan `<= nums[i]` bo'lganlarni o'chiring.", ru: "Спереди удаляйте устаревшие (`dq[0] <= i - k`), сзади — меньшие или равные `nums[i]`.", en: "Pop expired front indices (`dq[0] <= i - k`) and back indices with value `<= nums[i]`." },
+    { uz: "`i >= k - 1` bo'lganda har qadamda `nums[dq[0]]` ni natijaga qo'shing.", ru: "При `i >= k - 1` добавляйте `nums[dq[0]]` в результат.", en: "Once `i >= k - 1`, append `nums[dq[0]]` for each window." },
+  ],
+  "subarrays-exactly-k-distinct": [
+    { uz: "Aynan `k` ni `at_most(k) - at_most(k - 1)` ayirmasi bilan hisoblang.", ru: "Сведите задачу к разности `at_most(k) - at_most(k - 1)`.", en: "Decompose exact `k` into `at_most(k) - at_most(k - 1)`." },
+    { uz: "`at_most(limit)` da `len(freq) > limit` bo'lguncha oynani chapdan qisqartiring.", ru: "В `at_most(limit)` сужайте окно слева, пока `len(freq) > limit`.", en: "Inside `at_most(limit)`, shrink `left` while `len(freq) > limit` (delete zero keys)." },
+    { uz: "Har bir `right` pozitsiyada `total += right - left + 1` qo'shing.", ru: "На каждой позиции `right` прибавляйте `right - left + 1`.", en: "Add `right - left + 1` valid subarrays ending at each `right`." },
+  ],
 };
 
 export function getProblemHints(slug: string): LocalizedText[] {

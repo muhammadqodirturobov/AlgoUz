@@ -23,6 +23,8 @@ import { PROBLEM_GUIDES, buildTwoSumTrace } from "../src/lib/practice/guides.ts"
 import { ARRAYS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/arrays.ts";
 import { STRINGS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/strings.ts";
 import { HASHING_STUDY_GUIDES } from "../src/lib/practice/studyGuides/hashing.ts";
+import { TWO_POINTERS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/twoPointers.ts";
+import { SLIDING_WINDOW_STUDY_GUIDES } from "../src/lib/practice/studyGuides/slidingWindow.ts";
 import {
   REFERENCE_SOLUTIONS,
   BUGGY_SOLUTIONS,
@@ -32,6 +34,8 @@ const ALL_STUDY_GUIDES = {
   ...ARRAYS_STUDY_GUIDES,
   ...STRINGS_STUDY_GUIDES,
   ...HASHING_STUDY_GUIDES,
+  ...TWO_POINTERS_STUDY_GUIDES,
+  ...SLIDING_WINDOW_STUDY_GUIDES,
 };
 
 const PRACTICE_PROBLEMS = [
