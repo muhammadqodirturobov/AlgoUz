@@ -42,6 +42,16 @@ export async function loadStudyGuideForProblem(
       map = mod.SLIDING_WINDOW_STUDY_GUIDES;
       break;
     }
+    case "binarySearch": {
+      const mod = await import("./binarySearch");
+      map = mod.BINARY_SEARCH_STUDY_GUIDES;
+      break;
+    }
+    case "stack": {
+      const mod = await import("./stack");
+      map = mod.STACK_STUDY_GUIDES;
+      break;
+    }
     default:
       map = {};
   }
@@ -56,6 +66,8 @@ export function hasStudyGuideCategory(category: ProblemCategory): boolean {
     category === "strings" ||
     category === "hashing" ||
     category === "twoPointers" ||
-    category === "slidingWindow"
+    category === "slidingWindow" ||
+    category === "binarySearch" ||
+    category === "stack"
   );
 }

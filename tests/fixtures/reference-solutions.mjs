@@ -945,6 +945,290 @@ def count_exact_k_distinct(nums, k):
         return total
     return at_most(k) - at_most(k - 1)
 `,
+  "first-last-target-span": `
+def find_target_span(nums, target):
+    def lower_bound(val):
+        lo, hi = 0, len(nums)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if nums[mid] < val:
+                lo = mid + 1
+            else:
+                hi = mid
+        return lo
+    left = lower_bound(target)
+    if left == len(nums) or nums[left] != target:
+        return [-1, -1]
+    return [left, lower_bound(target + 1) - 1]
+`,
+  "integer-floor-sqrt": `
+def floor_sqrt(n):
+    lo, hi, ans = 0, n, 0
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if mid * mid <= n:
+            ans = mid
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return ans
+`,
+  "smallest-char-above": `
+def next_letter_wrap(letters, target):
+    lo, hi = 0, len(letters)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if letters[mid] <= target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return letters[lo % len(letters)]
+`,
+  "rotated-array-search": `
+def search_rotated(nums, target):
+    lo, hi = 0, len(nums) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[lo] <= nums[mid]:
+            if nums[lo] <= target < nums[mid]:
+                hi = mid - 1
+            else:
+                lo = mid + 1
+        else:
+            if nums[mid] < target <= nums[hi]:
+                lo = mid + 1
+            else:
+                hi = mid - 1
+    return -1
+`,
+  "mountain-ridge-peak": `
+def find_mountain_peak(heights):
+    if len(heights) < 3:
+        return -1
+    lo, hi = 0, len(heights) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if heights[mid] < heights[mid + 1]:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+`,
+  "min-shipping-capacity": `
+def min_daily_capacity(weights, days):
+    if not weights:
+        return 0
+    lo, hi = max(weights), sum(weights)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        used, cur = 1, 0
+        for w in weights:
+            if cur + w > mid:
+                used += 1
+                cur = 0
+            cur += w
+        if used <= days:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+`,
+  "kth-smallest-matrix-val": `
+def kth_in_sorted_matrix(matrix, k):
+    n = len(matrix)
+    lo, hi = matrix[0][0], matrix[-1][-1]
+    def count_le(val):
+        r, c, total = n - 1, 0, 0
+        while r >= 0 and c < n:
+            if matrix[r][c] <= val:
+                total += r + 1
+                c += 1
+            else:
+                r -= 1
+        return total
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if count_le(mid) >= k:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+`,
+  "median-two-sorted-arrays": `
+def find_sorted_median(a, b):
+    if len(a) > len(b):
+        a, b = b, a
+    m, n = len(a), len(b)
+    half = (m + n + 1) // 2
+    lo, hi = 0, m
+    inf = float("inf")
+    while lo <= hi:
+        i = (lo + hi) // 2
+        j = half - i
+        a_left = a[i - 1] if i > 0 else -inf
+        a_right = a[i] if i < m else inf
+        b_left = b[j - 1] if j > 0 else -inf
+        b_right = b[j] if j < n else inf
+        if a_left <= b_right and b_left <= a_right:
+            if (m + n) % 2 == 1:
+                return float(max(a_left, b_left))
+            return (max(a_left, b_left) + min(a_right, b_right)) / 2.0
+        if a_left > b_right:
+            hi = i - 1
+        else:
+            lo = i + 1
+    return 0.0
+`,
+  "remove-adjacent-dupes": `
+def collapse_adjacent_pairs(s):
+    stack = []
+    for ch in s:
+        if stack and stack[-1] == ch:
+            stack.pop()
+        else:
+            stack.append(ch)
+    return "".join(stack)
+`,
+  "min-stack-queries": `
+def run_min_stack(ops):
+    stack = []
+    out = []
+    for op in ops:
+        cmd = op[0]
+        if cmd == "push":
+            x = op[1]
+            cur_min = x if not stack else min(x, stack[-1][1])
+            stack.append((x, cur_min))
+        elif cmd == "pop":
+            if stack:
+                stack.pop()
+        elif cmd == "top":
+            if stack:
+                out.append(stack[-1][0])
+        elif cmd == "getMin":
+            if stack:
+                out.append(stack[-1][1])
+    return out
+`,
+  "eval-postfix-rpn": `
+def evaluate_rpn(tokens):
+    stack = []
+    for tok in tokens:
+        if tok in "+-*/":
+            b = stack.pop()
+            a = stack.pop()
+            if tok == "+":
+                stack.append(a + b)
+            elif tok == "-":
+                stack.append(a - b)
+            elif tok == "*":
+                stack.append(a * b)
+            else:
+                stack.append(int(a / b))
+        else:
+            stack.append(int(tok))
+    return stack[0]
+`,
+  "recent-pings-counter": `
+from collections import deque
+def count_recent_events(timestamps, window):
+    dq = deque()
+    ans = []
+    for t in timestamps:
+        dq.append(t)
+        cutoff = t - window
+        while dq and dq[0] < cutoff:
+            dq.popleft()
+        ans.append(len(dq))
+    return ans
+`,
+  "warmer-day-wait": `
+def days_until_warmer(temps):
+    ans = [0] * len(temps)
+    stack = []
+    for i, t in enumerate(temps):
+        while stack and t > temps[stack[-1]]:
+            prev = stack.pop()
+            ans[prev] = i - prev
+        stack.append(i)
+    return ans
+`,
+  "asteroid-row-collisions": `
+def resolve_collisions(masses):
+    stack = []
+    for cur in masses:
+        while stack and stack[-1] > 0 and cur < 0:
+            if stack[-1] < -cur:
+                stack.pop()
+                continue
+            if stack[-1] == -cur:
+                stack.pop()
+            break
+        else:
+            stack.append(cur)
+    return stack
+`,
+  "simplify-unix-route": `
+def normalize_unix_path(path):
+    stack = []
+    for part in path.split("/"):
+        if part == "" or part == ".":
+            continue
+        if part == "..":
+            if stack:
+                stack.pop()
+        else:
+            stack.append(part)
+    return "/" + "/".join(stack)
+`,
+  "largest-bar-rectangle": `
+def max_histogram_area(heights):
+    n = len(heights)
+    stack = []
+    best = 0
+    for i in range(n + 1):
+        cur = heights[i] if i < n else 0
+        while stack and cur < heights[stack[-1]]:
+            h = heights[stack.pop()]
+            width = i if not stack else i - stack[-1] - 1
+            best = max(best, h * width)
+        stack.append(i)
+    return best
+`,
+  "calculate-infix-expr": `
+def evaluate_infix(expr):
+    def apply_op(st, op, val):
+        if op == "+":
+            st.append(val)
+        elif op == "-":
+            st.append(-val)
+        elif op == "*":
+            st.append(st.pop() * val)
+        elif op == "/":
+            st.append(int(st.pop() / val))
+    frames = []
+    stack, num, op = [], 0, "+"
+    for ch in expr + "+":
+        if ch == " ":
+            continue
+        if ch.isdigit():
+            num = num * 10 + int(ch)
+        elif ch == "(":
+            frames.append((stack, op))
+            stack, num, op = [], 0, "+"
+        elif ch == ")":
+            apply_op(stack, op, num)
+            inner = sum(stack)
+            stack, op = frames.pop()
+            num = inner
+        else:
+            apply_op(stack, op, num)
+            op = ch
+            num = 0
+    return sum(stack)
+`,
 };
 
 /**
@@ -1343,6 +1627,157 @@ def count_exact_k_distinct(nums, k):
             total += 1
         return total
     return at_most(k) - at_most(k - 1)
+`,
+  },
+  {
+    slug: "smallest-char-above",
+    label: "Uses < instead of <=, returning target itself on duplicate match",
+    code: `
+def next_letter_wrap(letters, target):
+    lo, hi = 0, len(letters)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if letters[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return letters[lo % len(letters)]
+`,
+  },
+  {
+    slug: "rotated-array-search",
+    label: "Uses strict nums[lo] < nums[mid], failing 2-element rotated [3, 1]",
+    code: `
+def search_rotated(nums, target):
+    lo, hi = 0, len(nums) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[lo] < nums[mid]:
+            if nums[lo] <= target < nums[mid]:
+                hi = mid - 1
+            else:
+                lo = mid + 1
+        else:
+            if nums[mid] < target <= nums[hi]:
+                lo = mid + 1
+            else:
+                hi = mid - 1
+    return -1
+`,
+  },
+  {
+    slug: "eval-postfix-rpn",
+    label: "Uses floor division // instead of int(a / b) for negative division",
+    code: `
+def evaluate_rpn(tokens):
+    stack = []
+    for tok in tokens:
+        if tok in "+-*/":
+            b = stack.pop()
+            a = stack.pop()
+            if tok == "+": stack.append(a + b)
+            elif tok == "-": stack.append(a - b)
+            elif tok == "*": stack.append(a * b)
+            else: stack.append(a // b)
+        else:
+            stack.append(int(tok))
+    return stack[0]
+`,
+  },
+  {
+    slug: "recent-pings-counter",
+    label: "Uses <= cutoff instead of < cutoff, dropping exact boundary events",
+    code: `
+from collections import deque
+def count_recent_events(timestamps, window):
+    dq = deque()
+    ans = []
+    for t in timestamps:
+        dq.append(t)
+        while dq and dq[0] <= t - window:
+            dq.popleft()
+        ans.append(len(dq))
+    return ans
+`,
+  },
+  {
+    slug: "warmer-day-wait",
+    label: "Uses >= instead of strict >, treating equal temps as warmer",
+    code: `
+def days_until_warmer(temps):
+    ans = [0] * len(temps)
+    stack = []
+    for i, t in enumerate(temps):
+        while stack and t >= temps[stack[-1]]:
+            prev = stack.pop()
+            ans[prev] = i - prev
+        stack.append(i)
+    return ans
+`,
+  },
+  {
+    slug: "simplify-unix-route",
+    label: "Checks '..' in part instead of exact match, breaking '..hidden'",
+    code: `
+def normalize_unix_path(path):
+    stack = []
+    for part in path.split("/"):
+        if part == "" or part == ".":
+            continue
+        if ".." in part:
+            if stack:
+                stack.pop()
+        else:
+            stack.append(part)
+    return "/" + "/".join(stack)
+`,
+  },
+  {
+    slug: "largest-bar-rectangle",
+    label: "Omits trailing sentinel 0, failing strictly increasing histograms",
+    code: `
+def max_histogram_area(heights):
+    stack = []
+    best = 0
+    for i, cur in enumerate(heights):
+        while stack and cur < heights[stack[-1]]:
+            h = heights[stack.pop()]
+            width = i if not stack else i - stack[-1] - 1
+            best = max(best, h * width)
+        stack.append(i)
+    return best
+`,
+  },
+  {
+    slug: "calculate-infix-expr",
+    label: "Uses floor division // instead of int(a / b) on negative numerator",
+    code: `
+def evaluate_infix(expr):
+    def apply_op(st, op, val):
+        if op == "+": st.append(val)
+        elif op == "-": st.append(-val)
+        elif op == "*": st.append(st.pop() * val)
+        elif op == "/": st.append(st.pop() // val)
+    frames = []
+    stack, num, op = [], 0, "+"
+    for ch in expr + "+":
+        if ch == " ": continue
+        if ch.isdigit(): num = num * 10 + int(ch)
+        elif ch == "(":
+            frames.append((stack, op))
+            stack, num, op = [], 0, "+"
+        elif ch == ")":
+            apply_op(stack, op, num)
+            inner = sum(stack)
+            stack, op = frames.pop()
+            num = inner
+        else:
+            apply_op(stack, op, num)
+            op = ch
+            num = 0
+    return sum(stack)
 `,
   },
 ];

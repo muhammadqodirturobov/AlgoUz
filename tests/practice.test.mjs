@@ -33,6 +33,8 @@ import { STRINGS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/strings.ts
 import { HASHING_STUDY_GUIDES } from "../src/lib/practice/studyGuides/hashing.ts";
 import { TWO_POINTERS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/twoPointers.ts";
 import { SLIDING_WINDOW_STUDY_GUIDES } from "../src/lib/practice/studyGuides/slidingWindow.ts";
+import { BINARY_SEARCH_STUDY_GUIDES } from "../src/lib/practice/studyGuides/binarySearch.ts";
+import { STACK_STUDY_GUIDES } from "../src/lib/practice/studyGuides/stack.ts";
 import {
   REFERENCE_SOLUTIONS,
   BUGGY_SOLUTIONS,
@@ -44,6 +46,8 @@ const ALL_STUDY_GUIDES = {
   ...HASHING_STUDY_GUIDES,
   ...TWO_POINTERS_STUDY_GUIDES,
   ...SLIDING_WINDOW_STUDY_GUIDES,
+  ...BINARY_SEARCH_STUDY_GUIDES,
+  ...STACK_STUDY_GUIDES,
 };
 
 const PRACTICE_PROBLEMS = [
@@ -573,7 +577,7 @@ const HINTS_BY_CATEGORY = {
 };
 
 test("All modular per-topic hints cover every catalog problem in uz, ru, and en without markdown markers", () => {
-  assert.ok(PRACTICE_PROBLEMS.length >= 71);
+  assert.ok(PRACTICE_PROBLEMS.length >= 88);
   const catalogBySlug = new Map(PRACTICE_PROBLEMS.map((p) => [p.slug, p]));
   const seenSlugs = new Set();
 
