@@ -1229,6 +1229,211 @@ def evaluate_infix(expr):
             num = 0
     return sum(stack)
 `,
+  "middle-node-value": `
+class ListNode:
+    def __init__(self, val, nxt=None):
+        self.val = val
+        self.next = nxt
+
+def middle_node_value(values):
+    if not values:
+        return None
+    dummy = ListNode(0)
+    tail = dummy
+    for v in values:
+        tail.next = ListNode(v)
+        tail = tail.next
+    slow = fast = dummy.next
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    return slow.val
+`,
+  "merge-two-sorted-lists": `
+def merge_sorted_lists(a, b):
+    i = j = 0
+    out = []
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            out.append(a[i])
+            i += 1
+        else:
+            out.append(b[j])
+            j += 1
+    out.extend(a[i:])
+    out.extend(b[j:])
+    return out
+`,
+  "dedupe-sorted-list-nodes": `
+def remove_sorted_dupes(values):
+    out = []
+    for v in values:
+        if not out or out[-1] != v:
+            out.append(v)
+    return out
+`,
+  "remove-nth-from-tail": `
+class ListNode:
+    def __init__(self, val, nxt=None):
+        self.val = val
+        self.next = nxt
+
+def remove_nth_from_end(values, n):
+    if n <= 0 or not values:
+        return list(values)
+    dummy = ListNode(0)
+    tail = dummy
+    for v in values:
+        tail.next = ListNode(v)
+        tail = tail.next
+    slow = fast = dummy
+    for _ in range(n):
+        if not fast.next:
+            return list(values)
+        fast = fast.next
+    while fast.next:
+        slow = slow.next
+        fast = fast.next
+    slow.next = slow.next.next
+    out, cur = [], dummy.next
+    while cur:
+        out.append(cur.val)
+        cur = cur.next
+    return out
+`,
+  "detect-cycle-entry": `
+class ListNode:
+    def __init__(self, val, idx, nxt=None):
+        self.val = val
+        self.idx = idx
+        self.next = nxt
+
+def find_cycle_entry_index(values, pos):
+    if not values:
+        return -1
+    nodes = [ListNode(v, i) for i, v in enumerate(values)]
+    for i in range(len(nodes) - 1):
+        nodes[i].next = nodes[i + 1]
+    if 0 <= pos < len(nodes):
+        nodes[-1].next = nodes[pos]
+    slow = fast = nodes[0]
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            p = nodes[0]
+            while p is not slow:
+                p = p.next
+                slow = slow.next
+            return p.idx
+    return -1
+`,
+  "add-reversed-digit-lists": `
+def add_digit_lists(a, b):
+    i = j = carry = 0
+    out = []
+    while i < len(a) or j < len(b) or carry:
+        s = carry
+        if i < len(a):
+            s += a[i]
+            i += 1
+        if j < len(b):
+            s += b[j]
+            j += 1
+        out.append(s % 10)
+        carry = s // 10
+    return out
+`,
+  "reorder-list-zip": `
+class ListNode:
+    def __init__(self, val, nxt=None):
+        self.val = val
+        self.next = nxt
+
+def reorder_list_fold(values):
+    if len(values) <= 2:
+        return list(values)
+    dummy = ListNode(0)
+    tail = dummy
+    for v in values:
+        tail.next = ListNode(v)
+        tail = tail.next
+    head = dummy.next
+    slow = fast = head
+    while fast.next and fast.next.next:
+        slow = slow.next
+        fast = fast.next.next
+    prev, curr = None, slow.next
+    slow.next = None
+    while curr:
+        nxt = curr.next
+        curr.next = prev
+        prev = curr
+        curr = nxt
+    first, second = head, prev
+    while second:
+        t1, t2 = first.next, second.next
+        first.next = second
+        second.next = t1
+        first, second = t1, t2
+    out, cur = [], head
+    while cur:
+        out.append(cur.val)
+        cur = cur.next
+    return out
+`,
+  "reverse-nodes-in-k-groups": `
+class ListNode:
+    def __init__(self, val, nxt=None):
+        self.val = val
+        self.next = nxt
+
+def reverse_k_groups(values, k):
+    if k <= 1 or len(values) < k:
+        return list(values)
+    dummy = ListNode(0)
+    tail = dummy
+    for v in values:
+        tail.next = ListNode(v)
+        tail = tail.next
+    group_prev = dummy
+    while True:
+        kth = group_prev
+        for _ in range(k):
+            kth = kth.next
+            if not kth:
+                out, cur = [], dummy.next
+                while cur:
+                    out.append(cur.val)
+                    cur = cur.next
+                return out
+        group_next = kth.next
+        prev, curr = group_next, group_prev.next
+        while curr is not group_next:
+            nxt = curr.next
+            curr.next = prev
+            prev = curr
+            curr = nxt
+        tmp = group_prev.next
+        group_prev.next = kth
+        group_prev = tmp
+`,
+  "merge-k-sorted-lists": `
+import heapq
+def merge_k_sorted(lists):
+    heap = []
+    for li, lst in enumerate(lists):
+        if lst:
+            heapq.heappush(heap, (lst[0], li, 0))
+    out = []
+    while heap:
+        val, li, ni = heapq.heappop(heap)
+        out.append(val)
+        nxt = ni + 1
+        if nxt < len(lists[li]):
+            heapq.heappush(heap, (lists[li][nxt], li, nxt))
+    return out
+`,
 };
 
 /**
@@ -1778,6 +1983,74 @@ def evaluate_infix(expr):
             op = ch
             num = 0
     return sum(stack)
+`,
+  },
+  {
+    slug: "middle-node-value",
+    label: "Returns first middle node instead of second middle on even lengths",
+    code: `
+def middle_node_value(values):
+    if not values:
+        return None
+    return values[(len(values) - 1) // 2]
+`,
+  },
+  {
+    slug: "add-reversed-digit-lists",
+    label: "Forgets trailing carry after both lists end (fails on [9,9,9] + [1])",
+    code: `
+def add_digit_lists(a, b):
+    i = j = carry = 0
+    out = []
+    while i < len(a) or j < len(b):
+        s = carry
+        if i < len(a):
+            s += a[i]
+            i += 1
+        if j < len(b):
+            s += b[j]
+            j += 1
+        out.append(s % 10)
+        carry = s // 10
+    return out
+`,
+  },
+  {
+    slug: "detect-cycle-entry",
+    label: "Returns phase-1 meeting node instead of running phase 2 from head",
+    code: `
+class ListNode:
+    def __init__(self, val, idx, nxt=None):
+        self.val = val
+        self.idx = idx
+        self.next = nxt
+
+def find_cycle_entry_index(values, pos):
+    if not values:
+        return -1
+    nodes = [ListNode(v, i) for i, v in enumerate(values)]
+    for i in range(len(nodes) - 1):
+        nodes[i].next = nodes[i + 1]
+    if 0 <= pos < len(nodes):
+        nodes[-1].next = nodes[pos]
+    slow = fast = nodes[0]
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return slow.idx
+    return -1
+`,
+  },
+  {
+    slug: "reverse-nodes-in-k-groups",
+    label: "Reverses trailing partial group shorter than k",
+    code: `
+def reverse_k_groups(values, k):
+    out = []
+    for i in range(0, len(values), k):
+        out.extend(values[i:i + k][::-1])
+    return out
 `,
   },
 ];

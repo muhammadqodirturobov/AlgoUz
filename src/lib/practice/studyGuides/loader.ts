@@ -52,6 +52,11 @@ export async function loadStudyGuideForProblem(
       map = mod.STACK_STUDY_GUIDES;
       break;
     }
+    case "linkedList": {
+      const mod = await import("./linkedList");
+      map = mod.LINKED_LIST_STUDY_GUIDES;
+      break;
+    }
     default:
       map = {};
   }
@@ -68,6 +73,7 @@ export function hasStudyGuideCategory(category: ProblemCategory): boolean {
     category === "twoPointers" ||
     category === "slidingWindow" ||
     category === "binarySearch" ||
-    category === "stack"
+    category === "stack" ||
+    category === "linkedList"
   );
 }
