@@ -20,6 +20,7 @@ export default async function LoginPage({
     error?: string;
     mode?: string;
     verified?: string;
+    reason?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -56,6 +57,10 @@ export default async function LoginPage({
       : undefined;
 
   const initialVerified = params.verified === "1";
+  const reason =
+    params.reason === "first_solve" || params.reason === "unlock_practice"
+      ? params.reason
+      : undefined;
 
   return (
     <div className="relative flex min-h-[calc(100vh-3.5rem)] items-center justify-center overflow-x-hidden bg-[var(--bg-canvas)] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
@@ -64,6 +69,7 @@ export default async function LoginPage({
         initialMode={initialMode}
         initialErrorCode={initialErrorCode}
         initialVerified={initialVerified}
+        reason={reason}
       />
     </div>
   );

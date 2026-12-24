@@ -15,6 +15,7 @@ import {
   FileText,
   Info,
   Loader2,
+  Lock,
   Play,
   RefreshCw,
   RotateCcw,
@@ -43,12 +44,41 @@ import {
 import type { ProblemStudyGuide } from "@/lib/practice/studyGuides/types";
 import { usePythonJudge } from "@/lib/practice/usePythonJudge";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
+import { PRACTICE_CATALOG } from "@/lib/practice/catalog";
+import FirstSolveSignupModal from "@/components/practice/FirstSolveSignupModal";
+import {
+  buildPracticeAuthHref,
+  FREE_PRACTICE_PROBLEM_ID,
+  FREE_PRACTICE_PROBLEM_SLUG,
+  savePendingFirstSolve,
+} from "@/lib/practice/accessGate";
 import type {
   Difficulty,
   JudgeWorkerState,
   LocalizedText,
   PracticeProblem,
 } from "@/lib/practice/types";
+
+const FIRST_SOLVE_DISMISSED_SESSION_KEY =
+  "algouz_first_solve_modal_dismissed_v1";
+
+function isFirstSolveDismissedForSession(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.sessionStorage.getItem(FIRST_SOLVE_DISMISSED_SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markFirstSolveDismissedForSession(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(FIRST_SOLVE_DISMISSED_SESSION_KEY, "1");
+  } catch {
+    // Ignore storage access errors in restricted browsing modes
+  }
+}
 
 const DIFFICULTY_STYLES: Record<Difficulty, string> = {
   easy: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
@@ -84,6 +114,7 @@ export default function ProblemWorkspace({
   const {
     progress,
     user,
+    authResolved,
     syncStatus,
     recordSubmission,
     saveDraftCode,
@@ -115,8 +146,26 @@ export default function ProblemWorkspace({
     count: number;
   }>({ slug: problem.slug, count: 0 });
   const [draftSavedNotice, setDraftSavedNotice] = useState(false);
+  const [firstSolveModalOpen, setFirstSolveModalOpen] = useState(false);
   const [activeStep, setActiveStep] = useState<ActiveStepSnapshot | null>(null);
   const hydratedSlugRef = useRef<string | null>(null);
+  const userRef = useRef(user);
+  userRef.current = user;
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
+  const firstSolveDismissedRef = useRef(false);
+
+  const handleCloseFirstSolveModal = () => {
+    firstSolveDismissedRef.current = true;
+    markFirstSolveDismissedForSession();
+    setFirstSolveModalOpen(false);
+  };
+
+  useEffect(() => {
+    if (user && firstSolveModalOpen) {
+      setFirstSolveModalOpen(false);
+    }
+  }, [user, firstSolveModalOpen]);
 
   const currentHints =
     hintsState.slug === problem.slug ? hintsState.hints : [];
@@ -221,17 +270,37 @@ export default function ProblemWorkspace({
   };
 
   const handleSubmit = () => {
+    const submittedCode = code;
     executeJudge({
       mode: "submit",
-      code,
+      code: submittedCode,
       functionName: problem.functionName,
       sampleCases: problem.sampleCases,
       hiddenCases: problem.hiddenCases,
       onFinish: (result) => {
-        recordSubmission(problem.slug, result.verdict, code, {
+        recordSubmission(problem.slug, result.verdict, submittedCode, {
           passedCount: result.passedCount,
           totalCount: result.totalCount,
         });
+        if (
+          !userRef.current &&
+          problem.id === FREE_PRACTICE_PROBLEM_ID &&
+          result.mode === "submit" &&
+          result.verdict === "accepted"
+        ) {
+          const prev = progressRef.current[problem.slug];
+          savePendingFirstSolve({
+            attempts: (prev?.attempts ?? 0) + 1,
+            savedCode: submittedCode,
+            updatedAt: new Date().toISOString(),
+          });
+          if (
+            !firstSolveDismissedRef.current &&
+            !isFirstSolveDismissedForSession()
+          ) {
+            setFirstSolveModalOpen(true);
+          }
+        }
       },
     });
   };
@@ -255,8 +324,94 @@ export default function ProblemWorkspace({
     (topic) => topic[lang].toLowerCase() !== categoryLabel.toLowerCase()
   );
 
+  const isGatedProblem = problem.id > FREE_PRACTICE_PROBLEM_ID;
+  const remainingProblemsCount = Math.max(0, PRACTICE_CATALOG.length - 1);
+
+  if (isGatedProblem && !authResolved) {
+    return (
+      <div className="flex min-h-[50vh] items-center justify-center text-zinc-400">
+        <div className="inline-flex items-center gap-2 rounded-lg border border-[#252c37] bg-[#141920] px-4 py-3 text-xs">
+          <Loader2 className="h-4 w-4 animate-spin text-[#10b981]" aria-hidden="true" />
+          <span>{t("practiceLab.gate.checkingAccess")}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (isGatedProblem && authResolved && !user) {
+    const targetPath = `/practice/${problem.slug}`;
+    return (
+      <div className="mx-auto max-w-lg py-12 text-zinc-100 sm:py-16">
+        <div className="rounded-xl border border-[#252c37] bg-[#141920] p-6 sm:p-8">
+          <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+            <Lock className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+            {t("practiceLab.gate.lockedEyebrow")}
+          </p>
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-white">
+            #{problem.id} {problem.title[lang]}
+          </h1>
+          <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+            {t("practiceLab.gate.lockedSubtitle", {
+              count: PRACTICE_CATALOG.length,
+            })}
+          </p>
+          <ul className="mt-5 space-y-2 border-y border-[#252c37] py-4 text-xs text-zinc-300">
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+              <span>{t("practiceLab.gate.benefits.unlock", { count: remainingProblemsCount })}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+              <span>{t("practiceLab.gate.benefits.saved")}</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+              <span>{t("practiceLab.gate.benefits.continue")}</span>
+            </li>
+          </ul>
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+            <Link
+              href={buildPracticeAuthHref("signup", targetPath, "unlock_practice")}
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-md bg-[#10b981] px-4 text-sm font-semibold text-[#062016] transition-colors hover:bg-[#34d399]"
+            >
+              {t("practiceLab.gate.createFreeAccount")}
+            </Link>
+            <Link
+              href={buildPracticeAuthHref("signin", targetPath, "unlock_practice")}
+              className="inline-flex min-h-[42px] items-center justify-center rounded-md border border-[#252c37] bg-[#0d1015] px-4 text-sm font-medium text-zinc-200 transition-colors hover:border-emerald-500/40 hover:text-emerald-300"
+            >
+              {t("practiceLab.gate.logIn")}
+            </Link>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+            <Link
+              href={`/practice/${FREE_PRACTICE_PROBLEM_SLUG}`}
+              className="font-medium text-emerald-400 hover:underline"
+            >
+              {t("practiceLab.gate.tryFirstFree")}
+            </Link>
+            <Link
+              href="/practice"
+              className="text-zinc-400 hover:text-zinc-200"
+            >
+              {t("practiceLab.workspace.backToCatalog")}
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5 pb-8 text-zinc-100">
+      <FirstSolveSignupModal
+        open={firstSolveModalOpen && !user}
+        mode="celebration"
+        remainingCount={remainingProblemsCount}
+        onClose={handleCloseFirstSolveModal}
+      />
       <div>
         {/* Top Bar */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#252c37] pb-4">

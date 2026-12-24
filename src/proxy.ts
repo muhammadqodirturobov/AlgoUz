@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { normalizeSupabaseUrl } from "@/lib/supabase/url";
+import { isGatedPracticePath } from "@/lib/practice/accessGate";
 
 const PROTECTED_PREFIXES = ["/dashboard"];
 
@@ -52,6 +53,15 @@ export async function proxy(request: NextRequest) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", `${pathname}${search}`);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (isGatedPracticePath(pathname) && !user) {
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    loginUrl.searchParams.set("mode", "signup");
+    loginUrl.searchParams.set("next", `${pathname}${search}`);
+    loginUrl.searchParams.set("reason", "unlock_practice");
     return NextResponse.redirect(loginUrl);
   }
 

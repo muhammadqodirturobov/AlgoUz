@@ -35,12 +35,16 @@ const CATEGORY_KEYS = [
 
 type CategoryKey = (typeof CATEGORY_KEYS)[number];
 
-const NAV_ROUTES = [
+const DESKTOP_NAV_ROUTES = [
   { href: "/dsa", labelKey: "nav.dsa" },
   { href: "/code-viz", labelKey: "nav.codeViz" },
   { href: "/practice", labelKey: "nav.practice" },
   { href: "/system-design", labelKey: "nav.systemDesign" },
   { href: "/interview", labelKey: "nav.interview" },
+] as const;
+
+const MOBILE_NAV_ROUTES = [
+  ...DESKTOP_NAV_ROUTES,
   { href: "/dashboard", labelKey: "nav.dashboard" },
   { href: "/pricing", labelKey: "nav.pricing" },
 ] as const;
@@ -170,12 +174,12 @@ export default function Header({
             </div>
           </Link>
 
-          {/* Desktop Primary Navigation (7 routes, inline at xl+) */}
+          {/* Desktop Primary Navigation (5 focused routes, inline at lg+) */}
           <nav
             aria-label={tc("nav.ariaLabel")}
-            className="hidden h-full shrink-0 items-center gap-1 xl:flex"
+            className="hidden h-full shrink-0 items-center gap-1 lg:flex"
           >
-            {NAV_ROUTES.map(({ href, labelKey }) => {
+            {DESKTOP_NAV_ROUTES.map(({ href, labelKey }) => {
               const isActive =
                 pathname === href || pathname.startsWith(`${href}/`);
               return (
@@ -196,7 +200,8 @@ export default function Header({
 
           {/* Controls */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Category Dropdown */}
+          {/* Category Dropdown (only relevant on DSA lab routes) */}
+          {(Boolean(onSelectCategory) || pathname.startsWith("/dsa")) && (
           <div className="relative hidden shrink-0 md:block" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen((o) => !o)}
@@ -242,6 +247,7 @@ export default function Header({
               </div>
             )}
           </div>
+          )}
 
           {/* Language Selector (UZ / RU / EN) */}
           <div className="relative shrink-0" ref={langDropdownRef}>
@@ -379,7 +385,7 @@ export default function Header({
             aria-label={
               mobileMenuOpen ? tc("nav.closeMenu") : tc("nav.openMenu")
             }
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] xl:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-sunken)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" />
@@ -390,13 +396,13 @@ export default function Header({
         </div>
         </div>
 
-        {/* Responsive Navigation Drawer (mobile & intermediate widths) */}
+        {/* Responsive Navigation Drawer (mobile & tablet widths) */}
         {mobileMenuOpen && (
           <nav
             aria-label={tc("nav.ariaLabel")}
-            className="grid grid-cols-2 gap-1.5 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:grid-cols-4 xl:hidden"
+            className="grid grid-cols-2 gap-1.5 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:grid-cols-4 lg:hidden"
           >
-            {NAV_ROUTES.map(({ href, labelKey }) => {
+            {MOBILE_NAV_ROUTES.map(({ href, labelKey }) => {
               const isActive =
                 pathname === href || pathname.startsWith(`${href}/`);
               return (

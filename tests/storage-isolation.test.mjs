@@ -38,6 +38,16 @@ import {
 import { INTERVIEW_QUESTIONS } from "../src/lib/interview/questions.ts";
 import { CODING_INTERVIEW_SETS } from "../src/lib/interview/tracks.ts";
 import { getCatalogItemBySlug } from "../src/lib/practice/catalog.ts";
+import {
+  buildPracticeAuthHref,
+  consumePendingFirstSolve,
+  FREE_PRACTICE_PROBLEM_SLUG,
+  isFreePracticeSlug,
+  isGatedPracticePath,
+  NEXT_AFTER_FIRST_PROBLEM_PATH,
+  readPendingFirstSolve,
+  savePendingFirstSolve,
+} from "../src/lib/practice/accessGate.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -369,4 +379,80 @@ test("Regression: usePracticeProgress cancels pending draft debounce on submit, 
   );
   // #9: no shadowed duplicate extraTopics inside sampleCases.map
   assert.equal((wsSrc.match(/const extraTopics =/g) || []).length, 1);
+});
+
+test("First-problem access gate allows only #1 publicly and hands off accepted solve once", () => {
+  assert.equal(isFreePracticeSlug(FREE_PRACTICE_PROBLEM_SLUG), true);
+  assert.equal(isFreePracticeSlug("count-vowels"), false);
+
+  assert.equal(isGatedPracticePath("/practice"), false);
+  assert.equal(isGatedPracticePath("/practice/"), false);
+  assert.equal(isGatedPracticePath("/practice/sum-of-positives"), false);
+  assert.equal(isGatedPracticePath("/practice/sum-of-positives/"), false);
+  assert.equal(isGatedPracticePath("/practice/count-vowels"), true);
+  assert.equal(isGatedPracticePath("/practice/knapsack-max-value"), true);
+
+  assert.equal(
+    buildPracticeAuthHref("signup", NEXT_AFTER_FIRST_PROBLEM_PATH, "first_solve"),
+    "/login?mode=signup&next=%2Fpractice%2Fcount-vowels&reason=first_solve"
+  );
+  assert.equal(
+    buildPracticeAuthHref("signin", "/practice/two-sum-indices", "unlock_practice"),
+    "/login?next=%2Fpractice%2Ftwo-sum-indices&reason=unlock_practice"
+  );
+
+  // One-shot handoff: saved once, consumed once, never leaked to next user
+  const storage = createMemoryStorage();
+  savePendingFirstSolve(
+    {
+      attempts: 2,
+      savedCode: "def sum_positives(nums): return sum(x for x in nums if x > 0)",
+      updatedAt: "2026-12-24T04:00:00.000Z",
+    },
+    storage
+  );
+  assert.equal(readPendingFirstSolve(storage)?.solved, true);
+  assert.equal(readPendingFirstSolve(storage)?.attempts, 2);
+
+  const consumed = consumePendingFirstSolve(storage);
+  assert.equal(consumed?.slug, "sum-of-positives");
+  assert.equal(consumed?.solved, true);
+  assert.equal(consumePendingFirstSolve(storage), null);
+
+  // Locale parity for common.json authFlow banners across uz, ru, en
+  for (const lang of ["uz", "ru", "en"]) {
+    const common = JSON.parse(
+      fs.readFileSync(path.join(ROOT, `src/locales/${lang}/common.json`), "utf8")
+    );
+    assert.ok(common.authFlow.firstSolveBanner?.trim());
+    assert.ok(common.authFlow.unlockPracticeBanner?.trim());
+  }
+
+  // Verify ProblemWorkspace triggers gate strictly on !user && id === 1 && submit && accepted
+  const wsSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/practice/ProblemWorkspace.tsx"),
+    "utf8"
+  );
+  assert.match(wsSrc, /!userRef\.current\s*&&\s*problem\.id === FREE_PRACTICE_PROBLEM_ID\s*&&\s*result\.mode === "submit"\s*&&\s*result\.verdict === "accepted"/);
+  assert.match(wsSrc, /savePendingFirstSolve\(/);
+  assert.match(wsSrc, /sessionStorage\.setItem\(FIRST_SOLVE_DISMISSED_SESSION_KEY,\s*"1"\)/);
+  assert.match(wsSrc, /!firstSolveDismissedRef\.current\s*&&\s*!isFirstSolveDismissedForSession\(\)/);
+
+  // Verify proxy gates /practice/<slug> except #1
+  const proxySrc = fs.readFileSync(path.join(ROOT, "src/proxy.ts"), "utf8");
+  assert.match(proxySrc, /isGatedPracticePath\(pathname\)/);
+
+  // Verify FirstSolveSignupModal manages focus (initial, Tab/Shift+Tab trap, restore on close)
+  const modalSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/practice/FirstSolveSignupModal.tsx"),
+    "utf8"
+  );
+  assert.match(modalSrc, /previousFocusRef\.current\s*=\s*document\.activeElement instanceof HTMLElement/);
+  assert.match(modalSrc, /const initialTarget = primaryCtaRef\.current \?\? getFocusable\(\)\[0\]/);
+  assert.match(modalSrc, /initialTarget\?\.focus\(\)/);
+  assert.match(modalSrc, /if \(e\.key !== "Tab"\) return;/);
+  assert.match(modalSrc, /if \(e\.shiftKey\)[\s\S]*?last\.focus\(\)/);
+  assert.match(modalSrc, /first\.focus\(\)/);
+  assert.match(modalSrc, /if \(prev && prev\.isConnected\) \{\s*prev\.focus\(\);\s*\}/);
+  assert.match(modalSrc, /ref=\{primaryCtaRef\}/);
 });

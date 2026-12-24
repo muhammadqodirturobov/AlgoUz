@@ -12,12 +12,15 @@ import {
   CloudAlert,
   CloudCheck,
   Loader2,
+  Lock,
   RefreshCw,
   Search,
 } from "lucide-react";
 import { useI18n } from "@/lib/I18nProvider";
 import { PRACTICE_CATALOG } from "@/lib/practice/catalog";
 import { usePracticeProgress } from "@/lib/practice/usePracticeProgress";
+import { FREE_PRACTICE_PROBLEM_ID } from "@/lib/practice/accessGate";
+import FirstSolveSignupModal from "@/components/practice/FirstSolveSignupModal";
 import type { Difficulty, ProblemCategory } from "@/lib/practice/types";
 import { Badge, Input, ProgressBar } from "@/components/ui/primitives";
 
@@ -62,12 +65,15 @@ export default function PracticeCatalog() {
   const {
     progress,
     user,
+    authResolved,
     syncStatus,
     hasLegacyProgress,
     claimLegacyProgress,
     discardLegacyProgress,
     retrySync,
   } = usePracticeProgress();
+
+  const [lockedTargetPath, setLockedTargetPath] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
   const [difficulty, setDifficulty] = useState<Difficulty | "all">("all");
@@ -142,6 +148,13 @@ export default function PracticeCatalog() {
 
   return (
     <div className="space-y-4 pb-16 sm:space-y-6 sm:pb-10">
+      <FirstSolveSignupModal
+        open={Boolean(lockedTargetPath) && !user}
+        mode="locked"
+        remainingCount={Math.max(0, PRACTICE_CATALOG.length - 1)}
+        targetPath={lockedTargetPath ?? undefined}
+        onClose={() => setLockedTargetPath(null)}
+      />
       {/* Header & Compact Progress Summary */}
       <div className="flex flex-col gap-4 border-b border-[var(--border-hairline)] pb-5 sm:gap-5 sm:pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-2">
@@ -390,6 +403,10 @@ export default function PracticeCatalog() {
                   const isAttempted = Boolean(
                     !isSolved && entry && entry.attempts > 0
                   );
+                  const isLocked =
+                    authResolved && !user && p.id > FREE_PRACTICE_PROBLEM_ID;
+                  const isFreeStarter =
+                    authResolved && !user && p.id === FREE_PRACTICE_PROBLEM_ID;
                   return (
                     <tr
                       key={p.slug}
@@ -399,12 +416,31 @@ export default function PracticeCatalog() {
                         {p.id}
                       </td>
                       <td className="px-4 py-3 text-sm font-medium text-[var(--text-primary)]">
-                        <Link
-                          href={`/practice/${p.slug}`}
-                          className="transition-colors hover:text-[var(--accent-text)]"
-                        >
-                          {p.title[lang]}
-                        </Link>
+                        {isLocked ? (
+                          <button
+                            type="button"
+                            onClick={() => setLockedTargetPath(`/practice/${p.slug}`)}
+                            className="inline-flex items-center gap-2 text-left transition-colors hover:text-[var(--accent-text)]"
+                          >
+                            <span>{p.title[lang]}</span>
+                            <Lock
+                              className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]"
+                              aria-label={t("practiceLab.gate.lockedBadge")}
+                            />
+                          </button>
+                        ) : (
+                          <Link
+                            href={`/practice/${p.slug}`}
+                            className="inline-flex items-center gap-2 transition-colors hover:text-[var(--accent-text)]"
+                          >
+                            <span>{p.title[lang]}</span>
+                            {isFreeStarter && (
+                              <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
+                                {t("practiceLab.gate.freeBadge")}
+                              </span>
+                            )}
+                          </Link>
+                        )}
                       </td>
                       <td className="px-4 py-3">
                         <Badge tone="neutral">
@@ -435,13 +471,24 @@ export default function PracticeCatalog() {
                         {entry?.attempts ?? 0}
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <Link
-                          href={`/practice/${p.slug}`}
-                          className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--accent-text)] hover:underline"
-                        >
-                          <span>{t("practiceLab.table.solve")}</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </Link>
+                        {isLocked ? (
+                          <button
+                            type="button"
+                            onClick={() => setLockedTargetPath(`/practice/${p.slug}`)}
+                            className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent-text)]"
+                          >
+                            <Lock className="h-3 w-3" aria-hidden="true" />
+                            <span>{t("practiceLab.gate.unlockShort")}</span>
+                          </button>
+                        ) : (
+                          <Link
+                            href={`/practice/${p.slug}`}
+                            className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--accent-text)] hover:underline"
+                          >
+                            <span>{t("practiceLab.table.solve")}</span>
+                            <ArrowRight className="h-3 w-3" />
+                          </Link>
+                        )}
                       </td>
                     </tr>
                   );
@@ -458,17 +505,17 @@ export default function PracticeCatalog() {
               const isAttempted = Boolean(
                 !isSolved && entry && entry.attempts > 0
               );
+              const isLocked =
+                authResolved && !user && p.id > FREE_PRACTICE_PROBLEM_ID;
+              const isFreeStarter =
+                authResolved && !user && p.id === FREE_PRACTICE_PROBLEM_ID;
               const badgeClass = isSolved
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
                 : isAttempted
                   ? "border-amber-500/30 bg-amber-500/10 text-amber-700"
                   : "border-[var(--border-hairline)] bg-[var(--bg-sunken)] text-[var(--text-secondary)]";
-              return (
-                <Link
-                  key={p.slug}
-                  href={`/practice/${p.slug}`}
-                  className="group flex items-center gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-[var(--accent-border)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.99] active:border-[var(--accent-border)] active:bg-[var(--bg-surface-hover)]"
-                >
+              const cardContent = (
+                <>
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold ${badgeClass}`}
                     aria-hidden="true"
@@ -477,8 +524,13 @@ export default function PracticeCatalog() {
                   </span>
 
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-[14px] font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)]">
-                      {p.title[lang]}
+                    <h2 className="flex flex-wrap items-center gap-1.5 text-[14px] font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)]">
+                      <span>{p.title[lang]}</span>
+                      {isFreeStarter && (
+                        <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
+                          {t("practiceLab.gate.freeBadge")}
+                        </span>
+                      )}
                     </h2>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       <span
@@ -497,7 +549,12 @@ export default function PracticeCatalog() {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1.5">
-                    {isSolved ? (
+                    {isLocked ? (
+                      <Lock
+                        className="h-4 w-4 text-[var(--text-muted)]"
+                        aria-label={t("practiceLab.gate.lockedBadge")}
+                      />
+                    ) : isSolved ? (
                       <CheckCircle2
                         className="h-4 w-4 text-emerald-600"
                         aria-label={t("practiceLab.filters.status.solved")}
@@ -513,6 +570,26 @@ export default function PracticeCatalog() {
                       aria-hidden="true"
                     />
                   </div>
+                </>
+              );
+              const cardClassName =
+                "group flex w-full items-center gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-3 text-left shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-[var(--accent-border)] hover:bg-[var(--bg-surface-hover)] active:scale-[0.99] active:border-[var(--accent-border)] active:bg-[var(--bg-surface-hover)]";
+              return isLocked ? (
+                <button
+                  key={p.slug}
+                  type="button"
+                  onClick={() => setLockedTargetPath(`/practice/${p.slug}`)}
+                  className={cardClassName}
+                >
+                  {cardContent}
+                </button>
+              ) : (
+                <Link
+                  key={p.slug}
+                  href={`/practice/${p.slug}`}
+                  className={cardClassName}
+                >
+                  {cardContent}
                 </Link>
               );
             })}

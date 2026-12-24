@@ -479,20 +479,45 @@
       "synced": "Sinxronlandi",
       "offlineError": "Sinxronlashda xatolik (lokal saqlandi)",
       "retry": "Qayta urinish"
+    },
+    "gate": {
+      "celebrationEyebrow": "Birinchi yechim qabul qilindi",
+      "celebrationTitle": "Siz AlgoUZ'dagi birinchi masalangizni yechdingiz",
+      "celebrationSubtitle": "Qolgan {{count}} ta Python masalasini ochish va to'g'ridan-to'g'ri 2-masaladan davom etish uchun bepul hisob yarating.",
+      "lockedEyebrow": "Bepul hisob kerak",
+      "lockedTitle": "To'liq amaliyot katalogini oching",
+      "lockedSubtitle": "1-masalani ro'yxatdan o'tmasdan sinab ko'rishingiz mumkin. Barcha {{count}} ta Python masalasiga kirish uchun bepul hisob yarating.",
+      "benefits": {
+        "unlock": "13 ta mavzu bo'yicha qolgan {{count}} ta masalaga to'liq kirish",
+        "saved": "Qabul qilingan yechimlar va qoralamalaringizni hisobingizda saqlash",
+        "continue": "DSA darslari, amaliyot va intervyu jarayonini kuzatib borish"
+      },
+      "createFreeAccount": "Bepul hisob yaratish",
+      "alreadyHaveAccount": "Hisobingiz bormi?",
+      "logIn": "Kirish",
+      "tryFirstFree": "1-masalani bepul sinash",
+      "stayHere": "1-masalada qolish",
+      "closeAria": "Oynani yopish",
+      "freeBadge": "Bepul",
+      "lockedBadge": "Bepul hisob talab etiladi",
+      "unlockShort": "Ochish",
+      "checkingAccess": "Kirish tekshirilmoqda..."
     }
   },
   "home": {
-    "badge": "AlgoUZ · O'zbekcha CS Laboratoriyasi",
-    "heroTitle": "Kompyuter fanlari va dasturlashni interaktiv tarzda o'rganing",
-    "heroSubtitle": "Algoritmlarning qadam-baqadam ishlashini kuzating, Python kodining xotira va chaqiruvlar stekidagi holatini tahlil qiling hamda brauzerning o'zida amaliy masalalar yeching.",
+    "badge": "AlgoUZ · Interaktiv CS platformasi",
+    "heroTitle": "Algoritmlarni tushuning. Kuchli kod yozing. Muhandisdek fikrlang.",
+    "heroSubtitle": "Ma'lumotlar tuzilmalari va Python bajarilishini vizual ko'ring, brauzerda haqiqiy algoritmik masalalarni yeching va tizim arxitekturasini o'rganing.",
     "primaryCta": "O'rganishni boshlash",
-    "secondaryCta": "Amaliyotga o'tish",
+    "secondaryCta": "Platformani ko'rish",
+    "tryFirstProblemLink": "Yoki 1-masalani ro'yxatdan o'tmasdan bepul yeching",
     "scope": {
       "ariaLabel": "Platforma tarkibi",
-      "dsa": "6 ta interaktiv DSA darsi",
+      "dsa": "Interaktiv DSA darslari",
       "practice": "{{count}} ta Python amaliy masalasi",
-      "systemDesign": "5 ta System Design darsi",
-      "languages": "O'zbek, rus va ingliz tillarida"
+      "practiceCountLabel": "Python amaliy masalalari",
+      "systemDesign": "System Design dars va keyslari",
+      "languages": "To'liq interfeys tillari"
     },
     "preview": {
       "label": "Interfeys ko'rinishi · Python bajarish va stek",
@@ -618,12 +643,39 @@
     },
     "practicePreview": {
       "countBadge": "{{count}} ta masala",
-      "subtitle": "Barcha {{count}} ta masala brauzeringizdagi izolyatsiyalangan Pyodide Web Worker orqali 5 soniyalik limit bilan lokal tekshiriladi.",
+      "subtitle": "1-masalani hoziroq izolyatsiyalangan Pyodide Web Worker muhitida sinab ko'ring. Barcha {{count}} ta masalani ochish va natijani saqlash uchun bepul hisob yarating.",
       "viewAll": "Barcha {{count}} ta masalani ko'rish"
     },
+    "vizSection": {
+      "eyebrow": "Interaktiv laboratoriyalar",
+      "title": "Har bir ko'rsatkich, stek va o'tishni ko'z bilan ko'ring",
+      "description": "Har bir mavzu qisqa tushuntirish va brauzerda bevosita boshqariladigan qadam-baqadam vizualizatorni birlashtiradi.",
+      "cta": "DSA o'quv xaritasini ochish",
+      "labs": {
+        "bigO": "Big-O o'sishi",
+        "linkedLists": "Bog'langan ro'yxatlar",
+        "trees": "Daraxtlar va BST",
+        "heaps": "Heap va PQ",
+        "queues": "Navbat va dek",
+        "graphs": "Graflar (BFS/DFS)",
+        "topoSort": "Topologik saralash",
+        "shortestPaths": "Eng qisqa yo'llar",
+        "mst": "MST daraxtlari",
+        "greedy": "Ochko'z algoritmlar",
+        "sorting": "Saralash studiyasi",
+        "pathfinding": "Yo'l topish studiyasi"
+      }
+    },
+    "prepSplit": {
+      "sdEyebrow": "Arxitektura",
+      "sdCta": "System Design bo'limiga o'tish",
+      "interviewEyebrow": "Tayyorgarlik",
+      "interviewCta": "Suhbat tayyorgarligini ochish"
+    },
     "closingCta": {
-      "title": "Ro'yxatdan o'tmasdan boshlang yoki natijalarni hisobingizga saqlang",
-      "subtitle": "Barcha darslar, vizualizatorlar va Python masalalari darhol ochiq. Bepul hisob yaratsangiz, o'quv natijalaringiz barcha qurilmalarda saqlanadi.",
+      "title": "Birinchi qabul qilingan yechimingizni bugun yozing",
+      "subtitle": "1-masala hoziroq brauzerda ochiq. Qolgan 149 ta masalani ochish va natijani saqlash uchun bepul hisob yarating.",
+      "primary": "1-masalani bepul sinash",
       "secondary": "Bepul hisob yaratish"
     },
     "footer": {

@@ -13,6 +13,7 @@ import {
   writeScopedPracticeProgress,
   type RemoteDraftRow,
 } from "@/lib/storageIsolation";
+import { consumePendingFirstSolve } from "@/lib/practice/accessGate";
 import type {
   JudgeVerdict,
   PracticeProgressMap,
@@ -32,6 +33,7 @@ export function createClientAttemptId(slug: string): string {
 export function usePracticeProgress() {
   const [progress, setProgress] = useState<PracticeProgressMap>({});
   const [user, setUser] = useState<User | null>(null);
+  const [authResolved, setAuthResolved] = useState(false);
   const [syncStatus, setSyncStatus] = useState<ProgressSyncStatus>("local");
   const [hasLegacyProgress, setHasLegacyProgress] = useState(false);
 
@@ -57,9 +59,27 @@ export function usePracticeProgress() {
         clearPendingTimers();
         guardRef.current.switchUser(nextUid);
         // Immediately clear stale in-memory state and load only this user's local scope
-        setProgress(readScopedPracticeProgress(nextUid));
+        const scoped = readScopedPracticeProgress(nextUid);
+        if (nextUid) {
+          const pending = consumePendingFirstSolve();
+          if (pending) {
+            const existing = scoped[pending.slug];
+            scoped[pending.slug] = {
+              solved: true,
+              attempts: Math.max(existing?.attempts ?? 0, pending.attempts),
+              lastVerdict: "accepted",
+              savedCode: existing?.solved
+                ? existing.savedCode || pending.savedCode
+                : pending.savedCode || existing?.savedCode,
+              updatedAt: pending.updatedAt,
+            };
+            writeScopedPracticeProgress(nextUid, scoped);
+          }
+        }
+        setProgress(scoped);
       }
       setUser(currentUser);
+      setAuthResolved(true);
       setHasLegacyProgress(hasLegacyPracticeProgress());
 
       if (!currentUser) {
@@ -405,6 +425,7 @@ export function usePracticeProgress() {
   return {
     progress,
     user,
+    authResolved,
     syncStatus,
     hasLegacyProgress,
     recordSubmission,

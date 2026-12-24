@@ -91,6 +91,8 @@
     "verifiedSuccess": "Emailingiz tasdiqlandi. Endi tizimga kirishingiz mumkin.",
     "heroTitle": "Algoritmlar, vizualizatsiya va Python amaliyotini bir joyda o'rganing.",
     "heroSubtitle": "Yechilgan masalalar, DSA darslari va intervyu tayyorgarligingizni barcha qurilmalarda sinxronlash uchun kiring.",
+    "firstSolveBanner": "1-masalani muvaffaqiyatli yechdingiz! Yechimingizni saqlash va 2-masalaga o'tish uchun bepul hisob yarating yoki kiring.",
+    "unlockPracticeBanner": "Barcha 150 ta Python masalasini ochish va natijalaringizni saqlash uchun bepul hisob yarating yoki kiring.",
     "syncNote": "Natijalaringiz har bir hisob uchun alohida saqlanadi va sessiyalar o'rtasida sinxronlanadi.",
     "features": {
       "dsaTitle": "Interaktiv DSA darslari",

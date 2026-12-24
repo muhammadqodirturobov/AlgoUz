@@ -479,20 +479,45 @@
       "synced": "Synced",
       "offlineError": "Cloud sync failed (saved locally)",
       "retry": "Retry sync"
+    },
+    "gate": {
+      "celebrationEyebrow": "First Solution Accepted",
+      "celebrationTitle": "You solved your first AlgoUZ problem",
+      "celebrationSubtitle": "Create a free account to unlock the remaining {{count}} Python practice problems and pick up right at Problem #2.",
+      "lockedEyebrow": "Free Account Required",
+      "lockedTitle": "Unlock the full practice catalog",
+      "lockedSubtitle": "Problem #1 is open to try without signing up. Create a free account to access all {{count}} Python problems.",
+      "benefits": {
+        "unlock": "Access all {{count}} remaining practice problems across 13 topics",
+        "saved": "Keep your accepted solutions and drafts saved to your account",
+        "continue": "Track progress across DSA lessons, Practice, and interviews"
+      },
+      "createFreeAccount": "Create free account",
+      "alreadyHaveAccount": "Already have an account?",
+      "logIn": "Log in",
+      "tryFirstFree": "Try Problem #1 free",
+      "stayHere": "Stay on Problem #1",
+      "closeAria": "Close modal",
+      "freeBadge": "Free",
+      "lockedBadge": "Requires free account",
+      "unlockShort": "Unlock",
+      "checkingAccess": "Checking access..."
     }
   },
   "home": {
-    "badge": "AlgoUZ · Uzbek-First CS Laboratory",
-    "heroTitle": "Master computer science and coding through interactive learning",
-    "heroSubtitle": "Watch algorithms step through data, inspect Python call stacks and memory in real time, and practice DSA problems directly in your browser.",
+    "badge": "AlgoUZ · Interactive CS Platform",
+    "heroTitle": "Understand algorithms. Write better code. Think like an engineer.",
+    "heroSubtitle": "Step through data structures and Python execution visually, solve real algorithmic problems in the browser, and build lasting system design intuition.",
     "primaryCta": "Start learning",
-    "secondaryCta": "Explore practice",
+    "secondaryCta": "Explore the platform",
+    "tryFirstProblemLink": "Or try Problem #1 free without signing up",
     "scope": {
       "ariaLabel": "Platform scope",
-      "dsa": "6 guided DSA lessons",
+      "dsa": "Interactive DSA lessons",
       "practice": "{{count}} Python practice problems",
-      "systemDesign": "5 System Design lessons",
-      "languages": "Uzbek, Russian & English"
+      "practiceCountLabel": "Python practice problems",
+      "systemDesign": "System Design lessons & cases",
+      "languages": "Full interface languages"
     },
     "preview": {
       "label": "Interface Preview · Python Execution & Stack",
@@ -618,12 +643,39 @@
     },
     "practicePreview": {
       "countBadge": "{{count}} problems",
-      "subtitle": "All {{count}} problems run locally in an isolated browser Pyodide Web Worker with a 5-second execution limit.",
+      "subtitle": "Try Problem #1 right away in an isolated Pyodide Web Worker. Create a free account to unlock all {{count}} problems and save your progress.",
       "viewAll": "Browse all {{count}} problems"
     },
+    "vizSection": {
+      "eyebrow": "Interactive Laboratories",
+      "title": "See every pointer, stack frame, and transition",
+      "description": "Every topic pairs concise explanations with live, step-by-step browser visualizers you can control directly—no passive slides or guesswork.",
+      "cta": "Open the DSA Roadmap",
+      "labs": {
+        "bigO": "Big-O Growth",
+        "linkedLists": "Linked Lists",
+        "trees": "Binary Trees & BST",
+        "heaps": "Heaps & PQ",
+        "queues": "Queues & Deques",
+        "graphs": "Graphs (BFS/DFS)",
+        "topoSort": "Topological Sort",
+        "shortestPaths": "Shortest Paths",
+        "mst": "Min Spanning Trees",
+        "greedy": "Greedy Algorithms",
+        "sorting": "Sorting Studio",
+        "pathfinding": "Pathfinding Studio"
+      }
+    },
+    "prepSplit": {
+      "sdEyebrow": "Architecture",
+      "sdCta": "Explore System Design",
+      "interviewEyebrow": "Career Readiness",
+      "interviewCta": "Open Interview Prep"
+    },
     "closingCta": {
-      "title": "Start learning without an account, or sign up to sync progress",
-      "subtitle": "All lessons, visualizers, and Python coding workspaces are open immediately. Create a free account whenever you want cloud sync.",
+      "title": "Write your first accepted solution today",
+      "subtitle": "Problem #1 is open to try right now in your browser. Create a free account afterward to unlock the remaining 149 problems and save your progress.",
+      "primary": "Try Problem #1 free",
       "secondary": "Create free account"
     },
     "footer": {

@@ -91,6 +91,8 @@
     "verifiedSuccess": "Your email has been verified. You can now sign in.",
     "heroTitle": "Master algorithms, visualizations, and Python practice in one place.",
     "heroSubtitle": "Sign in to sync your solved problems, guided DSA lessons, and interview preparation across every device.",
+    "firstSolveBanner": "Nice work solving Problem #1! Create a free account or sign in to save your solution and continue to Problem #2.",
+    "unlockPracticeBanner": "Create a free account or sign in to unlock all 150 Python practice problems and sync your progress.",
     "syncNote": "Your progress is saved privately per account and synced across sessions.",
     "features": {
       "dsaTitle": "Guided DSA Lessons",

@@ -63,6 +63,7 @@ interface LoginFormProps {
   initialMode?: "signin" | "signup" | "reset";
   initialErrorCode?: AuthCallbackErrorCode;
   initialVerified?: boolean;
+  reason?: "first_solve" | "unlock_practice";
 }
 
 function mapSupabaseAuthError(
@@ -121,6 +122,7 @@ export default function LoginForm({
   initialMode = "signin",
   initialErrorCode,
   initialVerified = false,
+  reason,
 }: LoginFormProps) {
   const { t: tc } = useTranslation("common");
   const router = useRouter();
@@ -732,6 +734,20 @@ export default function LoginForm({
       {/* ── Sign In / Create Account Views ── */}
       {(view === "signin" || view === "signup") && (
         <div className="space-y-5">
+          {reason && (
+            <div className="flex items-start gap-2.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 p-3 text-xs leading-relaxed text-emerald-900">
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                aria-hidden="true"
+              />
+              <span>
+                {reason === "first_solve"
+                  ? tc("authFlow.firstSolveBanner")
+                  : tc("authFlow.unlockPracticeBanner")}
+              </span>
+            </div>
+          )}
+
           <div className="space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
               {view === "signin"

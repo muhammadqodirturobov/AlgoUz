@@ -6,6 +6,9 @@ import Header from "@/components/Header";
 import { I18nProvider } from "@/lib/I18nProvider";
 
 function isDarkWorkspaceRoute(pathname: string): boolean {
+  if (pathname === "/") {
+    return true;
+  }
   if (pathname === "/code-viz" || pathname.startsWith("/code-viz/")) {
     return true;
   }
@@ -35,7 +38,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <Header />
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8"
+          className={`mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 lg:px-8 ${
+            pathname === "/" ? "pb-10 pt-0" : "py-6"
+          }`}
         >
           {children}
         </main>
