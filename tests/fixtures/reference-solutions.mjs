@@ -1434,6 +1434,397 @@ def merge_k_sorted(lists):
             heapq.heappush(heap, (lists[li][nxt], li, nxt))
     return out
 `,
+  "tree-max-depth": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def max_tree_depth(level):
+    root = _bt(level)
+    if not root: return 0
+    q = deque([root]); d = 0
+    while q:
+        d += 1
+        for _ in range(len(q)):
+            n = q.popleft()
+            if n.left: q.append(n.left)
+            if n.right: q.append(n.right)
+    return d
+`,
+  "invert-binary-tree": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def _tl(root):
+    if not root: return []
+    out, q = [], deque([root])
+    while q:
+        n = q.popleft()
+        if n is None: out.append(None)
+        else: out.append(n.val); q.append(n.left); q.append(n.right)
+    while out and out[-1] is None: out.pop()
+    return out
+def invert_tree(level):
+    root = _bt(level)
+    if not root: return []
+    q = deque([root])
+    while q:
+        n = q.popleft()
+        n.left, n.right = n.right, n.left
+        if n.left: q.append(n.left)
+        if n.right: q.append(n.right)
+    return _tl(root)
+`,
+  "identical-trees-check": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def are_trees_equal(a, b):
+    q = deque([(_bt(a), _bt(b))])
+    while q:
+        p, r = q.popleft()
+        if not p and not r: continue
+        if not p or not r or p.val != r.val: return False
+        q.append((p.left, r.left)); q.append((p.right, r.right))
+    return True
+`,
+  "root-to-leaf-path-sum": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def has_path_sum(level, target):
+    def dfs(n, rem):
+        if not n: return False
+        rem -= n.val
+        if not n.left and not n.right: return rem == 0
+        return dfs(n.left, rem) or dfs(n.right, rem)
+    return dfs(_bt(level), target)
+`,
+  "diameter-binary-tree": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def binary_tree_diameter(level):
+    best = 0
+    def dfs(n):
+        nonlocal best
+        if not n: return 0
+        l, r = dfs(n.left), dfs(n.right)
+        if l + r > best: best = l + r
+        return 1 + max(l, r)
+    dfs(_bt(level))
+    return best
+`,
+  "level-order-rows": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def level_order_groups(level):
+    root = _bt(level)
+    if not root: return []
+    q = deque([root]); rows = []
+    while q:
+        row = []
+        for _ in range(len(q)):
+            n = q.popleft(); row.append(n.val)
+            if n.left: q.append(n.left)
+            if n.right: q.append(n.right)
+        rows.append(row)
+    return rows
+`,
+  "right-side-view-nodes": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def right_side_view(level):
+    root = _bt(level)
+    if not root: return []
+    q = deque([root]); out = []
+    while q:
+        sz = len(q)
+        for i in range(sz):
+            n = q.popleft()
+            if i == sz - 1: out.append(n.val)
+            if n.left: q.append(n.left)
+            if n.right: q.append(n.right)
+    return out
+`,
+  "validate-bst-bounds": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def is_valid_bst(level):
+    def check(n, lo, hi):
+        if not n: return True
+        if not (lo < n.val < hi): return False
+        return check(n.left, lo, n.val) and check(n.right, n.val, hi)
+    return check(_bt(level), float("-inf"), float("inf"))
+`,
+  "kth-smallest-in-bst": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def kth_smallest_bst(level, k):
+    st = []; cur = _bt(level)
+    while st or cur:
+        while cur: st.append(cur); cur = cur.left
+        cur = st.pop(); k -= 1
+        if k == 0: return cur.val
+        cur = cur.right
+    return -1
+`,
+  "bst-lowest-common-ancestor": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def bst_lca_value(level, p, q):
+    cur = _bt(level)
+    while cur:
+        if p < cur.val and q < cur.val: cur = cur.left
+        elif p > cur.val and q > cur.val: cur = cur.right
+        else: return cur.val
+    return -1
+`,
+  "count-good-path-nodes": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def count_visible_nodes(level):
+    root = _bt(level)
+    if not root: return 0
+    def dfs(n, mx):
+        if not n: return 0
+        good = 1 if n.val >= mx else 0
+        nxt = max(mx, n.val)
+        return good + dfs(n.left, nxt) + dfs(n.right, nxt)
+    return dfs(root, root.val)
+`,
+  "max-tree-path-sum": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def max_path_sum(level):
+    best = float("-inf")
+    def dfs(n):
+        nonlocal best
+        if not n: return 0
+        lg = max(0, dfs(n.left)); rg = max(0, dfs(n.right))
+        best = max(best, n.val + lg + rg)
+        return n.val + max(lg, rg)
+    dfs(_bt(level))
+    return best
+`,
+  "construct-from-preorder-inorder": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _tl(root):
+    if not root: return []
+    out, q = [], deque([root])
+    while q:
+        n = q.popleft()
+        if n is None: out.append(None)
+        else: out.append(n.val); q.append(n.left); q.append(n.right)
+    while out and out[-1] is None: out.pop()
+    return out
+def build_tree_level(preorder, inorder):
+    pos = {v: i for i, v in enumerate(inorder)}; pi = 0
+    def build(lo, hi):
+        nonlocal pi
+        if lo > hi: return None
+        v = preorder[pi]; pi += 1
+        mid = pos[v]
+        node = TreeNode(v)
+        node.left = build(lo, mid - 1)
+        node.right = build(mid + 1, hi)
+        return node
+    return _tl(build(0, len(inorder) - 1))
+`,
+  "binary-tree-cameras": `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def min_tree_cameras(level):
+    cams = 0
+    def dfs(n):
+        nonlocal cams
+        if not n: return 2
+        ls, rs = dfs(n.left), dfs(n.right)
+        if ls == 0 or rs == 0: cams += 1; return 1
+        if ls == 1 or rs == 1: return 2
+        return 0
+    rs = dfs(_bt(level))
+    return cams + (1 if rs == 0 else 0)
+`,
 };
 
 /**
@@ -2051,6 +2442,127 @@ def reverse_k_groups(values, k):
     for i in range(0, len(values), k):
         out.extend(values[i:i + k][::-1])
     return out
+`,
+  },
+  {
+    slug: "validate-bst-bounds",
+    label: "Checks only immediate children instead of ancestor (low, high) bounds",
+    code: `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def is_valid_bst(level):
+    def check(n):
+        if not n: return True
+        if n.left and n.left.val >= n.val: return False
+        if n.right and n.right.val <= n.val: return False
+        return check(n.left) and check(n.right)
+    return check(_bt(level))
+`,
+  },
+  {
+    slug: "right-side-view-nodes",
+    label: "Follows only right pointers, missing deeper visible left subtree nodes",
+    code: `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def right_side_view(level):
+    cur = _bt(level); out = []
+    while cur:
+        out.append(cur.val); cur = cur.right
+    return out
+`,
+  },
+  {
+    slug: "max-tree-path-sum",
+    label: "Initializes best = 0, failing all-negative trees",
+    code: `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def max_path_sum(level):
+    best = 0
+    def dfs(n):
+        nonlocal best
+        if not n: return 0
+        lg = max(0, dfs(n.left)); rg = max(0, dfs(n.right))
+        best = max(best, n.val + lg + rg)
+        return n.val + max(lg, rg)
+    dfs(_bt(level))
+    return best
+`,
+  },
+  {
+    slug: "binary-tree-cameras",
+    label: "Forgets final +1 camera when root finishes uncovered (state 0)",
+    code: `
+from collections import deque
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val; self.left = left; self.right = right
+def _bt(level):
+    if not level or level[0] is None: return None
+    root = TreeNode(level[0]); q = deque([root]); i = 1
+    while q and i < len(level):
+        node = q.popleft()
+        if i < len(level) and level[i] is not None:
+            node.left = TreeNode(level[i]); q.append(node.left)
+        i += 1
+        if i < len(level) and level[i] is not None:
+            node.right = TreeNode(level[i]); q.append(node.right)
+        i += 1
+    return root
+def min_tree_cameras(level):
+    cams = 0
+    def dfs(n):
+        nonlocal cams
+        if not n: return 2
+        ls, rs = dfs(n.left), dfs(n.right)
+        if ls == 0 or rs == 0: cams += 1; return 1
+        if ls == 1 or rs == 1: return 2
+        return 0
+    dfs(_bt(level))
+    return cams
 `,
   },
 ];

@@ -57,6 +57,11 @@ export async function loadStudyGuideForProblem(
       map = mod.LINKED_LIST_STUDY_GUIDES;
       break;
     }
+    case "trees": {
+      const mod = await import("./trees");
+      map = mod.TREES_STUDY_GUIDES;
+      break;
+    }
     default:
       map = {};
   }
@@ -74,6 +79,7 @@ export function hasStudyGuideCategory(category: ProblemCategory): boolean {
     category === "slidingWindow" ||
     category === "binarySearch" ||
     category === "stack" ||
-    category === "linkedList"
+    category === "linkedList" ||
+    category === "trees"
   );
 }
