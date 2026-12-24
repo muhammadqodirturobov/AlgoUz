@@ -118,7 +118,7 @@ export const LINKED_LISTS_PROBLEMS: PracticeProblem[] = [
     functionName: "merge_sorted_lists",
     title: {
       uz: "Ikki saralangan bog'langan ro'yxatni birlashtirish",
-      ru: "Слияние двух отсортированных списков",
+      ru: "Слияние двух отсортированных связных списков",
       en: "Merge Two Sorted Linked Lists",
     },
     statement: {

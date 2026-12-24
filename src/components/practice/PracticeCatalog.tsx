@@ -9,6 +9,10 @@ import {
   ChevronDown,
   ChevronRight,
   Clock,
+  CloudAlert,
+  CloudCheck,
+  Loader2,
+  RefreshCw,
   Search,
 } from "lucide-react";
 import { useI18n } from "@/lib/I18nProvider";
@@ -58,9 +62,11 @@ export default function PracticeCatalog() {
   const {
     progress,
     user,
+    syncStatus,
     hasLegacyProgress,
     claimLegacyProgress,
     discardLegacyProgress,
+    retrySync,
   } = usePracticeProgress();
 
   const [search, setSearch] = useState("");
@@ -182,6 +188,50 @@ export default function PracticeCatalog() {
             max={stats.total}
             className="mt-2.5 h-2 sm:h-1.5"
           />
+          {user && syncStatus !== "local" && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2 text-[11px]"
+            >
+              <span
+                className={`inline-flex items-center gap-1.5 font-medium ${
+                  syncStatus === "offline_error"
+                    ? "text-rose-700"
+                    : syncStatus === "syncing"
+                      ? "text-amber-700"
+                      : "text-emerald-700"
+                }`}
+              >
+                {syncStatus === "syncing" ? (
+                  <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+                ) : syncStatus === "offline_error" ? (
+                  <CloudAlert className="h-3 w-3" aria-hidden="true" />
+                ) : (
+                  <CloudCheck className="h-3 w-3" aria-hidden="true" />
+                )}
+                <span>
+                  {t(
+                    syncStatus === "offline_error"
+                      ? "practiceLab.sync.offlineError"
+                      : syncStatus === "syncing"
+                        ? "practiceLab.sync.syncing"
+                        : "practiceLab.sync.synced"
+                  )}
+                </span>
+              </span>
+              {syncStatus === "offline_error" && (
+                <button
+                  type="button"
+                  onClick={retrySync}
+                  className="inline-flex items-center gap-1 rounded border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 font-medium text-rose-700 transition hover:bg-rose-500/20"
+                >
+                  <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                  <span>{t("practiceLab.sync.retry")}</span>
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -193,7 +243,7 @@ export default function PracticeCatalog() {
             <button
               type="button"
               onClick={claimLegacyProgress}
-              className="rounded-md bg-amber-500/20 px-3 py-1.5 font-semibold text-amber-100 transition hover:bg-amber-500/30"
+              className="rounded-md border border-amber-700/20 bg-amber-600 px-3 py-1.5 font-semibold text-white transition hover:bg-amber-700"
             >
               {t("practiceLab.legacySync.claim")}
             </button>
@@ -333,7 +383,7 @@ export default function PracticeCatalog() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#242933]">
+              <tbody className="divide-y divide-[var(--border-hairline)]">
                 {visibleProblems.map((p) => {
                   const entry = progress[p.slug];
                   const isSolved = Boolean(entry?.solved);

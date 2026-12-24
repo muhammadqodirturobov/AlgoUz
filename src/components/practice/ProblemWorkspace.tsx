@@ -9,11 +9,14 @@ import {
   Bot,
   Bug,
   CheckCircle2,
+  CloudAlert,
+  CloudCheck,
   Code2,
   FileText,
   Info,
   Loader2,
   Play,
+  RefreshCw,
   RotateCcw,
   Send,
   ShieldAlert,
@@ -78,7 +81,15 @@ export default function ProblemWorkspace({
 }) {
   const { t } = useTranslation("modules");
   const { lang } = useI18n();
-  const { progress, recordSubmission, saveDraftCode } = usePracticeProgress();
+  const {
+    progress,
+    user,
+    syncStatus,
+    recordSubmission,
+    saveDraftCode,
+    clearDraftCode,
+    retrySync,
+  } = usePracticeProgress();
   const { workerState, initError, runResult, executeJudge, clearResult } =
     usePythonJudge();
 
@@ -89,17 +100,35 @@ export default function ProblemWorkspace({
 
   const [code, setCode] = useState(problem.starterCode);
   const [activeTab, setActiveTab] = useState<LeftTab>("problem");
-  const [studyGuide, setStudyGuide] = useState<ProblemStudyGuide | null>(null);
+  const [studyGuideState, setStudyGuideState] = useState<{
+    status: "idle" | "loading" | "loaded" | "error";
+    slug: string;
+    guide: ProblemStudyGuide | null;
+  }>({ status: "idle", slug: "", guide: null });
+  const [guideRetryTick, setGuideRetryTick] = useState(0);
   const [hintsState, setHintsState] = useState<{
     slug: string;
     hints: LocalizedText[];
   }>({ slug: "", hints: [] });
+  const [revealedHintsState, setRevealedHintsState] = useState<{
+    slug: string;
+    count: number;
+  }>({ slug: problem.slug, count: 0 });
   const [draftSavedNotice, setDraftSavedNotice] = useState(false);
   const [activeStep, setActiveStep] = useState<ActiveStepSnapshot | null>(null);
   const hydratedSlugRef = useRef<string | null>(null);
 
   const currentHints =
     hintsState.slug === problem.slug ? hintsState.hints : [];
+  const revealedHintsCount =
+    revealedHintsState.slug === problem.slug ? revealedHintsState.count : 0;
+  const handleRevealHintsChange = (next: number) => {
+    setRevealedHintsState({ slug: problem.slug, count: next });
+  };
+  const activeStudyGuide =
+    studyGuideState.slug === problem.slug ? studyGuideState.guide : null;
+  const studyGuideStatus =
+    studyGuideState.slug === problem.slug ? studyGuideState.status : "idle";
 
   useEffect(() => {
     let cancelled = false;
@@ -122,16 +151,34 @@ export default function ProblemWorkspace({
   useEffect(() => {
     if (!supportsStudyGuide || activeTab !== "learn") return;
     let cancelled = false;
-    setStudyGuide((prev) => (prev?.slug === problem.slug ? prev : null));
-    loadStudyGuideForProblem(problem.category, problem.slug).then((loaded) => {
-      if (!cancelled) {
-        setStudyGuide(loaded ?? null);
-      }
-    });
+    setStudyGuideState((prev) =>
+      prev.slug === problem.slug && prev.status === "loaded" && guideRetryTick === 0
+        ? prev
+        : { status: "loading", slug: problem.slug, guide: null }
+    );
+    loadStudyGuideForProblem(problem.category, problem.slug)
+      .then((loaded) => {
+        if (!cancelled) {
+          setStudyGuideState({
+            status: loaded ? "loaded" : "error",
+            slug: problem.slug,
+            guide: loaded ?? null,
+          });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setStudyGuideState({
+            status: "error",
+            slug: problem.slug,
+            guide: null,
+          });
+        }
+      });
     return () => {
       cancelled = true;
     };
-  }, [supportsStudyGuide, activeTab, problem.category, problem.slug]);
+  }, [supportsStudyGuide, activeTab, problem.category, problem.slug, guideRetryTick]);
 
   useEffect(() => {
     if (hydratedSlugRef.current === problem.slug) return;
@@ -159,7 +206,7 @@ export default function ProblemWorkspace({
   const handleReset = () => {
     hydratedSlugRef.current = problem.slug;
     setCode(problem.starterCode);
-    saveDraftCode(problem.slug, problem.starterCode);
+    clearDraftCode(problem.slug);
     clearResult();
     setDraftSavedNotice(false);
   };
@@ -192,6 +239,11 @@ export default function ProblemWorkspace({
   const isRunning = workerState === "running";
   const isSolved = Boolean(progress[problem.slug]?.solved);
   const statusKey = mapWorkerStateKey(workerState);
+
+  const savedCode = progress[problem.slug]?.savedCode;
+  const hasSavedDraft =
+    draftSavedNotice ||
+    Boolean(savedCode && savedCode !== problem.starterCode);
 
   const leftColSpan =
     activeTab === "learn" ? "lg:col-span-7" : "lg:col-span-5";
@@ -260,6 +312,52 @@ export default function ProblemWorkspace({
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>{t("dsaHub.guidedPath.guidedLessonLink")}</span>
               </Link>
+            )}
+
+            {/* Cloud Sync Status (signed-in users) */}
+            {user && syncStatus !== "local" && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="inline-flex min-h-[36px] items-center gap-2 rounded-md border border-[#252c37] bg-[#141920] px-3 py-1.5 text-xs"
+              >
+                <span
+                  className={`inline-flex items-center gap-1.5 font-medium ${
+                    syncStatus === "offline_error"
+                      ? "text-rose-300"
+                      : syncStatus === "syncing"
+                        ? "text-amber-300"
+                        : "text-emerald-300"
+                  }`}
+                >
+                  {syncStatus === "syncing" ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                  ) : syncStatus === "offline_error" ? (
+                    <CloudAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <CloudCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>
+                    {t(
+                      syncStatus === "offline_error"
+                        ? "practiceLab.sync.offlineError"
+                        : syncStatus === "syncing"
+                          ? "practiceLab.sync.syncing"
+                          : "practiceLab.sync.synced"
+                    )}
+                  </span>
+                </span>
+                {syncStatus === "offline_error" && (
+                  <button
+                    type="button"
+                    onClick={retrySync}
+                    className="inline-flex items-center gap-1 rounded border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 font-medium text-rose-200 transition hover:bg-rose-500/25"
+                  >
+                    <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                    <span>{t("practiceLab.sync.retry")}</span>
+                  </button>
+                )}
+              </div>
             )}
 
             {/* Worker Status */}
@@ -369,6 +467,8 @@ export default function ProblemWorkspace({
                 <ProgressiveHintsPanel
                   key={problem.slug}
                   hints={currentHints}
+                  revealedCount={revealedHintsCount}
+                  onRevealCountChange={handleRevealHintsChange}
                 />
 
                 <section className="rounded-lg border border-[#252c37] bg-[#141920] p-5">
@@ -380,10 +480,6 @@ export default function ProblemWorkspace({
                       const visual = guide?.visualExamples.find(
                         (v) => v.id === sc.id
                       );
-                      const categoryLabel = t(`practiceLab.filters.category.${problem.category}`);
-  const extraTopics = (guide?.topics ?? []).filter(
-    (topic) => topic[lang].toLowerCase() !== categoryLabel.toLowerCase()
-  );
 
   return (
                         <div
@@ -411,10 +507,6 @@ export default function ProblemWorkspace({
                                 {visual.nums.map((val, cellIdx) => {
                                   const isMatch =
                                     visual.highlightIndices.includes(cellIdx);
-                                  const categoryLabel = t(`practiceLab.filters.category.${problem.category}`);
-  const extraTopics = (guide?.topics ?? []).filter(
-    (topic) => topic[lang].toLowerCase() !== categoryLabel.toLowerCase()
-  );
 
   return (
                                     <div
@@ -501,17 +593,38 @@ export default function ProblemWorkspace({
                 />
               </div>
             )}
-            {activeTab === "learn" && !guide && studyGuide && (
+            {activeTab === "learn" && !guide && activeStudyGuide && (
               <ProblemStudyGuideView
-                guide={studyGuide}
+                guide={activeStudyGuide}
                 hints={currentHints}
+                revealedHintsCount={revealedHintsCount}
+                onRevealHintsChange={handleRevealHintsChange}
                 onLoadCode={handleLoadCodeIntoEditor}
               />
             )}
-            {activeTab === "learn" && !guide && !studyGuide && supportsStudyGuide && (
+            {activeTab === "learn" && !guide && !activeStudyGuide && supportsStudyGuide && studyGuideStatus === "error" && (
+              <div
+                role="alert"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 p-5 text-xs text-rose-200"
+              >
+                <div className="flex items-center gap-2">
+                  <ShieldAlert className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+                  <span>{t("practiceLab.flagship.learning.loadError")}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGuideRetryTick((n) => n + 1)}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-rose-500/40 bg-rose-500/15 px-3 py-1.5 font-medium text-rose-100 transition hover:bg-rose-500/25"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t("practiceLab.flagship.learning.retryLoad")}</span>
+                </button>
+              </div>
+            )}
+            {activeTab === "learn" && !guide && !activeStudyGuide && supportsStudyGuide && studyGuideStatus !== "error" && (
               <div className="flex items-center gap-2 rounded-lg border border-[#252c37] bg-[#141920] p-5 text-xs text-zinc-400">
                 <Loader2 className="h-4 w-4 animate-spin text-[#10b981]" />
-                <span>{t("practiceLab.workspace.workerStatus.loading")}</span>
+                <span>{t("practiceLab.flagship.learning.loadingGuide")}</span>
               </div>
             )}
 
@@ -535,7 +648,7 @@ export default function ProblemWorkspace({
                   <code className="rounded bg-[#242933] px-1.5 py-0.5 font-mono text-emerald-300">
                     {problem.functionName}(...)
                   </code>
-                  {(draftSavedNotice || progress[problem.slug]?.savedCode) && (
+                  {hasSavedDraft && (
                     <span className="rounded-md border border-[#252c37] bg-[#090c10] px-2 py-0.5 font-mono text-[10px] text-zinc-400">
                       {t("practiceLab.flagship.draftSaved")}
                     </span>
@@ -641,7 +754,7 @@ export default function ProblemWorkspace({
                           className={`text-base font-bold ${
                             runResult.verdict === "accepted"
                               ? "text-emerald-300"
-                              : "text-emerald-300"
+                              : "text-rose-300"
                           }`}
                         >
                           {t(
@@ -743,7 +856,7 @@ export default function ProblemWorkspace({
                                   className={
                                     res.passed
                                       ? "text-emerald-300"
-                                      : "text-emerald-300"
+                                      : "text-rose-300"
                                   }
                                 >
                                   {res.actual}
@@ -751,7 +864,7 @@ export default function ProblemWorkspace({
                               </div>
                             )}
                             {res.error && (
-                              <div className="text-emerald-300">
+                              <div className="text-rose-300">
                                 <span className="text-zinc-500">
                                   {t("practiceLab.workspace.errorLabel")}:{" "}
                                 </span>

@@ -422,7 +422,7 @@ export const PRACTICE_CATALOG: PracticeProblemSummary[] = [
     category: "arrays",
     title: {
       uz: "Ikki saralangan ro'yxatni birlashtirish",
-      ru: "Слияние двух отсортированных списков",
+      ru: "Слияние двух отсортированных реестров",
       en: "Merge Sorted Ledgers",
     },
     patternTag: "two-list-merge",
@@ -1082,7 +1082,7 @@ export const PRACTICE_CATALOG: PracticeProblemSummary[] = [
     category: "linkedList",
     title: {
       uz: "Ikki saralangan bog'langan ro'yxatni birlashtirish",
-      ru: "Слияние двух отсортированных списков",
+      ru: "Слияние двух отсортированных связных списков",
       en: "Merge Two Sorted Linked Lists",
     },
     patternTag: "dummy-head-merge-lists",

@@ -904,7 +904,7 @@ export const ARRAYS_PROBLEMS: PracticeProblem[] = [
     functionName: "merge_sorted_ledgers",
     title: {
       uz: "Ikki saralangan ro'yxatni birlashtirish",
-      ru: "Слияние двух отсортированных списков",
+      ru: "Слияние двух отсортированных реестров",
       en: "Merge Sorted Ledgers",
     },
     statement: {

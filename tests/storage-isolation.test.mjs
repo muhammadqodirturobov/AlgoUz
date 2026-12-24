@@ -296,3 +296,66 @@ test("Guided DSA 6-lesson progression and account-scoped lesson completion persi
   assert.equal(loadedA.lastLessonSlug, "binary-search-index");
   assert.throws(() => getDsaLessonsProgressKey("   "), /Invalid authenticated user ID/);
 });
+
+test("Regression: usePracticeProgress cancels pending draft debounce on submit, preserves solved/attempts on reset, and uses collision-resistant attempt IDs", () => {
+  const hookSrc = fs.readFileSync(
+    path.join(ROOT, "src/lib/practice/usePracticeProgress.ts"),
+    "utf8"
+  );
+
+  // #2: recordSubmission must cancel pending debounced draft timer before upserting
+  const recStart = hookSrc.indexOf("const recordSubmission = useCallback(");
+  const saveStart = hookSrc.indexOf("const saveDraftCode = useCallback(");
+  assert.ok(recStart > 0 && saveStart > recStart);
+  const recordBody = hookSrc.slice(recStart, saveStart);
+  assert.match(recordBody, /clearTimeout\(draftTimersRef\.current\[slug\]\)/);
+  assert.match(recordBody, /delete draftTimersRef\.current\[slug\]/);
+
+  // #7: clearDraftCode cancels debounce and deletes savedCode while keeping solved/attempts
+  const clearStart = hookSrc.indexOf("const clearDraftCode = useCallback(");
+  assert.ok(clearStart > saveStart);
+  const clearBody = hookSrc.slice(clearStart, hookSrc.indexOf("const syncDraftMapToSupabase ="));
+  assert.match(clearBody, /clearTimeout\(draftTimersRef\.current\[slug\]\)/);
+  assert.match(clearBody, /savedCode:\s*undefined/);
+  assert.match(clearBody, /existing\.solved \|\| existing\.attempts > 0/);
+  assert.match(clearBody, /client_reported_solved:\s*existing\.solved/);
+  assert.match(clearBody, /client_attempts:\s*existing\.attempts/);
+
+  // #13: collision-resistant attempt ID helper (not bare millisecond timestamp)
+  assert.match(hookSrc, /export function createClientAttemptId\(slug: string\)/);
+  assert.match(hookSrc, /crypto\?\.randomUUID\?\.\(\)/);
+  assert.match(recordBody, /createClientAttemptId\(slug\)/);
+
+  // #5: PracticeCatalog & ProblemWorkspace surface syncStatus and retrySync
+  const catalogSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/practice/PracticeCatalog.tsx"),
+    "utf8"
+  );
+  const wsSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/practice/ProblemWorkspace.tsx"),
+    "utf8"
+  );
+  assert.match(catalogSrc, /syncStatus === "offline_error"/);
+  assert.match(catalogSrc, /onClick=\{retrySync\}/);
+  assert.match(catalogSrc, /divide-\[var\(--border-hairline\)\]/);
+  assert.doesNotMatch(catalogSrc, /divide-\[#242933\]/);
+  assert.doesNotMatch(catalogSrc, /text-amber-100/);
+
+  assert.match(wsSrc, /syncStatus === "offline_error"/);
+  assert.match(wsSrc, /onClick=\{retrySync\}/);
+  // #1: failure colors must use rose, never emerald
+  assert.doesNotMatch(wsSrc, /"text-emerald-300"\s*\n\s*:\s*"text-emerald-300"/);
+  assert.match(wsSrc, /res\.error && \(\s*<div className="text-rose-300">/);
+  // #6: study guide lazy-load catch + dedicated loading label + retry
+  assert.match(wsSrc, /loadStudyGuideForProblem\(problem\.category, problem\.slug\)[\s\S]*?\.catch\(/);
+  assert.match(wsSrc, /practiceLab\.flagship\.learning\.loadingGuide/);
+  assert.match(wsSrc, /practiceLab\.flagship\.learning\.retryLoad/);
+  // #7: reset clears draft badge when starter code is active
+  assert.match(wsSrc, /clearDraftCode\(problem\.slug\)/);
+  assert.match(wsSrc, /savedCode !== problem\.starterCode/);
+  // #10: lifted revealed hint count passed to both Problem and Learn panels
+  assert.match(wsSrc, /revealedCount=\{revealedHintsCount\}/);
+  assert.match(wsSrc, /revealedHintsCount=\{revealedHintsCount\}/);
+  // #9: no shadowed duplicate extraTopics inside sampleCases.map
+  assert.equal((wsSrc.match(/const extraTopics =/g) || []).length, 1);
+});

@@ -24,12 +24,16 @@ import ProgressiveHintsPanel from "@/components/practice/ProgressiveHintsPanel";
 interface ProblemStudyGuideViewProps {
   guide: ProblemStudyGuide;
   hints: LocalizedText[];
+  revealedHintsCount?: number;
+  onRevealHintsChange?: (next: number) => void;
   onLoadCode?: (code: string) => void;
 }
 
 export default function ProblemStudyGuideView({
   guide,
   hints,
+  revealedHintsCount,
+  onRevealHintsChange,
   onLoadCode,
 }: ProblemStudyGuideViewProps) {
   const { t } = useTranslation("modules");
@@ -66,7 +70,12 @@ export default function ProblemStudyGuideView({
 
       {/* Single-source progressive hints */}
       {hints.length > 0 && (
-        <ProgressiveHintsPanel key={guide.slug} hints={hints} />
+        <ProgressiveHintsPanel
+          key={guide.slug}
+          hints={hints}
+          revealedCount={revealedHintsCount}
+          onRevealCountChange={onRevealHintsChange}
+        />
       )}
 
       {/* Brute-force vs Optimal */}
@@ -172,13 +181,7 @@ export default function ProblemStudyGuideView({
         <section className="rounded-lg border border-[#252c37] bg-[#141920] p-5">
           <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sky-300">
             <ShieldCheck className="h-4 w-4 text-sky-400" aria-hidden="true" />
-            <span>
-              {lang === "uz"
-                ? "Chegara holatlari (Edge Cases)"
-                : lang === "ru"
-                  ? "Граничные случаи (Edge Cases)"
-                  : "Edge Cases"}
-            </span>
+            <span>{t("practiceLab.flagship.learning.edgeCasesTitle")}</span>
           </div>
           <ul className="space-y-2 text-xs leading-relaxed text-zinc-300">
             {guide.edgeCases.map((ec, i) => (

@@ -9,16 +9,34 @@ import { InlineCodeText } from "@/components/ui/primitives";
 
 interface ProgressiveHintsPanelProps {
   hints: LocalizedText[];
+  revealedCount?: number;
+  onRevealCountChange?: (next: number) => void;
 }
 
 export default function ProgressiveHintsPanel({
   hints,
+  revealedCount: controlledCount,
+  onRevealCountChange,
 }: ProgressiveHintsPanelProps) {
   const { t } = useTranslation("modules");
   const { lang } = useI18n();
-  const [revealedCount, setRevealedCount] = useState(0);
+  const [internalCount, setInternalCount] = useState(0);
 
   if (!hints || hints.length === 0) return null;
+
+  const isControlled = typeof controlledCount === "number";
+  const revealedCount = Math.min(
+    isControlled ? controlledCount : internalCount,
+    hints.length
+  );
+
+  const handleRevealNext = () => {
+    const next = Math.min(revealedCount + 1, hints.length);
+    if (!isControlled) {
+      setInternalCount(next);
+    }
+    onRevealCountChange?.(next);
+  };
 
   return (
     <section
@@ -54,9 +72,7 @@ export default function ProgressiveHintsPanel({
       {revealedCount < hints.length ? (
         <button
           type="button"
-          onClick={() =>
-            setRevealedCount((prev) => Math.min(prev + 1, hints.length))
-          }
+          onClick={handleRevealNext}
           className={`${
             revealedCount > 0 ? "mt-3" : ""
           } inline-flex min-h-[36px] items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20`}

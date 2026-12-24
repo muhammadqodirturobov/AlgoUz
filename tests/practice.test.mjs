@@ -644,3 +644,46 @@ test("All modular per-topic hints cover every catalog problem in uz, ru, and en 
     `Hint count (${seenSlugs.size}) does not match catalog size (${PRACTICE_PROBLEMS.length})`
   );
 });
+
+test("Audit regressions: unique titles across uz/ru/en, new i18n keys, and LIS O(n log n) stress case", () => {
+  for (const lang of ["uz", "ru", "en"]) {
+    const seen = new Map();
+    for (const p of PRACTICE_PROBLEMS) {
+      const key = p.title[lang].trim().toLowerCase();
+      assert.ok(
+        !seen.has(key),
+        `Duplicate ${lang} title "${p.title[lang]}" on #${seen.get(key)} and #${p.id}`
+      );
+      seen.set(key, p.id);
+    }
+
+    const mod = JSON.parse(
+      fs.readFileSync(path.join(ROOT, `src/locales/${lang}/modules.json`), "utf8")
+    );
+    assert.ok(mod.practiceLab.flagship.learning.edgeCasesTitle?.trim());
+    assert.ok(mod.practiceLab.flagship.learning.loadingGuide?.trim());
+    assert.ok(mod.practiceLab.flagship.learning.loadError?.trim());
+    assert.ok(mod.practiceLab.flagship.learning.retryLoad?.trim());
+    assert.ok(mod.practiceLab.sync.syncing?.trim());
+    assert.ok(mod.practiceLab.sync.synced?.trim());
+    assert.ok(mod.practiceLab.sync.offlineError?.trim());
+    assert.ok(mod.practiceLab.sync.retry?.trim());
+  }
+
+  // #147 longest-increasing-subseq stress case enforces O(n log n) scale
+  const lis = PRACTICE_PROBLEMS.find((p) => p.slug === "longest-increasing-subseq");
+  assert.ok(lis, "Missing longest-increasing-subseq");
+  const maxLen = Math.max(
+    ...lis.hiddenCases.map((tc) => JSON.parse(tc.argsJson)[0].length)
+  );
+  assert.ok(
+    maxLen >= 4000,
+    `Expected longest-increasing-subseq stress test >= 4000 items, got ${maxLen}`
+  );
+  const guideViewSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/practice/ProblemStudyGuideView.tsx"),
+    "utf8"
+  );
+  assert.match(guideViewSrc, /practiceLab\.flagship\.learning\.edgeCasesTitle/);
+  assert.doesNotMatch(guideViewSrc, /Chegara holatlari \(Edge Cases\)/);
+});

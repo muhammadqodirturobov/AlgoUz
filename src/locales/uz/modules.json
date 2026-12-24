@@ -440,6 +440,10 @@
         "spaceLabel": "Xotira",
         "copy": "Nusxalash",
         "copied": "Nusxalandi",
+        "edgeCasesTitle": "Chegara holatlari (Edge Cases)",
+        "loadingGuide": "O'quv qo'llanma yuklanmoqda...",
+        "loadError": "O'quv qo'llanmani yuklab bo'lmadi.",
+        "retryLoad": "Qayta urinish",
         "mistakesTitle": "Ko'p uchraydigan xatolar",
         "relatedTitle": "Bog'liq masalalar"
       },
@@ -469,6 +473,12 @@
       "prompt": "Oldingi brauzer xotirasida saqlangan mashq natijalari topildi. Ularni joriy hisobingizga o'tkazasizmi?",
       "claim": "Hisobimga o'tkazish",
       "dismiss": "Eski ma'lumotni o'chirish"
+    },
+    "sync": {
+      "syncing": "Sinxronlanmoqda...",
+      "synced": "Sinxronlandi",
+      "offlineError": "Sinxronlashda xatolik (lokal saqlandi)",
+      "retry": "Qayta urinish"
     }
   },
   "home": {

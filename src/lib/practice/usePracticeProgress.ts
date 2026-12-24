@@ -21,6 +21,14 @@ import type {
 
 export type ProgressSyncStatus = "local" | "syncing" | "synced" | "offline_error";
 
+export function createClientAttemptId(slug: string): string {
+  const randomUuid = globalThis.crypto?.randomUUID?.();
+  if (randomUuid) {
+    return `${slug}:${randomUuid}`;
+  }
+  return `${slug}:${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function usePracticeProgress() {
   const [progress, setProgress] = useState<PracticeProgressMap>({});
   const [user, setUser] = useState<User | null>(null);
@@ -131,6 +139,13 @@ export function usePracticeProgress() {
       const gen = guardRef.current.currentGeneration;
       const nowIso = new Date().toISOString();
 
+      // Cancel any pending debounced draft write so stale pre-submit state
+      // cannot overwrite this submission row in Supabase.
+      if (draftTimersRef.current[slug]) {
+        clearTimeout(draftTimersRef.current[slug]);
+        delete draftTimersRef.current[slug];
+      }
+
       const current = readScopedPracticeProgress(targetUserId);
       const existing = current[slug];
       const updatedEntry: ProblemProgressEntry = {
@@ -154,7 +169,7 @@ export function usePracticeProgress() {
 
       const passedCount = meta?.passedCount ?? 0;
       const totalCount = meta?.totalCount ?? 0;
-      const attemptId = `${slug}:${nowIso}`;
+      const attemptId = createClientAttemptId(slug);
 
       setSyncStatus("syncing");
       Promise.all([
@@ -229,6 +244,7 @@ export function usePracticeProgress() {
     }
 
     draftTimersRef.current[slug] = setTimeout(async () => {
+      delete draftTimersRef.current[slug];
       if (!guardRef.current.isCurrent(gen, targetUserId)) return;
       try {
         const { error } = await supabase.from("practice_drafts").upsert(
@@ -252,6 +268,61 @@ export function usePracticeProgress() {
         }
       }
     }, 800);
+  }, []);
+
+  const clearDraftCode = useCallback((slug: string) => {
+    const targetUserId = guardRef.current.currentUserId;
+    const gen = guardRef.current.currentGeneration;
+    const nowIso = new Date().toISOString();
+
+    if (draftTimersRef.current[slug]) {
+      clearTimeout(draftTimersRef.current[slug]);
+      delete draftTimersRef.current[slug];
+    }
+
+    const current = readScopedPracticeProgress(targetUserId);
+    const existing = current[slug];
+    const nextMap: PracticeProgressMap = { ...current };
+
+    if (existing && (existing.solved || existing.attempts > 0)) {
+      nextMap[slug] = {
+        ...existing,
+        savedCode: undefined,
+        updatedAt: nowIso,
+      };
+    } else {
+      delete nextMap[slug];
+    }
+
+    writeScopedPracticeProgress(targetUserId, nextMap);
+    if (guardRef.current.isCurrent(gen, targetUserId)) {
+      setProgress(nextMap);
+    }
+
+    if (!targetUserId || !existing) return;
+
+    setSyncStatus("syncing");
+    void (async () => {
+      try {
+        const { error } = await supabase.from("practice_drafts").upsert(
+          {
+            user_id: targetUserId,
+            problem_slug: slug,
+            draft_code: "",
+            client_reported_solved: existing.solved,
+            client_attempts: existing.attempts,
+            client_last_verdict: existing.lastVerdict ?? null,
+            is_server_verified: false,
+          },
+          { onConflict: "user_id,problem_slug" }
+        );
+        if (!guardRef.current.isCurrent(gen, targetUserId)) return;
+        setSyncStatus(error ? "offline_error" : "synced");
+      } catch {
+        if (!guardRef.current.isCurrent(gen, targetUserId)) return;
+        setSyncStatus("offline_error");
+      }
+    })();
   }, []);
 
   const syncDraftMapToSupabase = useCallback(
@@ -338,6 +409,7 @@ export function usePracticeProgress() {
     hasLegacyProgress,
     recordSubmission,
     saveDraftCode,
+    clearDraftCode,
     claimLegacyProgress,
     discardLegacyProgress,
     retrySync,

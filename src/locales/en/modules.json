@@ -440,6 +440,10 @@
         "spaceLabel": "Space",
         "copy": "Copy",
         "copied": "Copied",
+        "edgeCasesTitle": "Edge Cases",
+        "loadingGuide": "Loading study guide...",
+        "loadError": "Failed to load the study guide.",
+        "retryLoad": "Retry",
         "mistakesTitle": "Common Mistakes",
         "relatedTitle": "Related Problems"
       },
@@ -469,6 +473,12 @@
       "prompt": "Previous browser-local practice progress was found. Import it into your signed-in account?",
       "claim": "Import to my account",
       "dismiss": "Discard legacy data"
+    },
+    "sync": {
+      "syncing": "Syncing...",
+      "synced": "Synced",
+      "offlineError": "Cloud sync failed (saved locally)",
+      "retry": "Retry sync"
     }
   },
   "home": {

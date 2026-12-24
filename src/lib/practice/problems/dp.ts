@@ -385,7 +385,7 @@ def length_of_lis(nums):
       { id: "h4", argsJson: "[[5, 4, 3, 2, 1]]", expectedJson: "1", displayInput: "strictly decreasing", displayExpected: "1" },
       { id: "h5", argsJson: "[[-10, -5, -8, -3, 0, -2, 4]]", expectedJson: "5", displayInput: "negatives -10,-8,-3,0,4", displayExpected: "5" },
       { id: "h6", argsJson: "[[1, 3, 6, 7, 9, 4, 10, 5, 6]]", expectedJson: "6", displayInput: "multiple branches", displayExpected: "6" },
-      { id: "h7", argsJson: JSON.stringify([Array.from({ length: 500 }, (_, i) => i)]), expectedJson: "500", displayInput: "already ascending 500", displayExpected: "500" },
+      { id: "h7", argsJson: JSON.stringify([Array.from({ length: 5000 }, (_, i) => i)]), expectedJson: "5000", displayInput: "already ascending 5000", displayExpected: "5000" },
     ],
   },
   {
