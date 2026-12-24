@@ -72,6 +72,16 @@ export async function loadStudyGuideForProblem(
       map = mod.GRAPHS_STUDY_GUIDES;
       break;
     }
+    case "greedyBacktracking": {
+      const mod = await import("./greedyBacktracking");
+      map = mod.GREEDY_BACKTRACKING_STUDY_GUIDES;
+      break;
+    }
+    case "dp": {
+      const mod = await import("./dp");
+      map = mod.DP_STUDY_GUIDES;
+      break;
+    }
     default:
       map = {};
   }
@@ -92,6 +102,8 @@ export function hasStudyGuideCategory(category: ProblemCategory): boolean {
     category === "linkedList" ||
     category === "trees" ||
     category === "heaps" ||
-    category === "graphs"
+    category === "graphs" ||
+    category === "greedyBacktracking" ||
+    category === "dp"
   );
 }

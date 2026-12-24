@@ -2218,6 +2218,172 @@ def count_critical_bridges(n, edges):
         if tin[i] == -1: dfs(i, -1)
     return bridges
 `,
+  "assign-cookies-greedy": `
+def max_satisfied_children(greed, cookies):
+    g_s = sorted(greed); c_s = sorted(cookies)
+    i = j = 0
+    while i < len(g_s) and j < len(c_s):
+        if c_s[j] >= g_s[i]: i += 1
+        j += 1
+    return i
+`,
+  "lemonade-change-check": `
+def can_give_change(bills):
+    five = ten = 0
+    for b in bills:
+        if b == 5: five += 1
+        elif b == 10:
+            if five == 0: return False
+            five -= 1; ten += 1
+        elif ten > 0 and five > 0:
+            ten -= 1; five -= 1
+        elif five >= 3:
+            five -= 3
+        else:
+            return False
+    return True
+`,
+  "max-nonoverlap-intervals": `
+def max_meeting_rooms_solo(intervals):
+    if not intervals: return 0
+    ordered = sorted(intervals, key=lambda x: (x[1], x[0]))
+    cnt = 1; last_end = ordered[0][1]
+    for s, e in ordered[1:]:
+        if s >= last_end:
+            cnt += 1; last_end = e
+    return cnt
+`,
+  "jump-game-min-steps": `
+def min_jumps_to_end(nums):
+    n = len(nums)
+    if n <= 1: return 0
+    jumps = cur_end = farthest = 0
+    for i in range(n - 1):
+        if i + nums[i] > farthest: farthest = i + nums[i]
+        if i == cur_end:
+            if farthest <= cur_end: return -1
+            jumps += 1; cur_end = farthest
+            if cur_end >= n - 1: return jumps
+    return -1
+`,
+  "gas-station-circuit": `
+def can_complete_circuit(gas, cost):
+    total = tank = start = 0
+    for i in range(len(gas)):
+        diff = gas[i] - cost[i]
+        total += diff; tank += diff
+        if tank < 0:
+            start = i + 1; tank = 0
+    return start if total >= 0 else -1
+`,
+  "generate-unique-subsets": `
+def all_subsets(nums):
+    arr = sorted(nums); res = []; path = []
+    def dfs(start):
+        res.append(path[:])
+        for i in range(start, len(arr)):
+            path.append(arr[i]); dfs(i + 1); path.pop()
+    dfs(0)
+    return res
+`,
+  "combination-sum-targets": `
+def find_combinations(candidates, target):
+    arr = sorted(candidates); res = []; path = []
+    def dfs(start, rem):
+        if rem == 0:
+            res.append(path[:]); return
+        for i in range(start, len(arr)):
+            c = arr[i]
+            if c > rem: break
+            path.append(c); dfs(i, rem - c); path.pop()
+    dfs(0, target)
+    return res
+`,
+  "n-queens-count": `
+def count_n_queens(n):
+    cols = set(); d1 = set(); d2 = set(); total = 0
+    def dfs(r):
+        nonlocal total
+        if r == n:
+            total += 1; return
+        for c in range(n):
+            if c in cols or (r - c) in d1 or (r + c) in d2: continue
+            cols.add(c); d1.add(r - c); d2.add(r + c)
+            dfs(r + 1)
+            cols.remove(c); d1.remove(r - c); d2.remove(r + c)
+    dfs(0)
+    return total
+`,
+  "min-cost-stair-climb": `
+def min_climbing_cost(cost):
+    n = len(cost)
+    if n <= 1: return 0
+    prev2 = prev1 = 0
+    for i in range(2, n + 1):
+        cur = min(prev1 + cost[i - 1], prev2 + cost[i - 2])
+        prev2, prev1 = prev1, cur
+    return prev1
+`,
+  "house-robber-max": `
+def max_non_adjacent_sum(nums):
+    prev2 = prev1 = 0
+    for x in nums:
+        prev2, prev1 = prev1, max(prev1, prev2 + x)
+    return prev1
+`,
+  "unique-grid-paths": `
+def count_grid_paths(m, n):
+    rows, cols = (m, n) if m >= n else (n, m)
+    dp = [1] * cols
+    for _ in range(1, rows):
+        for c in range(1, cols):
+            dp[c] += dp[c - 1]
+    return dp[-1]
+`,
+  "longest-increasing-subseq": `
+from bisect import bisect_left
+def length_of_lis(nums):
+    tails = []
+    for x in nums:
+        pos = bisect_left(tails, x)
+        if pos == len(tails): tails.append(x)
+        else: tails[pos] = x
+    return len(tails)
+`,
+  "longest-common-subseq": `
+def lcs_length(a, b):
+    if len(b) > len(a): a, b = b, a
+    n = len(b); dp = [0] * (n + 1)
+    for ca in a:
+        prev_diag = 0
+        for j in range(1, n + 1):
+            tmp = dp[j]
+            if ca == b[j - 1]: dp[j] = prev_diag + 1
+            elif dp[j - 1] > dp[j]: dp[j] = dp[j - 1]
+            prev_diag = tmp
+    return dp[n]
+`,
+  "partition-equal-subset": `
+def can_partition_equal(nums):
+    total = sum(nums)
+    if total % 2 == 1: return False
+    target = total // 2
+    dp = [False] * (target + 1); dp[0] = True
+    for x in nums:
+        for s in range(target, x - 1, -1):
+            if dp[s - x]: dp[s] = True
+        if dp[target]: return True
+    return dp[target]
+`,
+  "knapsack-max-value": `
+def zero_one_knapsack(weights, values, cap):
+    dp = [0] * (cap + 1)
+    for w, v in zip(weights, values):
+        for c in range(cap, w - 1, -1):
+            cand = dp[c - w] + v
+            if cand > dp[c]: dp[c] = cand
+    return dp[cap]
+`,
 };
 
 /**
@@ -3090,6 +3256,84 @@ def count_critical_bridges(n, edges):
     for i in range(n):
         if tin[i] == -1: dfs(i, -1)
     return bridges
+`,
+  },
+  {
+    slug: "lemonade-change-check",
+    label: "Spends 5+5+5 before 10+5 when giving change for 20 (fails [5,5,5,5,10,20,10,10])",
+    code: `
+def can_give_change(bills):
+    five = ten = 0
+    for b in bills:
+        if b == 5: five += 1
+        elif b == 10:
+            if five == 0: return False
+            five -= 1; ten += 1
+        elif five >= 3:
+            five -= 3
+        elif ten > 0 and five > 0:
+            ten -= 1; five -= 1
+        else:
+            return False
+    return True
+`,
+  },
+  {
+    slug: "combination-sum-targets",
+    label: "Passes i + 1 instead of i, preventing candidate reuse",
+    code: `
+def find_combinations(candidates, target):
+    arr = sorted(candidates); res = []; path = []
+    def dfs(start, rem):
+        if rem == 0:
+            res.append(path[:]); return
+        for i in range(start, len(arr)):
+            c = arr[i]
+            if c > rem: break
+            path.append(c); dfs(i + 1, rem - c); path.pop()
+    dfs(0, target)
+    return res
+`,
+  },
+  {
+    slug: "longest-increasing-subseq",
+    label: "Uses bisect_right instead of bisect_left, accepting equal values",
+    code: `
+from bisect import bisect_right
+def length_of_lis(nums):
+    tails = []
+    for x in nums:
+        pos = bisect_right(tails, x)
+        if pos == len(tails): tails.append(x)
+        else: tails[pos] = x
+    return len(tails)
+`,
+  },
+  {
+    slug: "partition-equal-subset",
+    label: "Iterates subset sum forward instead of backward, reusing items twice",
+    code: `
+def can_partition_equal(nums):
+    total = sum(nums)
+    if total % 2 == 1: return False
+    target = total // 2
+    dp = [False] * (target + 1); dp[0] = True
+    for x in nums:
+        for s in range(x, target + 1):
+            if dp[s - x]: dp[s] = True
+    return dp[target]
+`,
+  },
+  {
+    slug: "knapsack-max-value",
+    label: "Iterates capacity forward instead of backward, solving unbounded knapsack",
+    code: `
+def zero_one_knapsack(weights, values, cap):
+    dp = [0] * (cap + 1)
+    for w, v in zip(weights, values):
+        for c in range(w, cap + 1):
+            if dp[c - w] + v > dp[c]: dp[c] = dp[c - w] + v
+    return dp[cap]
 `,
   },
 ];

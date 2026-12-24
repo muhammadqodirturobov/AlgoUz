@@ -76,6 +76,11 @@ export async function loadHintsForProblem(
       map = mod.GRAPHS_HINTS;
       break;
     }
+    case "greedyBacktracking": {
+      const mod = await import("./greedyBacktracking");
+      map = mod.GREEDY_BACKTRACKING_HINTS;
+      break;
+    }
     default:
       map = {};
   }
