@@ -353,9 +353,20 @@ test("Regression: usePracticeProgress cancels pending draft debounce on submit, 
   // #7: reset clears draft badge when starter code is active
   assert.match(wsSrc, /clearDraftCode\(problem\.slug\)/);
   assert.match(wsSrc, /savedCode !== problem\.starterCode/);
-  // #10: lifted revealed hint count passed to both Problem and Learn panels
-  assert.match(wsSrc, /revealedCount=\{revealedHintsCount\}/);
-  assert.match(wsSrc, /revealedHintsCount=\{revealedHintsCount\}/);
+  // #10: lifted revealed hint count passed to Problem, legacy ProblemLearningGuide, and ProblemStudyGuideView
+  assert.match(wsSrc, /<ProgressiveHintsPanel[\s\S]*?revealedCount=\{revealedHintsCount\}[\s\S]*?onRevealCountChange=\{handleRevealHintsChange\}/);
+  assert.match(wsSrc, /<ProblemLearningGuide[\s\S]*?revealedHintsCount=\{revealedHintsCount\}[\s\S]*?onRevealHintsChange=\{handleRevealHintsChange\}/);
+  assert.match(wsSrc, /<ProblemStudyGuideView[\s\S]*?revealedHintsCount=\{revealedHintsCount\}[\s\S]*?onRevealHintsChange=\{handleRevealHintsChange\}/);
+  const legacyGuideSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/practice/ProblemLearningGuide.tsx"),
+    "utf8"
+  );
+  assert.match(legacyGuideSrc, /revealedHintsCount\?:\s*number/);
+  assert.match(legacyGuideSrc, /onRevealHintsChange\?:\s*\(next:\s*number\)\s*=>\s*void/);
+  assert.match(
+    legacyGuideSrc,
+    /<ProgressiveHintsPanel[\s\S]*?revealedCount=\{revealedHintsCount\}[\s\S]*?onRevealCountChange=\{onRevealHintsChange\}/
+  );
   // #9: no shadowed duplicate extraTopics inside sampleCases.map
   assert.equal((wsSrc.match(/const extraTopics =/g) || []).length, 1);
 });

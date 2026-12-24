@@ -589,6 +589,8 @@ export default function ProblemWorkspace({
                 />
                 <ProblemLearningGuide
                   guide={guide}
+                  revealedHintsCount={revealedHintsCount}
+                  onRevealHintsChange={handleRevealHintsChange}
                   onLoadCode={handleLoadCodeIntoEditor}
                 />
               </div>

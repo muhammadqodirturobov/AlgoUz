@@ -24,12 +24,16 @@ interface ProblemLearningGuideProps {
   guide: ProblemLearningGuideData;
   onLoadCode?: (code: string) => void;
   hideIllustration?: boolean;
+  revealedHintsCount?: number;
+  onRevealHintsChange?: (next: number) => void;
 }
 
 export default function ProblemLearningGuide({
   guide,
   onLoadCode,
   hideIllustration = false,
+  revealedHintsCount,
+  onRevealHintsChange,
 }: ProblemLearningGuideProps) {
   const { t } = useTranslation("modules");
   const { lang } = useI18n();
@@ -71,7 +75,12 @@ export default function ProblemLearningGuide({
       </section>
 
       {/* Progressive Hints */}
-      <ProgressiveHintsPanel key={guide.slug} hints={guide.hints} />
+      <ProgressiveHintsPanel
+        key={guide.slug}
+        hints={guide.hints}
+        revealedCount={revealedHintsCount}
+        onRevealCountChange={onRevealHintsChange}
+      />
 
       {/* Brute-force vs Optimal Approach */}
       <section className="rounded-lg border border-[#252c37] bg-[#141920] p-5">
