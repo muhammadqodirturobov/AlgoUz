@@ -1825,6 +1825,119 @@ def min_tree_cameras(level):
     rs = dfs(_bt(level))
     return cams + (1 if rs == 0 else 0)
 `,
+  "last-stone-survivor": `
+import heapq
+def last_stone_weight(stones):
+    heap = [-s for s in stones]
+    heapq.heapify(heap)
+    while len(heap) > 1:
+        y = -heapq.heappop(heap)
+        x = -heapq.heappop(heap)
+        if y > x:
+            heapq.heappush(heap, -(y - x))
+    return -heap[0] if heap else 0
+`,
+  "kth-largest-in-stream": `
+import heapq
+def kth_largest_stream(k, initial, adds):
+    heap = list(initial)
+    heapq.heapify(heap)
+    while len(heap) > k:
+        heapq.heappop(heap)
+    out = []
+    for x in adds:
+        heapq.heappush(heap, x)
+        if len(heap) > k:
+            heapq.heappop(heap)
+        out.append(heap[0])
+    return out
+`,
+  "kth-largest-element": `
+import heapq
+def find_kth_largest(nums, k):
+    heap = nums[:k]
+    heapq.heapify(heap)
+    for x in nums[k:]:
+        if x > heap[0]:
+            heapq.heappushpop(heap, x)
+    return heap[0]
+`,
+  "top-k-frequent-items": `
+from collections import Counter
+import heapq
+def top_k_frequent(nums, k):
+    heap = []
+    for val, cnt in Counter(nums).items():
+        heapq.heappush(heap, (cnt, val))
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return sorted(val for _, val in heap)
+`,
+  "k-closest-origin-points": `
+import heapq
+def k_closest_points(points, k):
+    if k <= 0:
+        return []
+    heap = []
+    for x, y in points:
+        d2 = x * x + y * y
+        heapq.heappush(heap, (-d2, -x, -y, x, y))
+        if len(heap) > k:
+            heapq.heappop(heap)
+    res = [[x, y] for _, _, _, x, y in heap]
+    res.sort(key=lambda p: (p[0] * p[0] + p[1] * p[1], p[0], p[1]))
+    return res
+`,
+  "task-cooldown-scheduler": `
+from collections import Counter, deque
+import heapq
+def min_scheduler_time(tasks, cooldown):
+    if not tasks:
+        return 0
+    heap = [-cnt for cnt in Counter(tasks).values()]
+    heapq.heapify(heap)
+    queue = deque()
+    time = 0
+    while heap or queue:
+        time += 1
+        if heap:
+            rem = 1 + heapq.heappop(heap)
+            if rem < 0:
+                queue.append((rem, time + cooldown))
+        if queue and queue[0][1] == time:
+            heapq.heappush(heap, queue.popleft()[0])
+    return time
+`,
+  "running-stream-medians": `
+import heapq
+def stream_medians(nums):
+    low, high = [], []
+    out = []
+    for x in nums:
+        heapq.heappush(low, -x)
+        heapq.heappush(high, -heapq.heappop(low))
+        if len(high) > len(low):
+            heapq.heappush(low, -heapq.heappop(high))
+        if len(low) > len(high):
+            out.append(float(-low[0]))
+        else:
+            out.append((-low[0] + high[0]) / 2.0)
+    return out
+`,
+  "ipo-max-capital": `
+import heapq
+def maximize_capital(k, start_cap, profits, capital):
+    projects = sorted(zip(capital, profits))
+    n = len(projects); idx = 0; cap = start_cap; heap = []
+    for _ in range(k):
+        while idx < n and projects[idx][0] <= cap:
+            heapq.heappush(heap, -projects[idx][1])
+            idx += 1
+        if not heap:
+            break
+        cap += -heapq.heappop(heap)
+    return cap
+`,
 };
 
 /**
@@ -2563,6 +2676,67 @@ def min_tree_cameras(level):
         return 0
     dfs(_bt(level))
     return cams
+`,
+  },
+  {
+    slug: "kth-largest-element",
+    label: "Deduplicates values with set(), breaking duplicate rank counts",
+    code: `
+def find_kth_largest(nums, k):
+    u = sorted(set(nums))
+    return u[-k] if k <= len(u) else u[0]
+`,
+  },
+  {
+    slug: "task-cooldown-scheduler",
+    label: "Adds +1 extra tick to cooldown ready time (off-by-one)",
+    code: `
+from collections import Counter, deque
+import heapq
+def min_scheduler_time(tasks, cooldown):
+    if not tasks: return 0
+    heap = [-c for c in Counter(tasks).values()]
+    heapq.heapify(heap); q = deque(); t = 0
+    while heap or q:
+        t += 1
+        if heap:
+            rem = 1 + heapq.heappop(heap)
+            if rem < 0: q.append((rem, t + cooldown + 1))
+        if q and q[0][1] == t:
+            heapq.heappush(heap, q.popleft()[0])
+    return t
+`,
+  },
+  {
+    slug: "running-stream-medians",
+    label: "Omits low -> high relay, allowing max(low) > min(high)",
+    code: `
+import heapq
+def stream_medians(nums):
+    low, high, out = [], [], []
+    for x in nums:
+        heapq.heappush(low, -x)
+        if len(low) > len(high) + 1:
+            heapq.heappush(high, -heapq.heappop(low))
+        if len(low) > len(high):
+            out.append(float(-low[0]))
+        else:
+            out.append((-low[0] + high[0]) / 2.0)
+    return out
+`,
+  },
+  {
+    slug: "ipo-max-capital",
+    label: "Picks cheapest affordable project instead of highest profit",
+    code: `
+def maximize_capital(k, start_cap, profits, capital):
+    projects = sorted(zip(capital, profits))
+    cap = start_cap; taken = 0
+    for req, prof in projects:
+        if taken == k: break
+        if req <= cap:
+            cap += prof; taken += 1
+    return cap
 `,
   },
 ];

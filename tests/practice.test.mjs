@@ -28,6 +28,7 @@ import { LINKED_LIST_HINTS } from "../src/lib/practice/hints/linkedList.ts";
 import { STACK_HINTS } from "../src/lib/practice/hints/stack.ts";
 import { DP_HINTS } from "../src/lib/practice/hints/dp.ts";
 import { TREES_HINTS } from "../src/lib/practice/hints/trees.ts";
+import { HEAPS_HINTS } from "../src/lib/practice/hints/heaps.ts";
 import { PROBLEM_GUIDES, buildTwoSumTrace } from "../src/lib/practice/guides.ts";
 import { ARRAYS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/arrays.ts";
 import { STRINGS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/strings.ts";
@@ -38,6 +39,7 @@ import { BINARY_SEARCH_STUDY_GUIDES } from "../src/lib/practice/studyGuides/bina
 import { STACK_STUDY_GUIDES } from "../src/lib/practice/studyGuides/stack.ts";
 import { LINKED_LIST_STUDY_GUIDES } from "../src/lib/practice/studyGuides/linkedList.ts";
 import { TREES_STUDY_GUIDES } from "../src/lib/practice/studyGuides/trees.ts";
+import { HEAPS_STUDY_GUIDES } from "../src/lib/practice/studyGuides/heaps.ts";
 import {
   REFERENCE_SOLUTIONS,
   BUGGY_SOLUTIONS,
@@ -53,6 +55,7 @@ const ALL_STUDY_GUIDES = {
   ...STACK_STUDY_GUIDES,
   ...LINKED_LIST_STUDY_GUIDES,
   ...TREES_STUDY_GUIDES,
+  ...HEAPS_STUDY_GUIDES,
 };
 
 const PRACTICE_PROBLEMS = [
@@ -580,10 +583,11 @@ const HINTS_BY_CATEGORY = {
   stack: STACK_HINTS,
   dp: DP_HINTS,
   trees: TREES_HINTS,
+  heaps: HEAPS_HINTS,
 };
 
 test("All modular per-topic hints cover every catalog problem in uz, ru, and en without markdown markers", () => {
-  assert.ok(PRACTICE_PROBLEMS.length >= 111);
+  assert.ok(PRACTICE_PROBLEMS.length >= 119);
   const catalogBySlug = new Map(PRACTICE_PROBLEMS.map((p) => [p.slug, p]));
   const seenSlugs = new Set();
 

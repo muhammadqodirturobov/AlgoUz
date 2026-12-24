@@ -1339,6 +1339,102 @@ export const PRACTICE_CATALOG: PracticeProblemSummary[] = [
     },
     patternTag: "tree-greedy-postorder-states",
   },
+  {
+    id: 112,
+    slug: "last-stone-survivor",
+    difficulty: "easy",
+    category: "heaps",
+    title: {
+      uz: "Oxirgi qolgan tosh og'irligi",
+      ru: "Вес последнего оставшегося камня",
+      en: "Last Stone Survivor Weight",
+    },
+    patternTag: "max-heap-simulation",
+  },
+  {
+    id: 113,
+    slug: "kth-largest-in-stream",
+    difficulty: "easy",
+    category: "heaps",
+    title: {
+      uz: "Oqimdagi K-chi eng katta son",
+      ru: "K-й наибольший элемент в потоке",
+      en: "Kth Largest in a Stream",
+    },
+    patternTag: "bounded-min-heap-stream",
+  },
+  {
+    id: 114,
+    slug: "kth-largest-element",
+    difficulty: "medium",
+    category: "heaps",
+    title: {
+      uz: "Massivdagi K-chi eng katta element",
+      ru: "K-й наибольший элемент массива",
+      en: "Kth Largest Element in Array",
+    },
+    patternTag: "bounded-min-heap-select",
+  },
+  {
+    id: 115,
+    slug: "top-k-frequent-items",
+    difficulty: "medium",
+    category: "heaps",
+    title: {
+      uz: "Eng ko'p uchraydigan K ta element",
+      ru: "K наиболее частых элементов",
+      en: "Top K Frequent Elements",
+    },
+    patternTag: "frequency-min-heap-topk",
+  },
+  {
+    id: 116,
+    slug: "k-closest-origin-points",
+    difficulty: "medium",
+    category: "heaps",
+    title: {
+      uz: "Koordinata boshiga eng yaqin K ta nuqta",
+      ru: "K ближайших точек к началу координат",
+      en: "K Closest Points to Origin",
+    },
+    patternTag: "max-heap-k-closest",
+  },
+  {
+    id: 117,
+    slug: "task-cooldown-scheduler",
+    difficulty: "medium",
+    category: "heaps",
+    title: {
+      uz: "Tanaffusli vazifalar jadvali",
+      ru: "Планировщик задач с охлаждением",
+      en: "Task Scheduler with Cooldown",
+    },
+    patternTag: "max-heap-cooldown-queue",
+  },
+  {
+    id: 118,
+    slug: "running-stream-medians",
+    difficulty: "hard",
+    category: "heaps",
+    title: {
+      uz: "Sonlar oqimining joriy medianasi",
+      ru: "Бегущая медиана потока чисел",
+      en: "Running Median of Number Stream",
+    },
+    patternTag: "two-heap-running-median",
+  },
+  {
+    id: 119,
+    slug: "ipo-max-capital",
+    difficulty: "hard",
+    category: "heaps",
+    title: {
+      uz: "K ta loyiha bilan maksimal kapital",
+      ru: "Максимальный капитал за K проектов",
+      en: "Maximize Capital Across K Projects",
+    },
+    patternTag: "greedy-sort-max-heap-capital",
+  },
 ];
 
 export const PRACTICE_PROBLEM_COUNT = PRACTICE_CATALOG.length;

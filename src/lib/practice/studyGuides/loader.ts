@@ -62,6 +62,11 @@ export async function loadStudyGuideForProblem(
       map = mod.TREES_STUDY_GUIDES;
       break;
     }
+    case "heaps": {
+      const mod = await import("./heaps");
+      map = mod.HEAPS_STUDY_GUIDES;
+      break;
+    }
     default:
       map = {};
   }
@@ -80,6 +85,7 @@ export function hasStudyGuideCategory(category: ProblemCategory): boolean {
     category === "binarySearch" ||
     category === "stack" ||
     category === "linkedList" ||
-    category === "trees"
+    category === "trees" ||
+    category === "heaps"
   );
 }

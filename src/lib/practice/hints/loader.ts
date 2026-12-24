@@ -66,6 +66,11 @@ export async function loadHintsForProblem(
       map = mod.TREES_HINTS;
       break;
     }
+    case "heaps": {
+      const mod = await import("./heaps");
+      map = mod.HEAPS_HINTS;
+      break;
+    }
     default:
       map = {};
   }
