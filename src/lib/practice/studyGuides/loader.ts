@@ -67,6 +67,11 @@ export async function loadStudyGuideForProblem(
       map = mod.HEAPS_STUDY_GUIDES;
       break;
     }
+    case "graphs": {
+      const mod = await import("./graphs");
+      map = mod.GRAPHS_STUDY_GUIDES;
+      break;
+    }
     default:
       map = {};
   }
@@ -86,6 +91,7 @@ export function hasStudyGuideCategory(category: ProblemCategory): boolean {
     category === "stack" ||
     category === "linkedList" ||
     category === "trees" ||
-    category === "heaps"
+    category === "heaps" ||
+    category === "graphs"
   );
 }

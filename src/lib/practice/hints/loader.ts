@@ -71,6 +71,11 @@ export async function loadHintsForProblem(
       map = mod.HEAPS_HINTS;
       break;
     }
+    case "graphs": {
+      const mod = await import("./graphs");
+      map = mod.GRAPHS_HINTS;
+      break;
+    }
     default:
       map = {};
   }

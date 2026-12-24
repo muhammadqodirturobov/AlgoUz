@@ -1938,6 +1938,286 @@ def maximize_capital(k, start_cap, profits, capital):
         cap += -heapq.heappop(heap)
     return cap
 `,
+  "find-town-judge": `
+def find_town_trust_node(n, trust):
+    score = [0] * (n + 1)
+    for a, b in trust:
+        score[a] -= 1
+        score[b] += 1
+    for p in range(1, n + 1):
+        if score[p] == n - 1:
+            return p
+    return -1
+`,
+  "valid-graph-path": `
+from collections import deque
+def has_graph_path(n, edges, src, dst):
+    if src == dst:
+        return True
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    seen = {src}
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for v in adj[u]:
+            if v == dst:
+                return True
+            if v not in seen:
+                seen.add(v)
+                q.append(v)
+    return False
+`,
+  "flood-fill-canvas": `
+from collections import deque
+def flood_fill_grid(grid, sr, sc, color):
+    res = [row[:] for row in grid]
+    orig = res[sr][sc]
+    if orig == color:
+        return res
+    R, C = len(res), len(res[0])
+    res[sr][sc] = color
+    q = deque([(sr, sc)])
+    while q:
+        r, c = q.popleft()
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < R and 0 <= nc < C and res[nr][nc] == orig:
+                res[nr][nc] = color
+                q.append((nr, nc))
+    return res
+`,
+  "island-count-grid": `
+from collections import deque
+def count_islands(grid):
+    if not grid or not grid[0]:
+        return 0
+    g = [row[:] for row in grid]
+    R, C = len(g), len(g[0])
+    cnt = 0
+    for r in range(R):
+        for c in range(C):
+            if g[r][c] == 1:
+                cnt += 1
+                g[r][c] = 0
+                q = deque([(r, c)])
+                while q:
+                    cr, cc = q.popleft()
+                    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        nr, nc = cr + dr, cc + dc
+                        if 0 <= nr < R and 0 <= nc < C and g[nr][nc] == 1:
+                            g[nr][nc] = 0
+                            q.append((nr, nc))
+    return cnt
+`,
+  "connected-components-count": `
+def count_components(n, edges):
+    parent = list(range(n)); rank = [0] * n
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    comps = n
+    for u, v in edges:
+        ru, rv = find(u), find(v)
+        if ru != rv:
+            if rank[ru] < rank[rv]: ru, rv = rv, ru
+            parent[rv] = ru
+            if rank[ru] == rank[rv]: rank[ru] += 1
+            comps -= 1
+    return comps
+`,
+  "max-island-area": `
+from collections import deque
+def max_island_area(grid):
+    if not grid or not grid[0]:
+        return 0
+    g = [row[:] for row in grid]
+    R, C = len(g), len(g[0])
+    best = 0
+    for r in range(R):
+        for c in range(C):
+            if g[r][c] == 1:
+                g[r][c] = 0; area = 0; q = deque([(r, c)])
+                while q:
+                    cr, cc = q.popleft(); area += 1
+                    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        nr, nc = cr + dr, cc + dc
+                        if 0 <= nr < R and 0 <= nc < C and g[nr][nc] == 1:
+                            g[nr][nc] = 0; q.append((nr, nc))
+                best = max(best, area)
+    return best
+`,
+  "rotting-oranges-time": `
+from collections import deque
+def minutes_to_rot(grid):
+    g = [row[:] for row in grid]
+    R, C = len(g), len(g[0])
+    q = deque(); fresh = 0
+    for r in range(R):
+        for c in range(C):
+            if g[r][c] == 2: q.append((r, c))
+            elif g[r][c] == 1: fresh += 1
+    mins = 0
+    while q and fresh > 0:
+        mins += 1
+        for _ in range(len(q)):
+            r, c = q.popleft()
+            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < R and 0 <= nc < C and g[nr][nc] == 1:
+                    g[nr][nc] = 2; fresh -= 1; q.append((nr, nc))
+    return mins if fresh == 0 else -1
+`,
+  "course-schedule-check": `
+from collections import deque
+def can_finish_courses(n, prereqs):
+    adj = [[] for _ in range(n)]; indeg = [0] * n
+    for c, pre in prereqs:
+        adj[pre].append(c); indeg[c] += 1
+    q = deque([i for i in range(n) if indeg[i] == 0]); taken = 0
+    while q:
+        u = q.popleft(); taken += 1
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0: q.append(v)
+    return taken == n
+`,
+  "course-order-kahn": `
+import heapq
+def find_course_order(n, prereqs):
+    adj = [[] for _ in range(n)]; indeg = [0] * n
+    for c, pre in prereqs:
+        adj[pre].append(c); indeg[c] += 1
+    heap = [i for i in range(n) if indeg[i] == 0]
+    heapq.heapify(heap); order = []
+    while heap:
+        u = heapq.heappop(heap); order.append(u)
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0: heapq.heappush(heap, v)
+    return order if len(order) == n else []
+`,
+  "bipartite-graph-check": `
+from collections import deque
+def is_bipartite(n, edges):
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v); adj[v].append(u)
+    color = [-1] * n
+    for i in range(n):
+        if color[i] != -1: continue
+        color[i] = 0; q = deque([i])
+        while q:
+            u = q.popleft()
+            for v in adj[u]:
+                if color[v] == color[u]: return False
+                if color[v] == -1: color[v] = 1 - color[u]; q.append(v)
+    return True
+`,
+  "redundant-edge-dsu": `
+def find_redundant_edge(n, edges):
+    parent = list(range(n + 1)); rank = [0] * (n + 1)
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    for u, v in edges:
+        ru, rv = find(u), find(v)
+        if ru == rv: return [u, v]
+        if rank[ru] < rank[rv]: ru, rv = rv, ru
+        parent[rv] = ru
+        if rank[ru] == rank[rv]: rank[ru] += 1
+    return []
+`,
+  "network-delay-dijkstra": `
+import heapq
+def network_delay_time(n, times, src):
+    adj = [[] for _ in range(n + 1)]
+    for u, v, w in times:
+        adj[u].append((v, w))
+    inf = float("inf"); dist = [inf] * (n + 1); dist[src] = 0
+    heap = [(0, src)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist[u]: continue
+        for v, w in adj[u]:
+            if d + w < dist[v]:
+                dist[v] = d + w; heapq.heappush(heap, (d + w, v))
+    ans = max(dist[1:])
+    return -1 if ans == inf else ans
+`,
+  "cheapest-flights-k-stops": `
+def cheapest_flight_price(n, flights, src, dst, k):
+    inf = float("inf"); dist = [inf] * n; dist[src] = 0
+    for _ in range(k + 1):
+        nxt = dist[:]
+        for u, v, w in flights:
+            if dist[u] != inf and dist[u] + w < nxt[v]:
+                nxt[v] = dist[u] + w
+        dist = nxt
+    return -1 if dist[dst] == inf else dist[dst]
+`,
+  "mst-minimum-cable-cost": `
+def min_spanning_cost(n, edges):
+    parent = list(range(n)); rank = [0] * n
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    total = used = 0
+    for u, v, w in sorted(edges, key=lambda e: e[2]):
+        ru, rv = find(u), find(v)
+        if ru != rv:
+            if rank[ru] < rank[rv]: ru, rv = rv, ru
+            parent[rv] = ru
+            if rank[ru] == rank[rv]: rank[ru] += 1
+            total += w; used += 1
+            if used == n - 1: break
+    return total if used == n - 1 else -1
+`,
+  "word-ladder-length": `
+from collections import defaultdict, deque
+def shortest_word_ladder(begin, end, words):
+    if begin == end: return 1
+    wset = set(words)
+    if end not in wset: return 0
+    L = len(begin); buckets = defaultdict(list)
+    for w in wset:
+        for i in range(L):
+            buckets[w[:i] + "*" + w[i + 1:]].append(w)
+    seen = {begin}; q = deque([(begin, 1)])
+    while q:
+        word, dist = q.popleft()
+        for i in range(L):
+            pat = word[:i] + "*" + word[i + 1:]
+            for nxt in buckets[pat]:
+                if nxt == end: return dist + 1
+                if nxt not in seen: seen.add(nxt); q.append((nxt, dist + 1))
+            buckets[pat] = []
+    return 0
+`,
+  "critical-network-bridges": `
+def count_critical_bridges(n, edges):
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v); adj[v].append(u)
+    tin = [-1] * n; low = [0] * n; timer = 0; bridges = 0
+    def dfs(u, parent):
+        nonlocal timer, bridges
+        tin[u] = low[u] = timer; timer += 1
+        for v in adj[u]:
+            if v == parent: continue
+            if tin[v] != -1: low[u] = min(low[u], tin[v])
+            else:
+                dfs(v, u); low[u] = min(low[u], low[v])
+                if low[v] > tin[u]: bridges += 1
+    for i in range(n):
+        if tin[i] == -1: dfs(i, -1)
+    return bridges
+`,
 };
 
 /**
@@ -2737,6 +3017,79 @@ def maximize_capital(k, start_cap, profits, capital):
         if req <= cap:
             cap += prof; taken += 1
     return cap
+`,
+  },
+  {
+    slug: "cheapest-flights-k-stops",
+    label: "Relaxes dist in place without snapshot copy, chaining extra stops",
+    code: `
+def cheapest_flight_price(n, flights, src, dst, k):
+    inf = float("inf"); dist = [inf] * n; dist[src] = 0
+    for _ in range(k + 1):
+        for u, v, w in flights:
+            if dist[u] != inf and dist[u] + w < dist[v]:
+                dist[v] = dist[u] + w
+    return -1 if dist[dst] == inf else dist[dst]
+`,
+  },
+  {
+    slug: "bipartite-graph-check",
+    label: "Starts BFS only at node 0, missing disconnected odd cycles",
+    code: `
+from collections import deque
+def is_bipartite(n, edges):
+    if n == 0: return True
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v); adj[v].append(u)
+    color = [-1] * n; color[0] = 0; q = deque([0])
+    while q:
+        u = q.popleft()
+        for v in adj[u]:
+            if color[v] == color[u]: return False
+            if color[v] == -1: color[v] = 1 - color[u]; q.append(v)
+    return True
+`,
+  },
+  {
+    slug: "course-order-kahn",
+    label: "Uses FIFO deque instead of min-heap, violating lexicographical order",
+    code: `
+from collections import deque
+def find_course_order(n, prereqs):
+    adj = [[] for _ in range(n)]; indeg = [0] * n
+    for c, pre in prereqs:
+        adj[pre].append(c); indeg[c] += 1
+    q = deque([i for i in range(n) if indeg[i] == 0]); order = []
+    while q:
+        u = q.popleft(); order.append(u)
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0: q.append(v)
+    return order if len(order) == n else []
+`,
+  },
+  {
+    slug: "critical-network-bridges",
+    label: "Uses >= instead of strict >, counting cycle edges as bridges",
+    code: `
+def count_critical_bridges(n, edges):
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v); adj[v].append(u)
+    tin = [-1] * n; low = [0] * n; timer = 0; bridges = 0
+    def dfs(u, parent):
+        nonlocal timer, bridges
+        tin[u] = low[u] = timer; timer += 1
+        for v in adj[u]:
+            if v == parent: continue
+            if tin[v] != -1: low[u] = min(low[u], tin[v])
+            else:
+                dfs(v, u); low[u] = min(low[u], low[v])
+                if low[v] >= tin[u]: bridges += 1
+    for i in range(n):
+        if tin[i] == -1: dfs(i, -1)
+    return bridges
 `,
   },
 ];
